@@ -548,6 +548,14 @@ Used right away on the cold emailing article: H1 « Cold Emailing B2B France : L
 
 Nothing to do by hand.
 
+## 2026-11-07 — `/equipe`: developer photo as a large tile (PR #30)
+
+Owner's request: the developer photo (`public/images/equipe/developpeur.webp`, 3:4 WebP, 119 KiB) opens the « L'équipe au travail » grid as a 2×2 tile labelled « Pôle Technologie · Développement », ahead of the 7 sales-team photos and the caption tile (3 full rows on desktop; full width on mobile). Intro sentence now « Développement, appels, emails, qualification des leads : une journée de l'équipe, à son poste. ». No name; the alt text describes the scene only. Approved after before/after captures and a local preview (`seo-reports/captures/equipe/`, local folder).
+
+Merged 14:31 UTC (`3c286d5`), live at 14:36 UTC: `/equipe` 200, one H1, the photo and its label in the HTML, `/images/equipe/developpeur.webp` 200.
+
+Nothing to do by hand.
+
 ## 2026-11-12 — T1: cannibalisation on « prospection commerciale externalisée » (PR #32)
 
 Figures read in Search Console on 2026-11-12 (last 3 months, per page, query containing the phrase). The team's content plan artifact could not be read from this account, so the numbers come directly from Search Console.
@@ -607,3 +615,29 @@ Production right after (the save refreshes the page, B15): 200, new `<title>` an
 This page was the last one in Search Console's « Discovered, currently not indexed » group (6 pages on 12/11, 1 on 19/11) and had never had an indexing request: requested now, « added to a priority crawl queue ». This closes the meta description item of the final report (`SEO_REPORT.md` §2); the other one (« agence outbound vs inbound », 105 characters) was fixed by B13.
 
 Nothing to do by hand.
+
+## 2026-11-26 — O1: new « Pack Lancement » offer (`52fe665`)
+
+Owner's offer for startups and small SMEs: **Pack Lancement, 899 € per month, 3 months maximum**, tag « Startups & PME ». Included: targeted contact file, emailing campaign, calls and appointment setting, follow-up and reporting. Data in `src/lib/offers-catalog.js` (+ `offers-pricing-meta.js`: monthly, `maxMonths: 3`).
+
+- Homepage price block: Pack Lancement replaces the Vente au Rendez-Vous (599 €) column → 290 € / 899 € / 1 590 €; intro line now « …lancez votre prospection sur 3 mois… ». The card's button links to `/services/marketing-b2b-externalise`.
+- `/offres`: listed in « Acquisition & RDV » after Growth Standard; the pricing FAQ billing answer mentions it. Vente au Rendez-Vous stays in the catalogue and on the prospection externalisée page.
+
+No PR: `gh` is not installed on this PC, so on the owner's instruction the branch `seo/O1-pack-lancement` was squashed locally and pushed to `main` (fast-forward, no force). Live about 6 minutes after the push. Production (11:09 local): `/` 200, one H1, self canonical, Pack Lancement + 899 € present, no 599 €; `/offres` 200, one H1, self canonical, offer present; `/services/prospection-commerciale-externalisee` 200, prices unchanged; `/sitemap.xml` and `/robots.txt` 200.
+
+Also made (outside git): post-visio sales PDF `commercial/Suzali-Conseil-Offres.pdf` (7 pages, prices read from the catalogue).
+
+**To do by hand**
+- Say whether prices are HT; neither the site nor the PDF says so.
+- Optional: mention the Pack Lancement on `/services/marketing-b2b-externalise`, where its card's button leads.
+
+## 2026-12-04 — Follow-up: production check and T1 results
+
+Production: the 43 sitemap pages answer 200, each with one H1, a self canonical, a unique title and description and valid JSON-LD; no issue found.
+
+T1 (Search Console, query containing « prospection commerciale externalis », 2026-11-19 to 12-02): service page 36 impressions, position 39.3 (54 over the 3 months before the merge); the « guide complet 2024 » article no longer appears; the old « Pourquoi externaliser » URL still shows 20 impressions, position 53.4, although it redirects since 2026-11-12 (Google has not fully caught up). No click on this search yet.
+
+Indexing report: 45 indexed (41 on 11/12), 339 not indexed; the « Discovered, currently not indexed » group has disappeared.
+
+No weekly article since 2026-11-19 (automatic generator still off).
+
