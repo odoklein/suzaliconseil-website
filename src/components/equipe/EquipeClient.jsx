@@ -114,7 +114,7 @@ const TEAM_PHOTOS = [
   { src: "/images/equipe/equipe-4.webp", alt: "Membre de l'équipe commerciale prenant des notes pendant un appel" },
   { src: "/images/equipe/equipe-5.webp", alt: "Membre de l'équipe commerciale relisant un fichier de prospection à son poste" },
   { src: "/images/equipe/equipe-6.webp", alt: "Membre de l'équipe commerciale souriant à son poste de travail" },
-  { src: "/images/equipe/equipe-7.webp", alt: "Membre de l'équipe commerciale en appel, lunettes et casque, au clavier" },
+  { src: "/images/equipe/equipe-7-v2.webp", alt: "Membre de l'équipe commerciale en appel, lunettes et casque, au clavier" },
 ];
 
 /* The developer gets the large 2×2 cell that opens the grid. */
