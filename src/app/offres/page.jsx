@@ -1,13 +1,13 @@
 import { Check } from "lucide-react";
-import Parcours from "../../components/offers/Parcours";
+import StarterOffer from "../../components/offers/StarterOffer";
 import PricingContainer from "../../components/offers/PricingContainer";
-import ComparisonTable from "../../components/offers/ComparisonTable";
 import ClientLogos from "../../components/home/ClientLogos";
 import PricingFaq from "../../components/offers/PricingFaq";
 import MagneticButton from "../../components/ui/MagneticButton";
 import { PageHero, ClosingCta } from "../../components/kit";
 import { createPageMetadata } from "../../lib/seo";
 import { FILE_STARTER_OFFER } from "../../lib/transactional-services";
+import { STARTER_OFFER } from "../../lib/offers-catalog";
 
 export const metadata = createPageMetadata({
   title: "Tarifs de prospection et services B2B | Suzali Conseil",
@@ -34,10 +34,9 @@ const OUTCOMES = [
 
 export default function OffresPage() {
   /*
-   * Guided → modular → compare → prove → reassure → close.
-   * The three parcours answer "I know my objective, not the product"; the
-   * catalogue serves buyers who already know what they want; the estimator
-   * (inside PricingContainer) serves those building a budget.
+   * Starting offer → short catalogue → prove → reassure → close.
+   * The Pack Lancement is the first decision offered; the catalogue (9 offers)
+   * and its estimator serve buyers who already know what they want.
    */
   return (
     <main className="min-h-screen overflow-x-clip bg-[#F6F7F4] text-[#0D332B]">
@@ -47,16 +46,16 @@ export default function OffresPage() {
         intro="Prospection commerciale, rendez-vous qualifiés, génération de leads, sites web, SEO et automatisation CRM : choisissez le levier qui fait avancer votre acquisition et votre conversion."
         meta={
           <span className="tabular-nums">
-            À partir de <span className="text-[#F7FAF8]">290 €</span> pour tester une cible
+            {STARTER_OFFER.name} : <span className="text-[#F7FAF8]">{STARTER_OFFER.price}</span> par mois, 3 mois maximum
           </span>
         }
         actions={
           <>
-            <MagneticButton href="#parcours" variant="primary" className="w-full sm:w-auto">
-              Voir les offres et tarifs
+            <MagneticButton href="#pack-lancement" variant="primary" className="w-full sm:w-auto">
+              Démarrer avec le {STARTER_OFFER.name}
             </MagneticButton>
             <MagneticButton href="#catalogue" variant="outline-light" className="w-full sm:w-auto">
-              Estimer mon budget
+              Voir toutes les offres
             </MagneticButton>
           </>
         }
@@ -85,7 +84,7 @@ export default function OffresPage() {
         </ul>
       </PageHero>
 
-      <Parcours />
+      <StarterOffer />
 
       <section
         id="catalogue"
@@ -94,7 +93,6 @@ export default function OffresPage() {
         <PricingContainer />
       </section>
 
-      <ComparisonTable />
       <ClientLogos />
       <PricingFaq />
 

@@ -7,11 +7,11 @@ import { getOffersByIds } from "../../lib/offers-catalog";
 import { serviceLabel } from "../../lib/article-services";
 
 /*
- * Three entry-level price points lifted straight from the offer catalogue,
- * ordered low → high so the page shows an affordable starting point before
- * the retainer. Editing a price in offers-catalog.js updates this section too.
+ * Three price points lifted straight from the offer catalogue, ordered
+ * low → high. Editing a price in offers-catalog.js updates this section too.
  * They sit on one sheet, separated by hairlines, so they read as one menu
- * rather than three competing cards; the recommended offer is the inked column.
+ * rather than three competing cards; the starting offer (Pack Lancement) is
+ * the inked column and its button leads to its spotlight on /offres.
  */
 const FEATURED = getOffersByIds([
   "file-starter-500",
@@ -37,8 +37,9 @@ const Pricing = () => {
             delay={160}
             className="max-w-[44ch] text-lg leading-relaxed text-[#4E605B] lg:col-span-5 lg:pb-2"
           >
-            Testez une cible, lancez votre prospection sur 3 mois ou pilotez
-            toute votre acquisition : trois points d&apos;entrée, sans engagement caché.
+            Le plus simple pour commencer : le Pack Lancement, tout inclus sur
+            3 mois maximum. Vous pouvez aussi tester une cible avec un fichier,
+            ou nous confier toute votre acquisition.
           </Reveal>
         </div>
 
@@ -100,18 +101,24 @@ const Pricing = () => {
                   ))}
                 </ul>
 
-                {offer.serviceHref && (
+                {inked ? (
                   <Link
-                    href={offer.serviceHref}
-                    className={`group/btn mt-10 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-center text-sm font-semibold leading-snug tracking-[-0.01em] transition-colors duration-300 ${
-                      inked
-                        ? "bg-[#B0FF5B] text-[#0D332B] hover:bg-[#C8FF8D]"
-                        : "border border-[#0D332B]/20 text-[#0D332B] hover:border-[#0D332B] hover:bg-[#0D332B] hover:text-[#F7FAF8]"
-                    }`}
+                    href="/offres#pack-lancement"
+                    className="group/btn mt-10 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#B0FF5B] px-6 py-3 text-center text-sm font-semibold leading-snug tracking-[-0.01em] text-[#0D332B] transition-colors duration-300 hover:bg-[#C8FF8D]"
                   >
-                    {serviceLabel(offer.serviceHref)}
+                    Démarrer avec le {offer.name}
                     <ArrowRight size={16} aria-hidden="true" className="shrink-0 transition-transform group-hover/btn:translate-x-1" />
                   </Link>
+                ) : (
+                  offer.serviceHref && (
+                    <Link
+                      href={offer.serviceHref}
+                      className="group/btn mt-10 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[#0D332B]/20 px-6 py-3 text-center text-sm font-semibold leading-snug tracking-[-0.01em] text-[#0D332B] transition-colors duration-300 hover:border-[#0D332B] hover:bg-[#0D332B] hover:text-[#F7FAF8]"
+                    >
+                      {serviceLabel(offer.serviceHref)}
+                      <ArrowRight size={16} aria-hidden="true" className="shrink-0 transition-transform group-hover/btn:translate-x-1" />
+                    </Link>
+                  )
                 )}
               </article>
             );

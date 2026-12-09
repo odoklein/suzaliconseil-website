@@ -16,6 +16,7 @@ const EASE = [0.16, 1, 0.3, 1];
 export default function LeadModal({ offer, isOpen, onClose }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [confirmationSent, setConfirmationSent] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [mounted, setMounted] = useState(false);
   const reduceMotion = useSafeReducedMotion();
@@ -50,15 +51,18 @@ export default function LeadModal({ offer, isOpen, onClose }) {
     const formData = new FormData(e.target);
     formData.append("offerId", offer.id || "");
     formData.append("offerName", offer.name || "");
+    // Estimation : plusieurs offres, relues côté serveur pour l'email récapitulatif.
+    if (offer.offerIds?.length) formData.append("offerIds", offer.offerIds.join(","));
 
     const result = await submitLead(formData);
 
     if (result.success) {
       setIsSuccess(true);
+      setConfirmationSent(Boolean(result.confirmationSent));
       setTimeout(() => {
         onClose();
         setIsSuccess(false); // Reset for next time
-      }, 3000);
+      }, 6000);
     } else {
       setErrorMessage(result.error || "Une erreur inconnue est survenue.");
     }
@@ -131,8 +135,11 @@ export default function LeadModal({ offer, isOpen, onClose }) {
                     </p>
                     <p className="mx-auto max-w-xs text-[15px] leading-relaxed text-[#4E605B]">
                       Nous avons bien reçu votre demande pour l&apos;offre{" "}
-                      <strong className="font-semibold text-[#0D332B]">{offer.name}</strong>. Notre équipe vous
-                      recontactera très rapidement.
+                      <strong className="font-semibold text-[#0D332B]">{offer.name}</strong>.{" "}
+                      {confirmationSent
+                        ? "Un récapitulatif de votre demande vient de vous être envoyé par email. "
+                        : ""}
+                      Notre équipe vous recontactera très rapidement.
                     </p>
                   </div>
                 ) : (
@@ -146,6 +153,12 @@ export default function LeadModal({ offer, isOpen, onClose }) {
                         <p>{errorMessage}</p>
                       </div>
                     )}
+
+                    {/* Champ piège pour les robots, invisible pour les visiteurs. */}
+                    <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                      <label htmlFor="lead-website">Ne pas remplir</label>
+                      <input id="lead-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                    </div>
 
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                       <div>
@@ -236,7 +249,7 @@ export default function LeadModal({ offer, isOpen, onClose }) {
 
                     <p className="text-center text-xs leading-relaxed text-[#4E605B]">
                       En cliquant sur envoyer, vous acceptez d&apos;être
-                      recontacté par nos équipes.
+                      recontacté par nos équipes. Vous recevrez un récapitulatif par email.
                     </p>
                   </form>
                 )}

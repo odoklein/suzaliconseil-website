@@ -31,6 +31,12 @@ export default async function DashboardLayout({ children }) {
         </div>
         <div className="flex items-center gap-4">
           <Link
+            href="/admin/chat"
+            className="text-xs font-semibold text-white/80 hover:text-white transition-colors px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15"
+          >
+            Messagerie du chat
+          </Link>
+          <Link
             href="/actualites"
             className="text-xs text-white/50 hover:text-white/80 transition-colors font-medium"
           >

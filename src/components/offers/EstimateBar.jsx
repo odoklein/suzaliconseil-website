@@ -26,6 +26,7 @@ export default function EstimateBar({ offerIds, onRemove, onClear, onRequest }) 
     // instead of one modal per offer.
     onRequest({
       id: "estimation-personnalisee",
+      offerIds: estimate.offers.map((offer) => offer.id),
       name: `Estimation personnalisée (${count} offre${count > 1 ? "s" : ""})`,
       price: "",
       billing: "",

@@ -25,14 +25,14 @@ const DERIVED = [
   {
     question: "Y a-t-il un volume minimum par offre ?",
     answer:
-      "Oui, selon l'offre : la Vente au Rendez-Vous porte sur 10 RDV minimum, et la Qualification de Leads sur 100 leads minimum. Les fichiers démarrent à 500 contacts et les campagnes SMS à 1 000 envois.",
+      "Oui, selon l'offre : la Vente au Rendez-Vous porte sur 10 RDV minimum, et la Qualification de Leads sur 100 leads minimum. Le Fichier Starter compte 500 contacts. Le Pack Lancement, lui, dure 3 mois au maximum.",
     href: "/offres",
     label: "Voir le catalogue",
   },
   {
     question: "Comment sont facturées les différentes offres ?",
     answer:
-      `Quatre modes coexistent : un paiement unique (fichiers, packs SMS, projets web), un abonnement mensuel (${GROWTH_STANDARD.name}, avec une part variable par rendez-vous ; Pack Lancement, limité à 3 mois ; pack campagne complet), une facturation à l'usage (Qualification de Leads, ${VENTE_AU_RDV.name}) et le sur-devis pour les dispositifs sur mesure. Le prix exact de chaque offre est affiché, avec son nom, dans le catalogue.`,
+      `Quatre modes coexistent : un paiement unique (fichier, sites web), un abonnement mensuel (Pack Lancement, limité à 3 mois ; ${GROWTH_STANDARD.name}, avec une part variable par rendez-vous ; Pack Full Campagne), une facturation à l'usage (Qualification de Leads, ${VENTE_AU_RDV.name}) et le sur-devis pour les projets sur mesure. Le prix exact de chaque offre est affiché, avec son nom, dans le catalogue.`,
     href: "/offres",
     label: "Voir le catalogue",
   },
