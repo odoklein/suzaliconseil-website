@@ -571,3 +571,11 @@ Merged 2026-12-09 (`db2ba3a`), live about 7 minutes later. Production (14:51 Par
 
 **To do by hand**
 - Owner: keep the consent of each person shown, if they are real employees.
+
+## 2026-12-09 — `/equipe`: retouched photos 1, 5 and 6 with role labels (PR #40)
+
+The owner's retouched versions of the three photos from PR #39 (lighter desks, notebook and pens redone): `equipe-1-v5.webp`, `equipe-5-v3.webp`, `equipe-6-v3.webp`, same place and alt texts. A small role label on each (« Prospection », « Qualification », « Prise de RDV »), styled like the developer's chip. The owner asked for names; none were added, because the people shown are not named employees and an invented name would present a fictitious person to prospects. Labels give roles only.
+
+Merged 2026-12-09 (`dedd5d2`), live about 7 minutes later. Production (15:06 Paris): `/equipe` 200, same `<title>`, self canonical, `index, follow`, one H1, 7 photos with 7 alts, the three labels present, the three images 200.
+
+Nothing to do by hand.
