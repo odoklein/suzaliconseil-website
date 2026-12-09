@@ -13,17 +13,13 @@ const CHANNELS = [
     href: "mailto:contact@suzaliconseil.com",
   },
   {
-    label: "WhatsApp",
-    note: "Réponse rapide",
+    label: "Téléphone & WhatsApp",
+    note: "Appel ou message, du lundi au vendredi",
     value: "+33 6 43 63 81 10",
-    href: "https://wa.me/33643638110",
-    external: true,
-  },
-  {
-    label: "Téléphone",
-    note: "Du lundi au vendredi",
-    value: "+33 7 57 90 24 79",
-    href: "tel:+33757902479",
+    actions: [
+      { label: "Appeler", href: "tel:+33643638110" },
+      { label: "WhatsApp", href: "https://wa.me/33643638110", external: true },
+    ],
   },
   {
     label: "Adresse",
@@ -146,7 +142,36 @@ export default function ContactClient() {
       >
         {/* The channels, as a ledger drawn on the ink. */}
         <ul className="hero-focus mt-12 max-w-[36rem] border-t border-white/12" style={{ "--rise-delay": "520ms" }}>
-          {CHANNELS.map(({ label, note, value, href, external }) => {
+          {CHANNELS.map(({ label, note, value, href, external, actions }) => {
+            const row = "flex flex-col items-start gap-1.5 border-b border-white/12 px-1 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6";
+            // Un même numéro, deux usages : appel et WhatsApp.
+            if (actions) {
+              return (
+                <li key={label}>
+                  <div className={row}>
+                    <span className="min-w-0">
+                      <span className="block text-[15px] font-semibold text-[#F7FAF8]">{label}</span>
+                      <span className="block text-sm text-[#B9CBC4]">{note}</span>
+                    </span>
+                    <span className="flex flex-wrap items-center gap-2 sm:justify-end">
+                      <span className="mr-1 text-[15px] font-medium tabular-nums text-[#F7FAF8]">{value}</span>
+                      {actions.map((action) => (
+                        <a
+                          key={action.label}
+                          href={action.href}
+                          {...(action.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                          aria-label={`${action.label} au ${value}`}
+                          className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/25 px-4 text-sm font-semibold text-[#F7FAF8] transition-colors hover:border-[#B0FF5B] hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B0FF5B]"
+                        >
+                          {action.label}
+                          <ArrowUpRight size={14} aria-hidden="true" className="text-[#B0FF5B]" />
+                        </a>
+                      ))}
+                    </span>
+                  </div>
+                </li>
+              );
+            }
             const inner = (
               <>
                 <span className="min-w-0">
@@ -159,7 +184,6 @@ export default function ContactClient() {
                 </span>
               </>
             );
-            const row = "flex flex-col items-start gap-1.5 border-b border-white/12 px-1 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6";
             return (
               <li key={label}>
                 {href ? (

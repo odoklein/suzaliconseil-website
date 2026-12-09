@@ -26,6 +26,12 @@ const POLES = [
         description:
           "Définit la vision de l'entreprise, pilote sa stratégie de croissance et développe les partenariats clés. Il veille à l'innovation, à la qualité des services et au développement durable de Suzali Conseil.",
         linkedin: "https://www.linkedin.com/in/hichem-hammouche-ba957238/",
+        // Même photo que le hero de /services/prospection-commerciale-externalisee.
+        photo: {
+          src: "/images/manager-prospection-externalisee.webp",
+          alt: "Hichem Hammouche, président-fondateur de Suzali Conseil, dans les bureaux de l'agence",
+          position: "center 22%",
+        },
       },
       {
         name: "Direction des Opérations",
@@ -197,6 +203,18 @@ function MemberRow({ member, index }) {
       className="grid gap-3 border-b border-[#0D332B]/14 px-1 py-7 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)_2.75rem] md:items-baseline md:gap-10 md:px-3 md:py-8"
     >
       <div className="min-w-0">
+        {member.photo && (
+          <div className="relative mb-5 aspect-[4/5] w-36 overflow-hidden rounded-[18px] bg-[#1A4D43] md:w-44">
+            <Image
+              src={member.photo.src}
+              alt={member.photo.alt}
+              fill
+              sizes="(min-width: 768px) 176px, 144px"
+              className="object-cover"
+              style={{ objectPosition: member.photo.position || "center" }}
+            />
+          </div>
+        )}
         <h3 className="font-heading text-[1.3rem] font-semibold leading-tight tracking-[-0.03em] text-[#0D332B] md:text-[1.5rem]">
           {member.name}
         </h3>

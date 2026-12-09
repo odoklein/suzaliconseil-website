@@ -200,10 +200,10 @@ const Footer = () => {
                   className="text-[#B0FF5B]/50 group-hover:text-[#B0FF5B] transition-colors"
                 />
                 <a
-                  href="tel:+33757902479"
+                  href="tel:+33643638110"
                   className="hover:text-white transition-colors"
                 >
-                  +33 7 57 90 24 79
+                  +33 6 43 63 81 10
                 </a>
               </li>
             </ul>

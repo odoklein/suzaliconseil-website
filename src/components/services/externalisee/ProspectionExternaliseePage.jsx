@@ -114,7 +114,7 @@ export default function ProspectionExternaliseePage({ service }) {
         ]}
         meta={`Offre ${GROWTH_STANDARD_OFFER.name} : à partir de ${GROWTH_STANDARD_OFFER.price} ${GROWTH_STANDARD_OFFER.billing}`}
         image="/images/manager-prospection-externalisee.webp"
-        imageAlt="Manager en costume dans un open space équipé de postes de travail"
+        imageAlt="Hichem Hammouche, président-fondateur de Suzali Conseil, dans l'open space de l'agence"
         imagePosition="center 35%"
         actions={
           <>

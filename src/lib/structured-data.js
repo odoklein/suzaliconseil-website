@@ -22,7 +22,7 @@ const LOGO = {
 };
 
 const LINKEDIN_URL = "https://www.linkedin.com/company/suzali-conseil";
-const TELEPHONE = "+33757902479";
+const TELEPHONE = "+33643638110";
 const EMAIL = "contact@suzaliconseil.com";
 
 // Siège social (mentions légales). Aucune agence locale n'est revendiquée.

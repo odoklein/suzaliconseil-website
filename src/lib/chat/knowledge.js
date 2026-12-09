@@ -9,7 +9,7 @@ import { getMegaMenuData } from "../data.js";
 
 const CONTACT = {
   email: "contact@suzaliconseil.com",
-  phone: "07 57 90 24 79",
+  phone: "06 43 63 81 10 (appel ou WhatsApp)",
   address: "10 rue de la Paix, 75002 Paris",
 };
 
