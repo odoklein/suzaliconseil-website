@@ -1,12 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useRef } from "react";
-import { useInView } from "framer-motion";
-import { ArrowRight, Check, X } from "lucide-react";
+import {
+  motion,
+  useInView,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
 import Reveal from "./kit/Reveal";
 import SectionHead from "./kit/SectionHead";
-import ParallaxImage from "./kit/ParallaxImage";
 
 const problems = [
   "Difficulté à aligner marketing, ventes et opérations",
@@ -70,12 +79,112 @@ function PairRow({ problem, solution }) {
   );
 }
 
+/* Photo de l'équipe : légère inclinaison qui suit la souris, zoom doux,
+   halo lumineux sous le curseur et cadre lime décalé qui glisse au survol.
+   Toute la carte mène à la page Équipe. */
+function TeamPhotoCard() {
+  const ref = useRef(null);
+  const reduce = useReducedMotion();
+
+  const px = useMotionValue(0.5);
+  const py = useMotionValue(0.5);
+  const spring = { stiffness: 160, damping: 18, mass: 0.6 };
+  const rotateX = useSpring(useTransform(py, [0, 1], [5, -5]), spring);
+  const rotateY = useSpring(useTransform(px, [0, 1], [-6, 6]), spring);
+  const glowX = useTransform(px, (v) => `${v * 100}%`);
+  const glowY = useTransform(py, (v) => `${v * 100}%`);
+  const glow = useMotionTemplate`radial-gradient(420px circle at ${glowX} ${glowY}, rgba(255,255,255,0.16), transparent 60%)`;
+
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const drift = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+
+  function onMove(e) {
+    if (reduce) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    px.set((e.clientX - r.left) / r.width);
+    py.set((e.clientY - r.top) / r.height);
+  }
+  function onLeave() {
+    px.set(0.5);
+    py.set(0.5);
+  }
+
+  return (
+    <div ref={ref} className="relative [perspective:1200px]">
+      {/* Cadre lime décalé derrière la photo */}
+      <span
+        aria-hidden="true"
+        className="team-frame pointer-events-none absolute inset-0 translate-x-3 translate-y-3 rounded-[26px] border-2 border-[#B0FF5B]/70 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] md:translate-x-4 md:translate-y-4"
+      />
+      <motion.div
+        onMouseMove={onMove}
+        onMouseLeave={onLeave}
+        style={reduce ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
+        className="group/team relative"
+      >
+        <Link
+          href="/equipe"
+          aria-label="Rencontrer l'équipe Suzali Conseil"
+          className="relative block aspect-[4/3] overflow-hidden rounded-[26px] bg-[#123F35] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)] ring-1 ring-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B0FF5B]"
+        >
+          <motion.div className="absolute inset-[-7%]" style={reduce ? undefined : { y: drift }}>
+            <Image
+              src="/images/equipe-bureaux.webp"
+              alt="Hichem Hammouche et deux membres de l'équipe Suzali Conseil dans les bureaux"
+              fill
+              sizes="(max-width: 1024px) 100vw, 46vw"
+              className="object-cover object-[50%_40%] transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/team:scale-[1.06]"
+            />
+          </motion.div>
+
+          {/* Dégradé bas pour la légende + halo sous le curseur */}
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#0D332B]/85 via-[#0D332B]/10 to-transparent opacity-80 transition-opacity duration-500 group-hover/team:opacity-100"
+          />
+          {!reduce && (
+            <motion.span
+              aria-hidden="true"
+              className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/team:opacity-100"
+              style={{ background: glow }}
+            />
+          )}
+
+          {/* Pastille en haut */}
+          <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-[#0D332B]/70 px-3 py-1.5 text-[12px] font-semibold text-[#F7FAF8] ring-1 ring-white/15 backdrop-blur-md md:left-5 md:top-5">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#B0FF5B] opacity-60 motion-reduce:hidden" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#B0FF5B]" />
+            </span>
+            Nos bureaux
+          </span>
+
+          {/* Légende */}
+          <span className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-4 md:inset-x-6 md:bottom-6">
+            <span className="block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/team:-translate-y-1">
+              <span className="block font-heading text-lg font-semibold tracking-[-0.02em] text-[#F7FAF8] md:text-xl">
+                L&apos;équipe Suzali Conseil
+              </span>
+              <span className="mt-0.5 block text-[13px] text-[#C9D8D3] md:text-sm">
+                Rencontrez les personnes derrière vos campagnes
+              </span>
+            </span>
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#B0FF5B] text-[#0D332B] shadow-[0_10px_24px_-8px_rgba(176,255,91,0.6)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/team:rotate-45 group-hover/team:scale-110">
+              <ArrowUpRight size={20} strokeWidth={2.4} aria-hidden="true" />
+            </span>
+          </span>
+        </Link>
+      </motion.div>
+    </div>
+  );
+}
+
 const ProblemSolution = () => {
   return (
-    <section className="bg-[#0D332B] py-24 text-[#F7FAF8] md:py-32">
+    <section className="overflow-x-clip bg-[#0D332B] py-24 text-[#F7FAF8] md:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-7">
+        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
             <SectionHead
               tone="ink"
               title={
@@ -97,14 +206,8 @@ const ProblemSolution = () => {
             </Reveal>
           </div>
 
-          <Reveal variant="focus" delay={120} className="lg:col-span-5">
-            <ParallaxImage
-              src="/images/equipe-bureaux.webp"
-              alt="Hichem Hammouche et deux membres de l'équipe Suzali Conseil dans les bureaux"
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="aspect-[4/3] w-full rounded-[22px]"
-              imgClassName="object-[50%_40%]"
-            />
+          <Reveal variant="focus" delay={120} className="lg:col-span-6">
+            <TeamPhotoCard />
           </Reveal>
         </div>
 
