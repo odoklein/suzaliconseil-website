@@ -99,11 +99,11 @@ const ProblemSolution = () => {
 
           <Reveal variant="focus" delay={120} className="lg:col-span-5">
             <ParallaxImage
-              src="/images/equipeweb.png"
-              alt="L'équipe Suzali Conseil dans ses bureaux"
+              src="/images/equipe-bureaux.webp"
+              alt="Hichem Hammouche et deux membres de l'équipe Suzali Conseil dans les bureaux"
               sizes="(max-width: 1024px) 100vw, 40vw"
               className="aspect-[4/3] w-full rounded-[22px]"
-              imgClassName="object-[50%_45%]"
+              imgClassName="object-[50%_40%]"
             />
           </Reveal>
         </div>
