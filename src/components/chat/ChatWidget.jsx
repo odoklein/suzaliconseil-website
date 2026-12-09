@@ -3,7 +3,8 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUp, Loader2, Mail, MessageCircle, UserRound, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowUp, Mail, MessageCircle, UserRound, X } from "lucide-react";
 
 /*
  * Bulle de chat du site : assistant IA (OpenAI) + messagerie de l'équipe.
@@ -23,7 +24,15 @@ const SUGGESTIONS = [
 ];
 
 const WELCOME =
-  "Bonjour ! Je suis l'assistant de Suzali Conseil. Posez-moi vos questions sur nos offres de prospection B2B et nos services digitaux. Un conseiller peut aussi prendre le relais.";
+  "Salut 👋 Je suis l'assistant de Suzali Conseil. Une question sur nos offres de prospection B2B ou nos services digitaux ? Je vous réponds tout de suite, et un conseiller peut prendre le relais.";
+
+// Easing maison (DESIGN.md) et ressort des « pops ».
+const EASE = [0.16, 1, 0.3, 1];
+const POP = { type: "spring", stiffness: 420, damping: 24, mass: 0.8 };
+const TEASER_KEY = "suzali-chat-teaser-seen";
+const TEASER_DELAY_MS = 2500;
+const TEASER_TYPING_MS = 1100;
+const TEASER_VISIBLE_MS = 14000;
 
 function loadSession() {
   try {
@@ -58,6 +67,9 @@ export default function ChatWidget() {
   const [error, setError] = useState("");
   const [unread, setUnread] = useState(0);
   const [showContact, setShowContact] = useState(false);
+  // Petit message « Salut 👋 » au-dessus du bouton : hidden → typing → shown.
+  const [teaser, setTeaser] = useState("hidden");
+  const reduceMotion = useReducedMotion();
 
   const lastIdRef = useRef(0);
   const openRef = useRef(false);
@@ -160,8 +172,34 @@ export default function ChatWidget() {
     };
   }, [enabled, session, open, poll]);
 
+  // Le « Salut 👋 » apparaît une fois par visite, si la personne n'a pas encore écrit.
+  useEffect(() => {
+    if (!enabled || open || session) return undefined;
+    try {
+      if (window.sessionStorage.getItem(TEASER_KEY)) return undefined;
+    } catch {
+      /* stockage indisponible : on affiche quand même */
+    }
+    const timers = [
+      window.setTimeout(() => setTeaser("typing"), TEASER_DELAY_MS),
+      window.setTimeout(() => setTeaser("shown"), TEASER_DELAY_MS + TEASER_TYPING_MS),
+      window.setTimeout(() => dismissTeaser(), TEASER_DELAY_MS + TEASER_TYPING_MS + TEASER_VISIBLE_MS),
+    ];
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [enabled, open, session]);
+
+  function dismissTeaser() {
+    setTeaser("hidden");
+    try {
+      window.sessionStorage.setItem(TEASER_KEY, "1");
+    } catch {
+      /* rien */
+    }
+  }
+
   useEffect(() => {
     if (open) {
+      dismissTeaser();
       setUnread(0);
       window.setTimeout(() => inputRef.current?.focus(), 50);
     }
@@ -257,37 +295,131 @@ export default function ChatWidget() {
 
   return (
     <>
+      {/* « Salut 👋 » */}
+      <AnimatePresence>
+        {teaser !== "hidden" && !open && (
+          <motion.div
+            key="teaser"
+            role="status"
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.6, y: 14 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.88, y: 8, transition: { duration: 0.18, ease: "easeIn" } }}
+            transition={reduceMotion ? { duration: 0.2 } : POP}
+            style={{ transformOrigin: "bottom right" }}
+            className="fixed bottom-[5.25rem] right-4 z-[9980] w-[min(17.5rem,calc(100vw-2rem))] md:bottom-[6.25rem] md:right-6"
+          >
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              className="block w-full rounded-[20px] rounded-br-[6px] bg-white px-4 py-3.5 pr-9 text-left text-[#0D332B] shadow-[0_24px_50px_-18px_rgba(13,51,43,0.45)] ring-1 ring-[#0D332B]/10 transition-shadow hover:shadow-[0_28px_60px_-18px_rgba(13,51,43,0.55)]"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                {teaser === "typing" ? (
+                  <motion.span key="dots" exit={{ opacity: 0, transition: { duration: 0.12 } }} className="flex h-10 items-center">
+                    <TypingDots />
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="text"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, ease: EASE }}
+                    className="block"
+                  >
+                    <span className="block font-heading text-[17px] font-semibold tracking-[-0.02em]">
+                      Salut{" "}
+                      <motion.span
+                        aria-hidden="true"
+                        className="inline-block origin-[70%_80%]"
+                        animate={reduceMotion ? undefined : { rotate: [0, 18, -8, 16, -4, 10, 0] }}
+                        transition={{ duration: 1.4, delay: 0.25, ease: "easeInOut" }}
+                      >
+                        👋
+                      </motion.span>
+                    </span>
+                    <span className="mt-1 block text-[14px] leading-snug text-[#4E605B]">
+                      Une question sur nos offres ? Je vous réponds tout de suite.
+                    </span>
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </button>
+            <button
+              type="button"
+              onClick={dismissTeaser}
+              aria-label="Masquer le message"
+              className="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full text-[#4E605B] transition-colors hover:bg-[#F1F4F2] hover:text-[#0D332B]"
+            >
+              <X size={14} aria-hidden="true" />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Lanceur */}
-      <button
+      <motion.button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="suzali-chat-panel"
         aria-label={open ? "Fermer le chat" : "Ouvrir le chat avec Suzali Conseil"}
-        className={`fixed bottom-4 right-4 z-[9980] flex h-14 items-center gap-2.5 rounded-full bg-[#0D332B] pl-4 pr-5 text-sm font-semibold text-[#F7FAF8] shadow-[0_20px_40px_-14px_rgba(13,51,43,0.65)] ring-1 ring-white/10 transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-[#1A4D43] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B0FF5B] md:bottom-6 md:right-6 ${
+        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.4, y: 24 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={reduceMotion ? { duration: 0.2 } : { ...POP, delay: 0.15 }}
+        whileHover={reduceMotion ? undefined : { y: -3, scale: 1.03 }}
+        whileTap={reduceMotion ? undefined : { scale: 0.94 }}
+        className={`fixed bottom-4 right-4 z-[9980] flex h-14 items-center gap-2.5 rounded-full bg-[#0D332B] pl-4 pr-5 text-sm font-semibold text-[#F7FAF8] shadow-[0_20px_40px_-14px_rgba(13,51,43,0.65)] ring-1 ring-white/10 transition-colors duration-300 hover:bg-[#1A4D43] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B0FF5B] md:bottom-6 md:right-6 ${
           open ? "max-sm:hidden" : ""
         }`}
       >
-        <span className="relative">
-          {open ? <X size={20} aria-hidden="true" /> : <MessageCircle size={20} aria-hidden="true" />}
+        {!open && <span aria-hidden="true" className="chat-pulse pointer-events-none absolute inset-0 rounded-full" />}
+        <span className="relative flex h-5 w-5 items-center justify-center">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={open ? "close" : "chat"}
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, rotate: -90, scale: 0.5 }}
+              animate={{ opacity: 1, rotate: 0, scale: 1 }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, rotate: 90, scale: 0.5 }}
+              transition={{ duration: 0.22, ease: EASE }}
+              className="flex"
+            >
+              {open ? <X size={20} aria-hidden="true" /> : <MessageCircle size={20} aria-hidden="true" />}
+            </motion.span>
+          </AnimatePresence>
           {!open && (
             <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#B0FF5B] ring-2 ring-[#0D332B]" />
           )}
         </span>
-        <span className="hidden sm:inline">{open ? "Fermer" : "Une question ?"}</span>
-        {unread > 0 && !open && (
-          <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#B0FF5B] px-1.5 text-[11px] font-bold text-[#0D332B] tabular-nums">
-            {unread}
-          </span>
-        )}
-      </button>
+        <span className="relative hidden sm:inline">{open ? "Fermer" : "Une question ?"}</span>
+        <AnimatePresence>
+          {unread > 0 && !open && (
+            <motion.span
+              key="unread"
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              exit={{ scale: 0 }}
+              transition={POP}
+              className="relative ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#B0FF5B] px-1.5 text-[11px] font-bold text-[#0D332B] tabular-nums"
+            >
+              {unread}
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </motion.button>
 
+      <AnimatePresence>
       {open && (
-        <section
+        <motion.section
+          key="panel"
           id="suzali-chat-panel"
           role="dialog"
           aria-label="Chat avec Suzali Conseil"
-          className="chat-panel-in fixed inset-0 z-[9985] flex flex-col overflow-hidden bg-[#FCFDFC] text-[#0D332B] sm:inset-auto sm:bottom-24 sm:right-4 sm:h-[min(620px,calc(100dvh-8rem))] sm:w-[390px] sm:rounded-[22px] sm:shadow-[0_50px_90px_-40px_rgba(0,0,0,0.55)] sm:ring-1 sm:ring-[#0D332B]/10 md:right-6"
+          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 28, scale: 0.94 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.97, transition: { duration: 0.2, ease: [0.4, 0, 1, 1] } }}
+          transition={{ duration: 0.45, ease: EASE }}
+          style={{ transformOrigin: "bottom right" }}
+          className="fixed inset-0 z-[9985] flex flex-col overflow-hidden bg-[#FCFDFC] text-[#0D332B] sm:inset-auto sm:bottom-24 sm:right-4 sm:h-[min(620px,calc(100dvh-8rem))] sm:w-[390px] sm:rounded-[22px] sm:shadow-[0_50px_90px_-40px_rgba(0,0,0,0.55)] sm:ring-1 sm:ring-[#0D332B]/10 md:right-6"
         >
           {/* En-tête */}
           <header className="flex shrink-0 items-start justify-between gap-3 bg-[#0D332B] px-5 pb-4 pt-5 text-[#F7FAF8]">
@@ -362,10 +494,18 @@ export default function ChatWidget() {
             ))}
 
             {sending && !teamMode && (
-              <div className="flex items-center gap-2 text-[13px] text-[#4E605B]" role="status">
-                <Loader2 size={14} className="animate-spin" aria-hidden="true" />
-                L&apos;assistant écrit…
-              </div>
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, ease: EASE }}
+                className="flex"
+                role="status"
+              >
+                <span className="sr-only">L&apos;assistant écrit…</span>
+                <span className="rounded-[16px] rounded-bl-[6px] bg-[#F1F4F2] px-4 py-3">
+                  <TypingDots />
+                </span>
+              </motion.div>
             )}
 
             {showContact && !hasEmail && (
@@ -457,25 +597,55 @@ export default function ChatWidget() {
               </Link>
             </p>
           </div>
-        </section>
+        </motion.section>
       )}
+      </AnimatePresence>
     </>
   );
 }
 
 const LABELS = { assistant: "Assistant IA", admin: "Conseiller Suzali" };
 
+/* Trois points qui rebondissent l'un après l'autre. */
+function TypingDots() {
+  const reduce = useReducedMotion();
+  return (
+    <span className="flex items-center gap-1" aria-hidden="true">
+      {[0, 1, 2].map((i) => (
+        <motion.span
+          key={i}
+          className="h-2 w-2 rounded-full bg-[#0D332B]/45"
+          animate={reduce ? { opacity: [0.4, 1, 0.4] } : { y: [0, -5, 0], opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 0.9, repeat: Infinity, ease: "easeInOut", delay: i * 0.15 }}
+        />
+      ))}
+    </span>
+  );
+}
+
 function Bubble({ role, content, pending }) {
+  const reduce = useReducedMotion();
+  const enter = {
+    initial: reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.97 },
+    animate: { opacity: 1, y: 0, scale: 1 },
+    transition: { duration: 0.38, ease: EASE },
+  };
   if (role === "system") {
     return (
-      <p className="mx-auto max-w-[92%] rounded-[12px] bg-[#F6F7F4] px-3 py-2 text-center text-[13px] leading-snug text-[#4E605B]">
+      <motion.p
+        {...enter}
+        className="mx-auto max-w-[92%] rounded-[12px] bg-[#F6F7F4] px-3 py-2 text-center text-[13px] leading-snug text-[#4E605B]">
         {content}
-      </p>
+      </motion.p>
     );
   }
   const mine = role === "visitor";
   return (
-    <div className={`flex ${mine ? "justify-end" : "justify-start"}`}>
+    <motion.div
+      {...enter}
+      style={{ transformOrigin: mine ? "bottom right" : "bottom left" }}
+      className={`flex ${mine ? "justify-end" : "justify-start"}`}
+    >
       <div className={`max-w-[86%] ${pending ? "opacity-60" : ""}`}>
         {!mine && (
           <p className="mb-1 px-1 text-[11px] font-semibold text-[#4E605B]">{LABELS[role] || ""}</p>
@@ -492,7 +662,7 @@ function Bubble({ role, content, pending }) {
           <RichText text={content} light={mine} />
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
