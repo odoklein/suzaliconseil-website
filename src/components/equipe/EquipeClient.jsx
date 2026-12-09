@@ -105,15 +105,15 @@ const STATS = [
 
 /*
  * Photos of the team at work (portraits 3:4, public/images/equipe/).
- * No names: alt texts describe the scene only.
+ * No names: alt texts describe the scene only; an optional label names the role, never a person.
  */
 const TEAM_PHOTOS = [
-  { src: "/images/equipe/equipe-1-v4.webp", alt: "Membre de l'équipe commerciale au clavier, casque autour du cou, carnet de notes sur le bureau" },
+  { src: "/images/equipe/equipe-1-v5.webp", alt: "Membre de l'équipe commerciale au clavier, casque autour du cou, carnet de notes sur le bureau", label: "Prospection" },
   { src: "/images/equipe/equipe-2-v3.webp", alt: "Membre de l'équipe commerciale concentré sur son écran pendant un appel" },
   { src: "/images/equipe/equipe-3-v2.webp", alt: "Membre de l'équipe commerciale en appel sur son ordinateur portable" },
   { src: "/images/equipe/equipe-4-v2.webp", alt: "Membre de l'équipe commerciale prenant des notes pendant un appel" },
-  { src: "/images/equipe/equipe-5-v2.webp", alt: "Membre de l'équipe commerciale en appel, casque micro, relisant un fichier de prospection à son poste" },
-  { src: "/images/equipe/equipe-6-v2.webp", alt: "Membre de l'équipe commerciale souriant à son poste de travail, casque autour du cou" },
+  { src: "/images/equipe/equipe-5-v3.webp", alt: "Membre de l'équipe commerciale en appel, casque micro, relisant un fichier de prospection à son poste", label: "Qualification" },
+  { src: "/images/equipe/equipe-6-v3.webp", alt: "Membre de l'équipe commerciale souriant à son poste de travail, casque autour du cou", label: "Prise de RDV" },
   { src: "/images/equipe/equipe-7-v3.webp", alt: "Membre de l'équipe commerciale en appel, lunettes et casque, au clavier" },
 ];
 
@@ -167,6 +167,11 @@ function TeamPhotos() {
                 sizes="(min-width: 1280px) 300px, (min-width: 1024px) 23vw, 48vw"
                 className="object-cover"
               />
+              {photo.label && (
+                <p className="absolute bottom-3 left-3 whitespace-nowrap rounded-full bg-[#0D332B]/85 px-3 py-1.5 text-[11px] font-semibold tracking-[-0.01em] text-[#F7FAF8] md:bottom-4 md:left-4 md:text-[13px]">
+                  {photo.label}
+                </p>
+              )}
             </Reveal>
           ))}
           <li className="flex aspect-[3/4] flex-col justify-end rounded-2xl bg-[#0D332B] p-5 text-[#F7FAF8] md:p-7">
