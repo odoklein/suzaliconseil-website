@@ -36,6 +36,12 @@ export default async function DashboardLayout({ children }) {
           >
             Messagerie du chat
           </Link>
+          <a
+            href="/admin/plans/plan-decembre-biba"
+            className="text-xs font-semibold text-white/80 hover:text-white transition-colors px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15"
+          >
+            Plan SEO décembre
+          </a>
           <Link
             href="/actualites"
             className="text-xs text-white/50 hover:text-white/80 transition-colors font-medium"
