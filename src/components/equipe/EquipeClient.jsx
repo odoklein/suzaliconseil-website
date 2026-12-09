@@ -108,7 +108,7 @@ const STATS = [
  * No names: alt texts describe the scene only.
  */
 const TEAM_PHOTOS = [
-  { src: "/images/equipe/equipe-1-v3.webp", alt: "Membre de l'équipe commerciale en appel, casque micro, face à son écran" },
+  { src: "/images/equipe/equipe-1-v4.webp", alt: "Membre de l'équipe commerciale au clavier, casque autour du cou, carnet de notes sur le bureau" },
   { src: "/images/equipe/equipe-2-v3.webp", alt: "Membre de l'équipe commerciale concentré sur son écran pendant un appel" },
   { src: "/images/equipe/equipe-3-v2.webp", alt: "Membre de l'équipe commerciale en appel sur son ordinateur portable" },
   { src: "/images/equipe/equipe-4-v2.webp", alt: "Membre de l'équipe commerciale prenant des notes pendant un appel" },
