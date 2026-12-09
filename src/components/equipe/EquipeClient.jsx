@@ -112,8 +112,8 @@ const TEAM_PHOTOS = [
   { src: "/images/equipe/equipe-2-v3.webp", alt: "Membre de l'équipe commerciale concentré sur son écran pendant un appel" },
   { src: "/images/equipe/equipe-3-v2.webp", alt: "Membre de l'équipe commerciale en appel sur son ordinateur portable" },
   { src: "/images/equipe/equipe-4-v2.webp", alt: "Membre de l'équipe commerciale prenant des notes pendant un appel" },
-  { src: "/images/equipe/equipe-5.webp", alt: "Membre de l'équipe commerciale relisant un fichier de prospection à son poste" },
-  { src: "/images/equipe/equipe-6.webp", alt: "Membre de l'équipe commerciale souriant à son poste de travail" },
+  { src: "/images/equipe/equipe-5-v2.webp", alt: "Membre de l'équipe commerciale en appel, casque micro, relisant un fichier de prospection à son poste" },
+  { src: "/images/equipe/equipe-6-v2.webp", alt: "Membre de l'équipe commerciale souriant à son poste de travail, casque autour du cou" },
   { src: "/images/equipe/equipe-7-v3.webp", alt: "Membre de l'équipe commerciale en appel, lunettes et casque, au clavier" },
 ];
 
