@@ -562,3 +562,12 @@ Also made (outside git): post-visio sales PDF `commercial/Suzali-Conseil-Offres.
 **To do by hand**
 - Say whether prices are HT; neither the site nor the PDF says so.
 - Optional: mention the Pack Lancement on `/services/marketing-b2b-externalise`, where its card's button leads.
+
+## 2026-12-09 — `/equipe`: three women in the team photos (PR #39)
+
+Owner's request (and Hichem's email of 2026-12-08: « ajouter des filles aussi »). In « L'équipe au travail », three of the seven photos were replaced with images supplied by the owner: photo 1 (grey t-shirt, red toy car) → `equipe-1-v4.webp`, woman in a blazer; photo 5 (hoodie) → `equipe-5-v2.webp`, woman on a call reading a sheet; photo 6 (hoodie, cap) → `equipe-6-v2.webp`, smiling woman in a grey overshirt. New file names, French alt texts updated without names, old files removed (images only, no page URL changed). Owner saw desktop and mobile captures of a local build before the OK.
+
+Merged 2026-12-09 (`db2ba3a`), live about 7 minutes later. Production (14:51 Paris): `/equipe` 200, same `<title>`, self canonical, `index, follow`, one H1, 7 photos with 7 alts, the three new images 200.
+
+**To do by hand**
+- Owner: keep the consent of each person shown, if they are real employees.
