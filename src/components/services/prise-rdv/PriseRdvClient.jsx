@@ -43,7 +43,7 @@ const BENEFITS = [
     title: "Payé au rendez-vous validé",
     description:
       "Vos commerciaux se concentrent sur le closing. La part variable s'applique aux rendez-vous validés selon vos critères.",
-    meta: "150 € · Par RDV validé",
+    meta: "150 € HT · Par RDV validé",
   },
 ];
 
@@ -73,7 +73,7 @@ const STEPS = [
 // Offer terms (see "Vente au Rendez-Vous" in the catalogue), not outcomes.
 const OUTCOMES = [
   { value: "10 RDV", label: "Minimum par campagne" },
-  { value: "150 €", label: "Par rendez-vous validé et honoré" },
+  { value: "150 € HT", label: "Par rendez-vous validé et honoré" },
 ];
 
 const STRONG = "font-semibold text-[#0D332B]";
@@ -166,7 +166,7 @@ export default function PriseRdvClient({ children }) {
         title="Des rendez-vous qualifiés, payés quand ils ont lieu"
         intro={
           <span className="block font-mono text-[0.85rem] tracking-normal md:text-[0.9rem]">
-            Ciblage ICP · Qualification BANT · Sync CRM · 150 € par RDV honoré
+            Ciblage ICP · Qualification BANT · Sync CRM · 150 € HT par RDV honoré
           </span>
         }
         primary={{ label: "Démarrer ma prise de RDV", href: "/contact" }}

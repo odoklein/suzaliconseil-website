@@ -15,7 +15,7 @@ const stats = [
   },
   {
     figure: "150 €",
-    title: "Par rendez-vous validé et honoré",
+    title: "HT par rendez-vous validé et honoré",
     description:
       "Une part variable par rendez-vous validé selon vos critères, en plus du forfait.",
     href: "/services/prise-rendez-vous-b2b",

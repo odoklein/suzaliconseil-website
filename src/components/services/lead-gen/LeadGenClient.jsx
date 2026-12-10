@@ -77,7 +77,7 @@ const STEPS = [
 const COMMITMENTS = [
   { value: "7 jours", label: "Lancement", note: "Après validation du ciblage et des messages" },
   { value: "Écrits", label: "Objectifs", note: "Fixés au cadrage, revus chaque semaine" },
-  { value: "7 €", label: "Par lead qualifié", note: "Offre Qualification de leads, dès 100 leads" },
+  { value: "7 € HT", label: "Par lead qualifié", note: "Offre Qualification de leads, dès 100 leads" },
   { value: "Hebdo", label: "Reporting", note: "Volumes, réponses et rendez-vous" },
 ];
 

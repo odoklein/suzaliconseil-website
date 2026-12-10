@@ -13,6 +13,7 @@ const spec = (price, extra) => ({
   "@type": "UnitPriceSpecification",
   price: String(price),
   priceCurrency: "EUR",
+  valueAddedTaxIncluded: false,
   ...extra,
 });
 

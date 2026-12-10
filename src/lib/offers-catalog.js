@@ -7,7 +7,7 @@ export const STARTER_OFFER = {
   serviceHref: "/services/marketing-b2b-externalise",
   name: "Pack Lancement",
   price: "899 €",
-  billing: "/mois · 3 mois maximum",
+  billing: "HT/mois · 3 mois maximum",
   description:
     "L'offre test tout inclus pour les startups et petites PME : fichier, emailing, appels et suivi, sur 3 mois maximum.",
   features: [
@@ -30,7 +30,7 @@ export const STARTER_OFFER = {
 export const OFFER_CATEGORIES = [
   {
     id: "contact",
-    label: "Centre de Contact",
+    label: "Prospection & RDV",
     headline: "Prospection, fichiers et RDV dans un seul cockpit.",
     summary:
       "Des offres commerciales modulaires pour lancer, nourrir et transformer vos campagnes B2B.",
@@ -47,9 +47,9 @@ export const OFFER_CATEGORIES = [
             serviceHref: "/services/prospection-commerciale-externalisee",
             name: "Growth Standard",
             price: "1 590 €",
-            billing: "/mois + 150 € par RDV validé et honoré",
+            billing: "HT/mois + 150 € HT par RDV validé et honoré",
             description:
-              "Le plan growth est intégré au Centre de Contact pour piloter l'acquisition et les rendez-vous.",
+              "Pour nous confier toute votre prospection : une équipe dédiée sur quatre canaux. Les 150 € HT ne sont dus que pour un rendez-vous qui a eu lieu.",
             features: [
               "Prospection multicanale",
               "Reporting hebdomadaire",
@@ -62,9 +62,9 @@ export const OFFER_CATEGORIES = [
             serviceHref: "/services/prise-rendez-vous-b2b",
             name: "Vente au Rendez-Vous",
             price: "599 €",
-            billing: "setup + 55 € par RDV",
+            billing: "HT de mise en place + 55 € HT par RDV",
             description:
-              "Audit, script, téléconseillers et suivi en temps réel pour remplir votre agenda.",
+              "Pour un besoin centré sur le téléphone, sans abonnement mensuel : une mise en place, puis un prix par rendez-vous. 10 RDV minimum.",
             features: [
               "10 RDV minimum",
               "Formation des téléconseillers",
@@ -77,9 +77,9 @@ export const OFFER_CATEGORIES = [
             serviceHref: "/services/qualification-leads-b2b",
             name: "Qualification de Leads",
             price: "7 €",
-            billing: "/lead qualifié",
+            billing: "HT/lead qualifié",
             description:
-              "Une cellule d'appel pour transformer vos leads existants en opportunités exploitables.",
+              "Pour les leads que vous avez déjà (formulaires, salons, inbound) : une cellule d'appel les rappelle et les qualifie.",
             features: [
               "Minimum 100 leads",
               "Jusqu'à 5 appels par lead sur 10 jours",
@@ -101,7 +101,7 @@ export const OFFER_CATEGORIES = [
             serviceHref: "/services/fichier-prospection-b2b",
             name: "Fichier Starter",
             price: "290 €",
-            billing: "500 contacts",
+            billing: "HT · 500 contacts",
             description:
               "Un fichier prêt à prospecter pour tester une cible rapidement.",
             features: [
@@ -116,7 +116,7 @@ export const OFFER_CATEGORIES = [
             serviceHref: "/services/campagnes-email-sms-b2b",
             name: "Pack Full Campagne",
             price: "890 €",
-            billing: "/mois",
+            billing: "HT/mois",
             description:
               "Emailing massif et relance SMS ciblée sur les contacts ayant ouvert ou cliqué.",
             features: [
@@ -149,7 +149,7 @@ export const OFFER_CATEGORIES = [
             id: "digital-site-vitrine",
             name: "Site Vitrine",
             price: "1 200 €",
-            billing: "projet",
+            billing: "HT · projet",
             subscription: "Abonnement optionnel dès 89 €/mois",
             description:
               "Site 5 pages, responsive, rapide et prêt pour la conversion locale ou B2B.",
@@ -164,7 +164,7 @@ export const OFFER_CATEGORIES = [
             id: "digital-site-avance",
             name: "Site Avancé",
             price: "3 500 €",
-            billing: "projet",
+            billing: "HT · projet",
             subscription: "Abonnement optionnel dès 190 €/mois",
             description:
               "Site complet pour contenus, formulaires avancés, tracking et parcours de conversion.",

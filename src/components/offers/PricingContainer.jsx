@@ -65,7 +65,7 @@ export default function PricingContainer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHead
           title="Choisissez ce que vous voulez obtenir, pas seulement une prestation."
-          intro="Comparez les offres selon votre objectif : générer des leads B2B, obtenir des rendez-vous, convertir plus de trafic ou structurer votre écosystème digital."
+          intro="Comparez les offres selon votre objectif : générer des leads B2B, obtenir des rendez-vous, convertir plus de trafic ou structurer votre écosystème digital. Tous les prix sont hors taxes."
           size="md"
           className="max-w-4xl"
         />

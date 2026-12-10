@@ -16,8 +16,10 @@ import { OFFER_PRICING } from "./offers-pricing-meta.js";
  * aucun Offer JSON-LD (un Offer dont le prix ne correspond pas au texte visible
  * est interdit).
  *
- *   Growth Standard       1 590 € par mois + 150 € par RDV validé et honoré
- *   Vente au Rendez-Vous  599 € de mise en place + 55 € par RDV
+ *   Growth Standard       1 590 € HT par mois + 150 € HT par RDV validé et honoré
+ *   Vente au Rendez-Vous  599 € HT de mise en place + 55 € HT par RDV
+ *
+ * Tous les prix du site sont hors taxes (décision du 2026-12-10).
  *
  * Il n'existe PAS d'offre « 150 € par rendez-vous » seule : ces 150 € sont la
  * part variable de Growth Standard, qui s'ajoute à l'abonnement mensuel.
@@ -33,7 +35,7 @@ export const GROWTH_STANDARD = {
   monthly: growth.price, // « 1 590 € »
   perRdv: `${growthPricing.usage.amount} €`, // « 150 € »
   perRdvLabel: growthPricing.usage.label, // « par RDV validé et honoré »
-  line: `${growth.price} par mois + ${growthPricing.usage.amount} € ${growthPricing.usage.label}`,
+  line: `${growth.price} HT par mois + ${growthPricing.usage.amount} € HT ${growthPricing.usage.label}`,
   amounts: { monthly: growthPricing.amount, perRdv: growthPricing.usage.amount },
 };
 
@@ -43,6 +45,6 @@ export const VENTE_AU_RDV = {
   href: vente.serviceHref,
   setup: vente.price, // « 599 € »
   perRdv: `${ventePricing.usage.amount} €`, // « 55 € »
-  line: `${vente.price} de mise en place + ${ventePricing.usage.amount} € par RDV`,
+  line: `${vente.price} HT de mise en place + ${ventePricing.usage.amount} € HT par RDV`,
   amounts: { setup: ventePricing.amount, perRdv: ventePricing.usage.amount },
 };
