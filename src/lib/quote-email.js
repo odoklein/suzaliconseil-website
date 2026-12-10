@@ -93,7 +93,7 @@ export function orderLink({ offers, fullName, companyName, phone }) {
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-/* Mots clés surlignés dans la couleur d'accent, texte foncé pour rester lisible. */
+/* Mots clés en gras, sans couleur. */
 const KEYWORDS = [
   "téléconseiller dédié",
   "script d'appels",
@@ -115,7 +115,7 @@ const KEYWORD_PATTERN = new RegExp(KEYWORDS.map((k) => escapeHtml(k)).join("|"),
 const rich = (text) =>
   escapeHtml(text).replace(
     KEYWORD_PATTERN,
-    (k) => `<strong style="background-color:#b0ff5b;color:#0d332b;padding:0 3px;border-radius:3px">${k}</strong>`,
+    (k) => `<strong>${k}</strong>`,
   );
 
 /* Titre de section : pastille sombre, texte accent. */
