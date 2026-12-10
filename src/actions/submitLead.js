@@ -15,6 +15,7 @@ import {
   offerSummaryText,
 } from "../lib/email-templates";
 import { SITE_URL } from "../lib/seo";
+import { isQuotable, quoteHtml, quoteText } from "../lib/quote-email";
 
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -107,11 +108,18 @@ export async function submitLead(formData) {
     ? sendMail({
         to: email,
         replyTo: process.env.LEADS_TO || process.env.CONTACT_TO || CONTACT_EMAIL,
-        subject: offerName
-          ? `Votre demande : ${offerName} — Suzali Conseil`
-          : "Votre demande à Suzali Conseil",
-        text: confirmationText({ fullName, offers, offerName, phone, companyName }),
-        html: confirmationHtml({ fullName, offers, offerName, phone, companyName }),
+        subject: isQuotable(offers)
+          ? `Votre devis : ${offerName} — Suzali Conseil`
+          : offerName
+            ? `Votre demande : ${offerName} — Suzali Conseil`
+            : "Votre demande à Suzali Conseil",
+        // Offre à prix affiché : devis. Sinon (sur devis) : simple accusé de réception.
+        text: isQuotable(offers)
+          ? quoteText({ fullName, offers, phone, companyName })
+          : confirmationText({ fullName, offers, offerName, phone, companyName }),
+        html: isQuotable(offers)
+          ? quoteHtml({ fullName, offers, phone, companyName })
+          : confirmationHtml({ fullName, offers, offerName, phone, companyName }),
       }).then(() => Boolean(process.env.SMTP_USER && process.env.SMTP_PASS))
     : Promise.resolve(false);
 

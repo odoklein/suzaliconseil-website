@@ -30,28 +30,37 @@ export const CONTACT_PHONE = "06 43 63 81 10";
  * @param {{ preheader?: string, title: string, body: string, cta?: { label: string, href: string } }} options
  *        body est du HTML déjà échappé.
  */
-export function emailLayout({ preheader = "", title, body, cta }) {
+export function emailLayout({ preheader = "", title, body, cta, responsive = false }) {
+  // Outlook ignore max-width : un tableau fantôme fixe la largeur. Le style réduit les marges sur mobile.
+  const mobileStyle = responsive
+    ? `<style>@media only screen and (max-width:480px){.sc-pad{padding-left:18px!important;padding-right:18px!important}.sc-box{padding-left:16px!important;padding-right:16px!important}}</style>`
+    : "";
+  const msoOpen = responsive
+    ? `<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" align="center"><tr><td><![endif]-->`
+    : "";
+  const msoClose = responsive ? `<!--[if mso]></td></tr></table><![endif]-->` : "";
+  const pad = responsive ? ` class="sc-pad"` : "";
   const button = cta
     ? `<p style="margin:28px 0 8px"><a href="${escapeHtml(cta.href)}" style="display:inline-block;background:#0d332b;color:#f7faf8;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:999px">${escapeHtml(cta.label)}</a></p>`
     : "";
   return `<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title></head>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title>${mobileStyle}</head>
 <body style="margin:0;background:#f6f7f4;font-family:Arial,Helvetica,sans-serif;color:#0d332b">
 <span style="display:none;max-height:0;overflow:hidden">${escapeHtml(preheader)}</span>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f7f4;padding:24px 12px">
 <tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:20px;overflow:hidden">
-<tr><td style="background:#0d332b;padding:22px 32px;color:#f7faf8;font-size:18px;font-weight:700;letter-spacing:-0.02em">Suzali Conseil<span style="color:#b0ff5b">.</span></td></tr>
-<tr><td style="padding:32px;font-size:15px;line-height:1.6;color:#2c4640">
+${msoOpen}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:20px;overflow:hidden">
+<tr><td${pad} bgcolor="#0d332b" style="background:#0d332b;padding:22px 32px;color:#f7faf8;font-size:18px;font-weight:700;letter-spacing:-0.02em">Suzali Conseil<span style="color:#b0ff5b">.</span></td></tr>
+<tr><td${pad} style="padding:32px;font-size:15px;line-height:1.6;color:#2c4640">
 <h1 style="margin:0 0 18px;font-size:22px;line-height:1.25;color:#0d332b">${escapeHtml(title)}</h1>
 ${body}
 ${button}
 </td></tr>
-<tr><td style="padding:20px 32px;border-top:1px solid #e3e8e5;font-size:12px;line-height:1.6;color:#4e605b">
+<tr><td${pad} style="padding:20px 32px;border-top:1px solid #e3e8e5;font-size:12px;line-height:1.6;color:#4e605b">
 Suzali Conseil · 10 rue de la Paix, 75002 Paris<br>
 <a href="mailto:${CONTACT_EMAIL}" style="color:#0d332b">${CONTACT_EMAIL}</a> · ${CONTACT_PHONE} · <a href="${SITE_URL}" style="color:#0d332b">suzaliconseil.com</a>
 </td></tr>
-</table>
+</table>${msoClose}
 </td></tr>
 </table>
 </body></html>`;
