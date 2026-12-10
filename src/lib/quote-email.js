@@ -6,7 +6,7 @@
 import { CONTACT_EMAIL, CONTACT_PHONE, emailLayout, escapeHtml } from "./email-templates.js";
 import { SITE_URL } from "./seo.js";
 
-/** Lien officiel de réservation (le même que la fenêtre de rendez-vous du site). */
+/** Lien officiel de réservation : « Commander » y fait choisir un jour pour la visio de commande. */
 const VISIO_URL = "https://cal.eu/suzali-conseil";
 
 const PACK_ID = "contact-pack-lancement";
@@ -21,6 +21,7 @@ const PACK_QUOTE = {
     "Campagne emailing de 1 000 e-mails.",
     "Accès à votre espace client avec suivi en temps réel.",
     "Système de téléphonie VoIP et SMS.",
+    "Horaires : du lundi au vendredi, de 9 h à 17 h, avec une pause déjeuner de 1 h 30.",
   ],
 };
 
@@ -42,7 +43,7 @@ const STEPS = [
   ],
   [
     "Un téléconseiller dédié à votre activité",
-    "Votre interlocuteur unique travaille exclusivement pour votre entreprise, en votre nom. Il présente vos produits et services, prend des rendez-vous en visio, par téléphone ou en présentiel, relance vos devis, rappelle vos contacts, prospecte de nouveaux comptes et peut aller jusqu'au closing.",
+    "Votre interlocuteur unique travaille exclusivement pour votre entreprise. Il présente vos produits et services, prend des rendez-vous en visio, par téléphone ou en présentiel, relance vos devis, rappelle vos contacts, prospecte de nouveaux comptes et peut aller jusqu'au closing.",
   ],
   [
     "Des ajustements en continu",
@@ -56,11 +57,12 @@ const STEPS = [
 
 /* Conditions du Pack Lancement. Non reprises pour les offres facturées au RDV ou au lead. */
 const TERMS = [
-  ["Horaires", "du lundi au vendredi, de 9 h à 17 h, avec une pause déjeuner de 1 h 30."],
   ["Engagement", "sans engagement, par période d'un mois."],
   ["Facturation", "facturation mensuelle, sans frais cachés."],
 ];
 
+const WELCOME = "Merci de votre intérêt pour Suzali Conseil. Voici votre devis, avec le détail de l'offre choisie et son déroulement.";
+const ORDER_HINT = "Choisissez un jour dans le calendrier pour votre visio de commande.";
 const CLOSING = "Nous restons à votre écoute pour toute question complémentaire.";
 const PRICE_NOTE = "Prix hors taxes, tels qu'affichés sur suzaliconseil.com le jour de votre demande.";
 
@@ -79,20 +81,6 @@ const clientDetails = ({ fullName, companyName, phone }) =>
     phone ? ["Téléphone", phone] : null,
   ].filter(Boolean);
 
-/* Aucun parcours de commande en ligne n'existe : la commande part par email, pré-remplie. */
-export function orderLink({ offers, fullName, companyName, phone }) {
-  const subject = `Commande : ${offers.map((o) => o.name).join(" + ")}`;
-  const body = [
-    "Bonjour,",
-    "",
-    "Je souhaite commander :",
-    ...offers.map(quoted).map((o) => `- ${o.name} : ${o.price} ${o.billing || ""}`.trim()),
-    "",
-    ...clientDetails({ fullName, companyName, phone }).map(([k, v]) => `${k} : ${v}`),
-  ].join("\r\n");
-  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-
 /* Mots clés en gras, sans couleur. */
 const KEYWORDS = [
   "téléconseiller dédié",
@@ -104,7 +92,6 @@ const KEYWORDS = [
   "temps réel",
   "VoIP et SMS",
   "en visio",
-  "en votre nom",
   "closing",
   "CRM SuzaLink",
   "transcription de chaque appel",
@@ -165,27 +152,28 @@ const lines = (pairs, highlight = false) =>
 const box = (content, style) =>
   `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border-radius:14px;${style}"><tr><td class="sc-box" style="padding:18px 22px 12px">${content}</td></tr></table>`;
 
-function actionsHtml(details) {
+function actionsHtml() {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:28px 0 0">
 <tr><td align="center">
 <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:separate"><tr>
-<td align="center" bgcolor="#b0ff5b" style="background:#b0ff5b;border-radius:999px"><a href="${escapeHtml(orderLink(details))}" style="display:inline-block;padding:16px 56px;font-size:17px;font-weight:700;color:#0d332b;text-decoration:none">Commander</a></td>
+<td align="center" bgcolor="#b0ff5b" style="background:#b0ff5b;border-radius:999px"><a href="${VISIO_URL}" style="display:inline-block;padding:16px 56px;font-size:17px;font-weight:700;color:#0d332b;text-decoration:none">Commander</a></td>
 </tr></table>
 </td></tr>
-<tr><td align="center" style="padding:16px 0 4px"><a href="${VISIO_URL}" style="font-weight:600;color:#0d332b;text-decoration:underline">Planifier une visioconférence</a></td></tr>
+<tr><td align="center" style="padding:12px 0 0;font-size:13px;color:#4e605b">${ORDER_HINT}</td></tr>
 </table>`;
 }
 
 export function quoteHtml({ fullName, offers, phone, companyName }) {
   const details = { offers, fullName, companyName, phone };
   const body = `<p style="margin:0">Bonjour ${escapeHtml(fullName)},</p>
+<p style="margin:10px 0 0">${WELCOME}</p>
 ${offers.map(offerHtml).join("")}
 ${hasMission(offers) ? stepsHtml() : ""}
 ${hasPack(offers) ? heading("Conditions de la prestation") + box(lines(TERMS, true), "background:#f6f7f4;border-left:5px solid #b0ff5b") : ""}
 ${heading("Vos coordonnées")}
 ${box(lines(clientDetails(details)), "border:1px solid #e3e8e5;border-left:5px solid #1a4d43")}
 <p style="margin:26px 0 0">${CLOSING}</p>
-${actionsHtml(details)}
+${actionsHtml()}
 <p style="margin:22px 0 0;font-size:12px;color:#4e605b">${PRICE_NOTE}</p>`;
 
   return emailLayout({
@@ -214,6 +202,7 @@ export function quoteText({ fullName, offers, phone, companyName }) {
   return [
     "VOTRE DEVIS",
     `Bonjour ${fullName},`,
+    WELCOME,
     offerBlocks.join("\n\n"),
     hasMission(offers)
       ? ["Le déroulement", ...STEPS.map(([t, x], i) => `0${i + 1} — ${t}\n${x}`)].join("\n\n")
@@ -221,7 +210,7 @@ export function quoteText({ fullName, offers, phone, companyName }) {
     hasPack(offers) ? ["Conditions de la prestation", ...TERMS.map(([k, v]) => `${k} : ${v}`)].join("\n") : "",
     ["Vos coordonnées", ...clientDetails(details).map(([k, v]) => `${k} : ${v}`)].join("\n"),
     CLOSING,
-    `Commander : écrivez-nous à ${CONTACT_EMAIL}\nPlanifier une visioconférence : ${VISIO_URL}`,
+    `Commander : ${VISIO_URL}\n${ORDER_HINT}`,
     PRICE_NOTE,
     `Suzali Conseil\n${CONTACT_EMAIL} · ${CONTACT_PHONE} · ${SITE_URL}`,
   ]
