@@ -38,7 +38,7 @@ export const STATIC_LASTMOD = {
   "/services/digital/developpement-automatisation": "2026-10-23",
   "/offres": "2026-10-22",
   "/etudes-de-cas": "2026-10-22",
-  "/equipe": "2026-10-22",
+  "/equipe": "2026-12-10",
   "/actualites": "2026-10-22",
   "/contact": "2026-10-22",
   "/carriers": "2026-10-22",

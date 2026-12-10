@@ -49,10 +49,15 @@ const POLES = [
       "Développement, automatisation et design des outils qui soutiennent votre croissance.",
     members: [
       {
-        name: "Lead Développeur",
+        name: "Odo Klein",
         role: "Applications & Plateformes",
         description: "Sites, e-commerce et développement de SuzaLink CRM.",
         linkedin: null,
+        photo: {
+          src: "/images/equipe/odo-klein.webp",
+          alt: "Odo Klein, pôle Technologie de Suzali Conseil, dans les bureaux de l'agence",
+          position: "center 22%",
+        },
       },
       {
         name: "Ingénieur Automatisation",
