@@ -562,3 +562,9 @@ Also made (outside git): post-visio sales PDF `commercial/Suzali-Conseil-Offres.
 **To do by hand**
 - Say whether prices are HT; neither the site nor the PDF says so.
 - Optional: mention the Pack Lancement on `/services/marketing-b2b-externalise`, where its card's button leads.
+
+## 2026-12-10 — Offer email turned into a quote (owner approved)
+
+Files: `src/lib/quote-email.js` (new), `src/lib/email-templates.js`, `src/actions/submitLead.js`. « Commander » opens https://cal.eu/suzali-conseil. Checked locally: build, eslint, rendered preview; no real send tested.
+
+**To check by hand:** send one test request from the offers page and read the email in Gmail or Outlook; the offers page still shows the old Pack Lancement description.
