@@ -11,12 +11,11 @@ import {
   CONTACT_PHONE,
   emailLayout,
   escapeHtml,
-  missionHtml,
-  missionText,
   offerSummaryHtml,
   offerSummaryText,
 } from "../lib/email-templates";
 import { SITE_URL } from "../lib/seo";
+import { isQuotable, quoteHtml, quoteText } from "../lib/quote-email";
 
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -109,11 +108,18 @@ export async function submitLead(formData) {
     ? sendMail({
         to: email,
         replyTo: process.env.LEADS_TO || process.env.CONTACT_TO || CONTACT_EMAIL,
-        subject: offerName
-          ? `Votre demande : ${offerName} — Suzali Conseil`
-          : "Votre demande à Suzali Conseil",
-        text: confirmationText({ fullName, offers, offerName, phone, companyName }),
-        html: confirmationHtml({ fullName, offers, offerName, phone, companyName }),
+        subject: isQuotable(offers)
+          ? `Votre devis : ${offerName} — Suzali Conseil`
+          : offerName
+            ? `Votre demande : ${offerName} — Suzali Conseil`
+            : "Votre demande à Suzali Conseil",
+        // Offre à prix affiché : devis. Sinon (sur devis) : simple accusé de réception.
+        text: isQuotable(offers)
+          ? quoteText({ fullName, offers, phone, companyName })
+          : confirmationText({ fullName, offers, offerName, phone, companyName }),
+        html: isQuotable(offers)
+          ? quoteHtml({ fullName, offers, phone, companyName })
+          : confirmationHtml({ fullName, offers, offerName, phone, companyName }),
       }).then(() => Boolean(process.env.SMTP_USER && process.env.SMTP_PASS))
     : Promise.resolve(false);
 
@@ -154,11 +160,10 @@ function confirmationHtml({ fullName, offers, offerName, phone, companyName }) {
   const body = `<p style="margin:0 0 14px">Bonjour ${escapeHtml(fullName)},</p>
 <p style="margin:0 0 18px">Merci pour votre demande. Voici le récapitulatif de ce que vous avez demandé :</p>
 ${recap}
-${missionHtml(offers)}
 <p style="margin:0 0 6px;font-weight:600;color:#0d332b">Vos coordonnées</p>
 ${yourDetails}
 <p style="margin:18px 0 0">Notre équipe vous recontacte très rapidement pour cadrer votre besoin. Une question d'ici là ? Répondez simplement à cet email ou appelez-nous au ${CONTACT_PHONE}.</p>
-<p style="margin:14px 0 0;font-size:12px;color:#4e605b">Prix hors taxes, tels qu'affichés sur suzaliconseil.com le jour de votre demande.</p>`;
+<p style="margin:14px 0 0;font-size:12px;color:#4e605b">Prix tels qu'affichés sur suzaliconseil.com le jour de votre demande.</p>`;
 
   return emailLayout({
     preheader: offerName ? `Récapitulatif de votre demande : ${offerName}` : "Récapitulatif de votre demande",
@@ -176,9 +181,7 @@ function confirmationText({ fullName, offers, offerName, phone, companyName }) {
     "",
     offers.length ? offers.map(offerSummaryText).join("\n\n") : offerName ? `Offre : ${offerName}` : "",
     "",
-    missionText(offers),
-    "",
-    `Vos coordonnées :${[fullName, companyName, phone].filter(Boolean).join(" · ")}`,
+    `Vos coordonnées : ${[fullName, companyName, phone].filter(Boolean).join(" · ")}`,
     "",
     `Notre équipe vous recontacte très rapidement. Une question d'ici là ? Répondez à cet email ou appelez-nous au ${CONTACT_PHONE}.`,
     "",
