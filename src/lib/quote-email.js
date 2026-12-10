@@ -22,6 +22,8 @@ const PACK_QUOTE = {
     "Accès à votre espace client avec suivi en temps réel.",
     "Système de téléphonie VoIP et SMS.",
     "Horaires : du lundi au vendredi, de 9 h à 17 h, avec une pause déjeuner de 1 h 30.",
+    "Engagement : sans engagement, par période d'un mois.",
+    "Facturation : facturation mensuelle, sans frais cachés.",
   ],
 };
 
@@ -55,12 +57,6 @@ const STEPS = [
   ],
 ];
 
-/* Conditions du Pack Lancement. Non reprises pour les offres facturées au RDV ou au lead. */
-const TERMS = [
-  ["Engagement", "sans engagement, par période d'un mois."],
-  ["Facturation", "facturation mensuelle, sans frais cachés."],
-];
-
 const WELCOME = "Merci de votre intérêt pour Suzali Conseil. Voici votre devis, avec le détail de l'offre choisie et son déroulement.";
 const ORDER_HINT = "Choisissez un jour dans le calendrier pour votre visio de commande.";
 const CLOSING = "Nous restons à votre écoute pour toute question complémentaire.";
@@ -72,7 +68,6 @@ export const isQuotable = (offers) =>
 
 const quoted = (offer) => (offer.id === PACK_ID ? { ...offer, ...PACK_QUOTE } : offer);
 const hasMission = (offers) => offers.some((o) => MISSION_OFFER_IDS.has(o.id));
-const hasPack = (offers) => offers.some((o) => o.id === PACK_ID);
 
 const clientDetails = ({ fullName, companyName, phone }) =>
   [
@@ -144,9 +139,9 @@ function stepsHtml() {
   return `${heading("Le déroulement")}<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table>`;
 }
 
-const lines = (pairs, highlight = false) =>
+const lines = (pairs) =>
   pairs
-    .map(([k, v]) => `<p style="margin:0 0 6px"><strong style="color:#1a4d43">${escapeHtml(k)} :</strong> ${highlight ? rich(v) : escapeHtml(v)}</p>`)
+    .map(([k, v]) => `<p style="margin:0 0 6px"><strong style="color:#1a4d43">${escapeHtml(k)} :</strong> ${escapeHtml(v)}</p>`)
     .join("");
 
 const box = (content, style) =>
@@ -169,7 +164,6 @@ export function quoteHtml({ fullName, offers, phone, companyName }) {
 <p style="margin:10px 0 0">${WELCOME}</p>
 ${offers.map(offerHtml).join("")}
 ${hasMission(offers) ? stepsHtml() : ""}
-${hasPack(offers) ? heading("Conditions de la prestation") + box(lines(TERMS, true), "background:#f6f7f4;border-left:5px solid #b0ff5b") : ""}
 ${heading("Vos coordonnées")}
 ${box(lines(clientDetails(details)), "border:1px solid #e3e8e5;border-left:5px solid #1a4d43")}
 <p style="margin:26px 0 0">${CLOSING}</p>
@@ -207,7 +201,6 @@ export function quoteText({ fullName, offers, phone, companyName }) {
     hasMission(offers)
       ? ["Le déroulement", ...STEPS.map(([t, x], i) => `0${i + 1} — ${t}\n${x}`)].join("\n\n")
       : "",
-    hasPack(offers) ? ["Conditions de la prestation", ...TERMS.map(([k, v]) => `${k} : ${v}`)].join("\n") : "",
     ["Vos coordonnées", ...clientDetails(details).map(([k, v]) => `${k} : ${v}`)].join("\n"),
     CLOSING,
     `Commander : ${VISIO_URL}\n${ORDER_HINT}`,
