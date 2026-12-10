@@ -73,6 +73,77 @@ ${features ? `<p style="margin:12px 0 6px;font-weight:600;color:#0d332b">Ce qui 
 </td></tr></table>`;
 }
 
+/*
+ * Déroulé d'une mission avec téléconseiller dédié. Envoyé uniquement pour les
+ * offres de prospection : il serait faux pour un fichier ou un site web.
+ */
+const MISSION_OFFER_IDS = new Set([
+  "contact-pack-lancement",
+  "contact-growth-standard",
+  "contact-vente-rdv",
+  "contact-qualification-leads",
+]);
+
+const MISSION_TITLE = "Comment se déroule votre mission";
+const MISSION_INTRO =
+  "Plutôt que de recruter un téléprospecteur en interne, Suzali Conseil met à votre disposition un téléconseiller dédié pour développer votre activité commerciale.";
+
+const MISSION_STEPS = [
+  [
+    "Un téléconseiller dédié à votre activité",
+    "Votre interlocuteur unique travaille exclusivement pour votre entreprise, en votre nom. Il présente vos produits et services, prend des rendez-vous (visio, téléphone ou en présentiel), relance vos devis, rappelle vos contacts, prospecte de nouveaux comptes et peut aller jusqu'au closing.",
+  ],
+  [
+    "Une mise en place préparée avec vous",
+    "Avant le premier appel, nous définissons ensemble le secteur géographique, le script et les cibles.",
+  ],
+  [
+    "Des ajustements en continu",
+    "Vous pouvez joindre votre téléconseiller à tout moment. Lors de briefs en visio, nous ajustons ensemble le script, la cible et la méthode de vente.",
+  ],
+  [
+    "Tout le suivi dans votre espace client",
+    "Depuis notre CRM SuzaLink, un lien vous donne accès à votre espace : les personnes contactées, le suivi des appels, la transcription de chaque appel et le détail de chaque rendez-vous.",
+  ],
+];
+
+const MISSION_TERMS = [
+  ["Horaires", "du lundi au vendredi, de 9 h à 17 h"],
+  ["Engagement", "sans engagement, par période d'un mois, renouvelable autant que vous le souhaitez"],
+  ["Facturation", "une seule facture, sans frais cachés"],
+];
+
+const hasMission = (offers) => offers.some((offer) => MISSION_OFFER_IDS.has(offer.id));
+
+export function missionHtml(offers) {
+  if (!hasMission(offers)) return "";
+  const steps = MISSION_STEPS.map(
+    ([title, text], i) => `<tr>
+<td width="38" valign="top" style="padding:0 0 16px"><div style="width:24px;height:24px;border-radius:12px;background:#b0ff5b;color:#0d332b;font-size:12px;font-weight:700;line-height:24px;text-align:center">${i + 1}</div></td>
+<td valign="top" style="padding:0 0 16px"><p style="margin:0;font-weight:700;color:#0d332b">${escapeHtml(title)}</p><p style="margin:2px 0 0">${escapeHtml(text)}</p></td>
+</tr>`,
+  ).join("");
+  const terms = MISSION_TERMS.map(
+    ([k, v]) => `<p style="margin:0 0 4px"><strong>${escapeHtml(k)} :</strong> ${escapeHtml(v)}</p>`,
+  ).join("");
+  return `<h2 style="margin:22px 0 8px;font-size:17px;line-height:1.3;color:#0d332b">${MISSION_TITLE}</h2>
+<p style="margin:0 0 18px">${escapeHtml(MISSION_INTRO)}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${steps}</table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 22px;background:#f6f7f4;border-radius:14px"><tr><td style="padding:16px 20px">${terms}</td></tr></table>`;
+}
+
+export function missionText(offers) {
+  if (!hasMission(offers)) return "";
+  return [
+    MISSION_TITLE,
+    MISSION_INTRO,
+    "",
+    ...MISSION_STEPS.map(([title, text], i) => `${i + 1}. ${title}\n${text}`),
+    "",
+    ...MISSION_TERMS.map(([k, v]) => `${k} : ${v}`),
+  ].join("\n");
+}
+
 export function offerSummaryText(offer) {
   return [
     `${offer.name} — ${[offer.price, offer.billing].filter(Boolean).join(" ")}`,

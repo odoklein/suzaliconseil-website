@@ -11,6 +11,8 @@ import {
   CONTACT_PHONE,
   emailLayout,
   escapeHtml,
+  missionHtml,
+  missionText,
   offerSummaryHtml,
   offerSummaryText,
 } from "../lib/email-templates";
@@ -152,10 +154,11 @@ function confirmationHtml({ fullName, offers, offerName, phone, companyName }) {
   const body = `<p style="margin:0 0 14px">Bonjour ${escapeHtml(fullName)},</p>
 <p style="margin:0 0 18px">Merci pour votre demande. Voici le récapitulatif de ce que vous avez demandé :</p>
 ${recap}
+${missionHtml(offers)}
 <p style="margin:0 0 6px;font-weight:600;color:#0d332b">Vos coordonnées</p>
 ${yourDetails}
 <p style="margin:18px 0 0">Notre équipe vous recontacte très rapidement pour cadrer votre besoin. Une question d'ici là ? Répondez simplement à cet email ou appelez-nous au ${CONTACT_PHONE}.</p>
-<p style="margin:14px 0 0;font-size:12px;color:#4e605b">Prix tels qu'affichés sur suzaliconseil.com le jour de votre demande.</p>`;
+<p style="margin:14px 0 0;font-size:12px;color:#4e605b">Prix hors taxes, tels qu'affichés sur suzaliconseil.com le jour de votre demande.</p>`;
 
   return emailLayout({
     preheader: offerName ? `Récapitulatif de votre demande : ${offerName}` : "Récapitulatif de votre demande",
@@ -173,7 +176,9 @@ function confirmationText({ fullName, offers, offerName, phone, companyName }) {
     "",
     offers.length ? offers.map(offerSummaryText).join("\n\n") : offerName ? `Offre : ${offerName}` : "",
     "",
-    `Vos coordonnées : ${[fullName, companyName, phone].filter(Boolean).join(" · ")}`,
+    missionText(offers),
+    "",
+    `Vos coordonnées :${[fullName, companyName, phone].filter(Boolean).join(" · ")}`,
     "",
     `Notre équipe vous recontacte très rapidement. Une question d'ici là ? Répondez à cet email ou appelez-nous au ${CONTACT_PHONE}.`,
     "",
