@@ -568,3 +568,9 @@ Also made (outside git): post-visio sales PDF `commercial/Suzali-Conseil-Offres.
 Files: `src/lib/quote-email.js` (new), `src/lib/email-templates.js`, `src/actions/submitLead.js`. « Commander » opens https://cal.eu/suzali-conseil. Checked locally: build, eslint, rendered preview; no real send tested.
 
 **To check by hand:** send one test request from the offers page and read the email in Gmail or Outlook; the offers page still shows the old Pack Lancement description.
+
+## 2026-12-10 — Quote email: order video call on cal.com (owner approved)
+
+`src/lib/quote-email.js`: « Commander » now opens https://cal.com/suzali-conseil/visio-de-commande (20 min, Google Meet). The site booking window still uses cal.eu/suzali-conseil.
+
+**To check by hand:** one test booking; availability hours on cal.com.

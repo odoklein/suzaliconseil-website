@@ -7,7 +7,7 @@ import { CONTACT_EMAIL, CONTACT_PHONE, emailLayout, escapeHtml } from "./email-t
 import { SITE_URL } from "./seo.js";
 
 /** Lien officiel de réservation : « Commander » y fait choisir un jour pour la visio de commande. */
-const VISIO_URL = "https://cal.eu/suzali-conseil";
+const VISIO_URL = "https://cal.com/suzali-conseil/visio-de-commande";
 
 const PACK_ID = "contact-pack-lancement";
 
