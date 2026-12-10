@@ -548,6 +548,74 @@ Used right away on the cold emailing article: H1 « Cold Emailing B2B France : L
 
 Nothing to do by hand.
 
+## 2026-11-07 — `/equipe`: developer photo as a large tile (PR #30)
+
+Owner's request: the developer photo (`public/images/equipe/developpeur.webp`, 3:4 WebP, 119 KiB) opens the « L'équipe au travail » grid as a 2×2 tile labelled « Pôle Technologie · Développement », ahead of the 7 sales-team photos and the caption tile (3 full rows on desktop; full width on mobile). Intro sentence now « Développement, appels, emails, qualification des leads : une journée de l'équipe, à son poste. ». No name; the alt text describes the scene only. Approved after before/after captures and a local preview (`seo-reports/captures/equipe/`, local folder).
+
+Merged 14:31 UTC (`3c286d5`), live at 14:36 UTC: `/equipe` 200, one H1, the photo and its label in the HTML, `/images/equipe/developpeur.webp` 200.
+
+Nothing to do by hand.
+
+## 2026-11-12 — T1: cannibalisation on « prospection commerciale externalisée » (PR #32)
+
+Figures read in Search Console on 2026-11-12 (last 3 months, per page, query containing the phrase). The team's content plan artifact could not be read from this account, so the numbers come directly from Search Console.
+
+| Search | Page | Impressions | Position |
+|---|---|---|---|
+| prospection commerciale externalisée | `/services/prospection-commerciale-externalisee` | 193 | 54 |
+| | article « guide complet 2024 » | 56 | 46 |
+| | article « Pourquoi externaliser… » | 58 (+7 on `www.`) | 84 |
+| leads b2b | `/services/generation-leads-b2b` | 712 of about 860 | 76 |
+| outbound | `/services/outbound-marketing-b2b` | 142 (+222 on `www.`) | 30 |
+
+Owner's decisions: keep the service page for the first search and merge the two articles; leave the « génération de leads b2b » and « outbound » searches as they are (the old Paris article was already merged in C4; the two outbound articles target other questions and link to the service page).
+
+Done (`src/data/article-merges.json`, with `src/lib/internal-links.js` and 6 files in `src/content/services/`): « …guide complet 2024 » → `/services/prospection-commerciale-externalisee`; « Pourquoi externaliser… » → `/actualites/internaliser-ou-externaliser-sa-prospection-le-vrai-cout`. Current and future clean slugs and the `/blog/` forms are covered, so each old URL goes to its target in one 308 hop; the two older redirects that led to « Pourquoi externaliser » now go straight to « vrai coût ». Nothing deleted: the articles stay in the database. Internal links of the service pages now point to the targets (« Marque blanche » links the « Prix d'une agence » article instead of the guide).
+
+Merged 13:09 UTC (`d2f0db8`), live by 13:15 UTC. Production: the 4 old URLs checked end on their target in one hop (200); sitemap **41 URLs** (was 43), neither merged article in the sitemap or in `/actualites`; `/services/commercial` has no link left to a merged article and links the « vrai coût » article.
+
+Re-indexing requested the same day (« added to a priority crawl queue »): `/services/prospection-commerciale-externalisee` and the « vrai coût » article.
+
+**To do by hand**
+- Search Console, about 2026-11-26: look again at the 3 searches. The merged pages should leave the results and the service page's position should improve.
+- Admin: the « Agence de génération de leads B2B : comment bien choisir » article still has a 117-character description (target 130–160).
+
+## 2026-11-12 — Weekly article (manual): « Script d'appel de prospection B2B : un modèle pas à pas »
+
+The automatic generator has been paused since 2026-10-22 (the `article_generation_attempts` table does not exist in production; creating it is a production database change, left to the owner), so no article was published during the week of 9 November. The owner asked for one anyway: drafted locally (`seo-reports/articles/admin/script-appel.txt`, local folder), approved, then published from the admin in the owner's Chrome. Topic chosen because no article or service page targets it (the phone counterpart of the cold emailing article); no figure and no claim about Suzali's results; 4 FAQ items.
+
+Before submitting, the 12 form fields were compared by SHA-256 with the approved file (identical). Settings: theme Commercial, AI cover image, « Publier immédiatement ».
+
+Production right after: `/actualites/script-d-appel-de-prospection-b2b-un-modele-pas-a-pas` → 200, clean slug, `<title>` « Script d'appel de prospection B2B : modèle | Suzali Conseil » (SEO title 42), description 144, self canonical, `index, follow`, one H1, `BlogPosting` + `BreadcrumbList` + `FAQPage` (4 questions), the 4 internal links present (all 200), cover image, listed on `/actualites`. Not yet in the sitemap at that moment (it refreshes within the hour; check that it reaches 42 URLs). Indexing requested: « added to a priority crawl queue ».
+
+**To do by hand**
+- Owner (or whoever manages the database): run `docs/article-attempts-table.sql` once on the production Neon database to re-enable the weekly automatic article; then I test with `?dryRun=1`.
+- Team: add the article to the content plan.
+
+## 2026-11-19 — Weekly article (manual): « Relancer un prospect B2B : quand, comment et avec quels messages »
+
+No article had been published during the week of 16 November (the automatic generator is still off, same cause as above). Drafted locally (`seo-reports/articles/admin/relance-prospect.txt`, local folder), approved by the owner, then published from the admin in the owner's Chrome. Topic: follow-up of prospects who do not reply, the sequel of the cold emailing and « script d'appel » articles; no article or service page targeted it. No figure and no claim about Suzali's results (deliberately no statistic on number or timing of follow-ups: no source). 4 FAQ items, 7 internal links (3 articles, 4 services).
+
+The 12 form fields were compared by SHA-256 with the approved file before submitting (identical); « Publier immédiatement », AI cover image, theme Commercial.
+
+Production right after: `/actualites/relancer-un-prospect-b2b-quand-comment-et-avec-quels-messages` → 200, clean slug, `<title>` « Relancer un prospect B2B : modèles | Suzali Conseil » (SEO title 34), description 150, self canonical, `index, follow`, one H1, `BlogPosting` + `BreadcrumbList` + `FAQPage` (4 questions), the 7 internal links present (all 200), listed on `/actualites`. Not yet in the sitemap at that moment (hourly refresh; it was at 42 URLs, the 12/11 article included). Indexing requested: « added to a priority crawl queue ». Search Console index report that day: 44 indexed pages (41 on 12/11), 339 not indexed (346).
+
+Side note: during this session the temporary working copy used for changelog edits lost its files from disk (cleaned up by the system); everything was already pushed, nothing was lost, and the main project folder was untouched.
+
+**To do by hand**
+- Same as above: run `docs/article-attempts-table.sql` once on the production database to re-enable the weekly automatic article.
+- Team: add the article to the content plan.
+
+## 2026-11-19 — « Comment bien choisir » article: SEO title and description fixed
+
+`/actualites/agence-de-generation-de-leads-b2b-comment-bien-choisir-mug25o6t`, edited in the admin (« Modifier les métadonnées SEO ») after the owner's OK. Before: SEO title « Comment choisir son agence de génération » (cut off mid-sentence) and a 117-character description promising to « maximiser vos ROI » (an unsupported claim). After: « Choisir son agence de génération de leads » (41 characters, 58 with the brand suffix) and « Comment choisir une agence de génération de leads B2B : alignement stratégique, méthode, preuves terrain, tarifs et grille pour comparer les agences. » (149 characters, built from the article's own headings). Text, URL, canonical and FAQ (5 questions) unchanged.
+
+Production right after (the save refreshes the page, B15): 200, new `<title>` and description, `index, follow`, one H1, `FAQPage` 5 questions.
+
+This page was the last one in Search Console's « Discovered, currently not indexed » group (6 pages on 12/11, 1 on 19/11) and had never had an indexing request: requested now, « added to a priority crawl queue ». This closes the meta description item of the final report (`SEO_REPORT.md` §2); the other one (« agence outbound vs inbound », 105 characters) was fixed by B13.
+
+Nothing to do by hand.
+
 ## 2026-11-26 — O1: new « Pack Lancement » offer (`52fe665`)
 
 Owner's offer for startups and small SMEs: **Pack Lancement, 899 € per month, 3 months maximum**, tag « Startups & PME ». Included: targeted contact file, emailing campaign, calls and appointment setting, follow-up and reporting. Data in `src/lib/offers-catalog.js` (+ `offers-pricing-meta.js`: monthly, `maxMonths: 3`).
@@ -562,3 +630,22 @@ Also made (outside git): post-visio sales PDF `commercial/Suzali-Conseil-Offres.
 **To do by hand**
 - Say whether prices are HT; neither the site nor the PDF says so.
 - Optional: mention the Pack Lancement on `/services/marketing-b2b-externalise`, where its card's button leads.
+
+## 2026-12-04 — Follow-up: production check and T1 results
+
+Production: the 43 sitemap pages answer 200, each with one H1, a self canonical, a unique title and description and valid JSON-LD; no issue found.
+
+T1 (Search Console, query containing « prospection commerciale externalis », 2026-11-19 to 12-02): service page 36 impressions, position 39.3 (54 over the 3 months before the merge); the « guide complet 2024 » article no longer appears; the old « Pourquoi externaliser » URL still shows 20 impressions, position 53.4, although it redirects since 2026-11-12 (Google has not fully caught up). No click on this search yet.
+
+Indexing report: 45 indexed (41 on 11/12), 339 not indexed; the « Discovered, currently not indexed » group has disappeared.
+
+No weekly article since 2026-11-19 (automatic generator still off).
+
+
+## 2026-12-10 — Weekly article (manual): « Préparer un premier rendez-vous commercial B2B : la checklist »
+
+Owner-approved draft (`seo-reports/articles/admin/premier-rendez-vous.txt`), published from the admin; every field compared by SHA-256 with the draft before saving. Production: `/actualites/preparer-un-premier-rendez-vous-commercial-b2b-la-checklist` 200, self canonical, one H1, FAQPage 4 questions, 6 internal links. Indexing requested (« priority crawl queue »). Production check the same day: 43 sitemap pages, no issue. Search Console: 45 indexed, 342 not indexed.
+
+Also since 2026-12-07: team page photos retouched and replaced (PR #35 to #38), at the owner's request.
+
+**To do by hand:** run `docs/article-attempts-table.sql` on the production database to re-enable the weekly automatic article.
