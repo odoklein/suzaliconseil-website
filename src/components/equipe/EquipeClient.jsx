@@ -53,11 +53,7 @@ const POLES = [
         role: "Applications & Plateformes",
         description: "Sites, e-commerce et développement de SuzaLink CRM.",
         linkedin: null,
-        photo: {
-          src: "/images/equipe/odo-klein.webp",
-          alt: "Odo Klein, pôle Technologie de Suzali Conseil, dans les bureaux de l'agence",
-          position: "center 22%",
-        },
+        // His photo is the large cell that opens the "L'équipe au travail" grid; not repeated here.
       },
       {
         name: "Ingénieur Automatisation",
@@ -106,12 +102,12 @@ const FILTERS = [
   ...POLES.map((p) => ({ id: p.id, label: p.filterLabel ?? p.label })),
 ];
 
-// Facts a visitor can check: the roster below, the two pôles, the registry
-// (Suzali Conseil was created on 08/10/2025).
+// Founding year given by the owner on 2026-12-10: activity since 1998 (the legal
+// structure is renewed every 3 to 4 years, the current one registered on 08/10/2025).
 const STATS = [
-  { value: "8", suffix: "", label: "Métiers présentés sur cette page" },
+  { value: "1998", suffix: "", label: "Création du cabinet, à Paris" },
   { value: "2", suffix: "", label: "Pôles, commercial et digital" },
-  { value: "2025", suffix: "", label: "Création du cabinet, à Paris" },
+  { value: "4", suffix: "", label: "Canaux : téléphone, email, SMS, LinkedIn" },
 ];
 
 /*

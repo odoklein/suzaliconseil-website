@@ -87,7 +87,7 @@ const Method = () => {
                   Notre <Marker>méthode</Marker>
                 </>
               }
-              intro="Chez Suzali Conseil, chaque projet suit une méthode claire — testée sur des centaines de campagnes B2B. Un process transparent, pensé pour transformer vos objectifs en résultats."
+              intro="Chez Suzali Conseil, chaque mission suit la même méthode, affinée depuis 1998 et écrite dans votre proposition. Un process transparent, pensé pour transformer vos objectifs en résultats."
             />
             <Reveal delay={220} className="mt-10">
               <MagneticButton onClick={openBooking} variant="primary">

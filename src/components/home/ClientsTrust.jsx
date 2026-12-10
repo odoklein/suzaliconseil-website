@@ -25,11 +25,6 @@ const googleReviews = [
     date: "septembre 2023",
     quote: "Ils ont transformé notre présence en ligne. Hautement recommandé !",
   },
-  {
-    author: "Badro G.",
-    date: "décembre 2023",
-    quote: "Merci à l'équipe de développement commercial.",
-  },
 ];
 
 // Told by the work, never by a figure: PRODUCT.md (2026-08-01) rules out
@@ -128,10 +123,10 @@ const ClientsTrust = () => {
           className="max-w-3xl"
           title={
             <>
-              Ils nous font confiance
+              Trois missions, racontées par leurs livrables
             </>
           }
-          intro="Trois missions racontées par ce qui a été livré : le problème de départ, la démarche, l'outil en production."
+          intro="Le problème de départ, la démarche, l'outil en production."
         />
 
         <ul className="mt-14 flex flex-col gap-6 md:mt-20">

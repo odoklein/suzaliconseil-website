@@ -104,7 +104,7 @@ const ServicesPoles = () => {
             className="lg:col-span-8"
             title={
               <>
-                Nos Services B2B pour Générer des Leads <Marker>Qualifiés</Marker>
+                Nos services B2B pour générer des leads <Marker>qualifiés</Marker>
               </>
             }
           />

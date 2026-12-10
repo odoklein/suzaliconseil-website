@@ -16,7 +16,7 @@
  * l'article publié le plus récent (voir sitemap.js).
  */
 export const STATIC_LASTMOD = {
-  "/": "2026-10-22",
+  "/": "2026-12-10",
   "/services": "2026-10-23",
   "/services/commercial": "2026-10-23",
   "/services/prospection-commerciale-externalisee": "2026-10-22",

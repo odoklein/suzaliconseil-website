@@ -49,7 +49,7 @@ export function organizationSchema() {
     email: EMAIL,
     telephone: TELEPHONE,
     address: ADDRESS,
-    foundingDate: "2025",
+    foundingDate: "1998",
     founder: {
       "@type": "Person",
       name: "Hichem Hammouche",

@@ -218,13 +218,13 @@ const ProblemSolution = () => {
             </h3>
             <span />
             <h3 className="font-heading text-xl font-semibold tracking-[-0.03em] text-[#B0FF5B]">
-              Avec Notre équipe
+              Avec notre équipe
             </h3>
           </div>
           <h3 className="pb-4 font-heading text-xl font-semibold tracking-[-0.03em] md:hidden">
             <span className="text-[#8FA59E]">Sans notre équipe</span>
             <span className="text-[#F7FAF8]/40"> / </span>
-            <span className="text-[#B0FF5B]">Avec Notre équipe</span>
+            <span className="text-[#B0FF5B]">Avec notre équipe</span>
           </h3>
           <ul className="border-b border-white/12">
             {problems.map((problem, i) => (
