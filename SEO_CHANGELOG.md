@@ -641,3 +641,11 @@ Indexing report: 45 indexed (41 on 11/12), 339 not indexed; the « Discovered, c
 
 No weekly article since 2026-11-19 (automatic generator still off).
 
+
+## 2026-12-10 — Weekly article (manual): « Préparer un premier rendez-vous commercial B2B : la checklist »
+
+Owner-approved draft (`seo-reports/articles/admin/premier-rendez-vous.txt`), published from the admin; every field compared by SHA-256 with the draft before saving. Production: `/actualites/preparer-un-premier-rendez-vous-commercial-b2b-la-checklist` 200, self canonical, one H1, FAQPage 4 questions, 6 internal links. Indexing requested (« priority crawl queue »). Production check the same day: 43 sitemap pages, no issue. Search Console: 45 indexed, 342 not indexed.
+
+Also since 2026-12-07: team page photos retouched and replaced (PR #35 to #38), at the owner's request.
+
+**To do by hand:** run `docs/article-attempts-table.sql` on the production database to re-enable the weekly automatic article.
