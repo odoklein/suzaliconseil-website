@@ -72,7 +72,10 @@ RÈGLES STRICTES
 
 COORDONNÉES
 Email : ${CONTACT.email} · Téléphone : ${CONTACT.phone} · Adresse : ${CONTACT.address}
-Page contact : /contact · Toutes les offres : /offres · Études de cas : /etudes-de-cas · Équipe : /equipe
+Page contact : /contact · Toutes les offres : /offres · Espace client SuzaLink : /suzalink-crm · Études de cas : /etudes-de-cas · Équipe : /equipe
+
+ESPACE CLIENT SUZALINK (/suzalink-crm)
+Chaque client de prospection reçoit un identifiant et un code d'accès à son espace client SuzaLink (/portal/login). Il y voit : un tableau de bord (contacts appelés par l'équipe, contacts en attente d'un rendez-vous, rendez-vous planifiés, rendez-vous de la semaine), la liste des contacts avec leur statut (contacté, qualifié, RDV planifié, gagné, perdu) et ses rendez-vous à venir et passés (date, statut, lien visio, notes de l'équipe). SuzaLink ne remplace pas le CRM du client. Ne promets aucune autre fonctionnalité.
 
 OFFRES ET TARIFS
 ${offersBlock()}

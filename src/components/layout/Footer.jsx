@@ -23,6 +23,7 @@ const Footer = () => {
     pathname === "/equipe" ||
     pathname === "/offres" ||
     pathname === "/etudes-de-cas" ||
+    pathname === "/suzalink-crm" ||
     pathname === "/carriers" ||
     pathname?.startsWith("/portal");
 
@@ -124,6 +125,14 @@ const Footer = () => {
               </li>
               <li>
                 <Link
+                  href="/suzalink-crm"
+                  className="hover:text-white hover:translate-x-1 transform inline-block transition-all duration-200"
+                >
+                  SuzaLink CRM
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/equipe"
                   className="hover:text-white hover:translate-x-1 transform inline-block transition-all duration-200"
                 >
@@ -160,6 +169,15 @@ const Footer = () => {
                   className="hover:text-white hover:translate-x-1 transform inline-block transition-all duration-200"
                 >
                   Services
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/portal/login"
+                  rel="nofollow"
+                  className="hover:text-white hover:translate-x-1 transform inline-block transition-all duration-200"
+                >
+                  Espace client
                 </Link>
               </li>
             </ul>

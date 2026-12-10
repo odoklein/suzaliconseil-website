@@ -5,6 +5,7 @@ import ServicesPoles from "../components/home/ServicesPoles";
 import ProblemSolution from "../components/home/ProblemSolution";
 import Method from "../components/home/Method";
 import Results from "../components/home/Results";
+import SuzaLinkSection from "../components/home/SuzaLinkSection";
 import ClientsTrust from "../components/home/ClientsTrust";
 import Projects from "../components/home/Projects";
 import Pricing from "../components/home/Pricing";
@@ -51,6 +52,7 @@ export default async function Home() {
       <ProblemSolution />
       <Method />
       <Results />
+      <SuzaLinkSection />
       <ClientsTrust />
       <Projects projects={projectsData} />
       <Pricing />

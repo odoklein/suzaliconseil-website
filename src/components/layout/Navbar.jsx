@@ -13,9 +13,9 @@ import { startSmoothScroll, stopSmoothScroll } from "../../lib/smooth-scroll";
    so a new route can never appear in one and not the other. */
 const NAV_LINKS = [
   { href: "/offres", label: "Offres" },
+  { href: "/suzalink-crm", label: "SuzaLink" },
   { href: "/etudes-de-cas", label: "Études de cas" },
   { href: "/equipe", label: "Équipe" },
-  { href: "/carriers", label: "Carrières" },
   { href: "/actualites", label: "Actualités" },
   { href: "/contact", label: "Contact" },
 ];
@@ -220,6 +220,13 @@ export default function Navbar({ services }) {
 
             {/* CTA & mobile toggle */}
             <div className="flex items-center gap-2">
+              <Link
+                href="/portal/login"
+                rel="nofollow"
+                className="nav-focus hidden rounded-full px-3 py-2 text-[13px] font-semibold tracking-[-0.01em] text-[#4E605B] transition-colors hover:text-[var(--color-primary-dark)] xl:inline-flex"
+              >
+                Espace client
+              </Link>
               <button
                 type="button"
                 onClick={openBooking}
@@ -318,6 +325,16 @@ export default function Navbar({ services }) {
                 </li>
               ))}
             </ul>
+
+            <Link
+              href="/portal/login"
+              rel="nofollow"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="nav-focus t-stagger-line flex min-h-12 items-center text-base font-semibold text-[#4E605B]"
+              style={{ "--i": NAV_LINKS.length + 1 }}
+            >
+              Espace client
+            </Link>
 
             <button
               type="button"
