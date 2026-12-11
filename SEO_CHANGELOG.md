@@ -574,3 +574,15 @@ Files: `src/lib/quote-email.js` (new), `src/lib/email-templates.js`, `src/action
 `src/lib/quote-email.js`: « Commander » now opens https://cal.com/suzali-conseil/visio-de-commande (20 min, Google Meet). The site booking window still uses cal.eu/suzali-conseil.
 
 **To check by hand:** one test booking; availability hours on cal.com.
+
+## 2026-12-11 — Admin redesign (`2173ea3`, owner approved)
+
+Pushed straight to `main` on the owner's instruction (fast-forward, no force); live about 6 minutes later. Files: `src/app/admin/**`, `src/lib/admin/*` (new), `src/lib/article-cron-deps.js` (new, cron dependencies moved out of the route), `src/app/api/cron/generate-article/route.js`, `src/components/layout/LayoutSwitcher.jsx` (admin without the site menu, footer and chat bubble), `src/app/globals.css` (admin focus outline).
+
+- Side menu with badges (requests to handle, chats waiting), mobile drawer, skip link; one URL per section: home to-do, articles, new article, requests, chat, AI generator, resources.
+- One editor per article: text with preview, formatting toolbar and Google Docs paste cleaning; SEO title and description with Google preview; FAQ; theme; publishing; sticky save bar, Ctrl+S, unsaved-changes warning.
+- Fixes: counts cover all articles; SEO save errors are shown; "Générer maintenant" follows the 1-per-week limit and the attempt cap; saving a live article keeps its publication date; taking an article offline asks for confirmation; only drafts can be deleted.
+- Checks and AI help: duplicate-topic warning, internal link suggestions, AI suggestions for SEO fields, FAQ and request replies (proposals only; any invented figure is rejected).
+- Checked locally on test data: build and lint OK, axe 0 issues on every admin page, browser test of 23 actions. Production (06:40 UTC): `/admin/*` → 307 to login without a session, login page shows the new title, `/`, `/actualites`, `/offres`, `/sitemap.xml`, `/robots.txt` 200, cron route 401 with `x-cron-features`.
+
+**To check by hand:** log in once and open each section; the AI buttons need the AI key on the server.
