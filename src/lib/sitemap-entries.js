@@ -29,7 +29,7 @@ export const STATIC_ROUTES = [
   ["/equipe", "monthly", 0.7],
   ["/actualites", "weekly", 0.8],
   ["/contact", "monthly", 0.7],
-  ["/carriers", "monthly", 0.6],
+  ["/carrieres", "monthly", 0.6],
 ];
 
 /**

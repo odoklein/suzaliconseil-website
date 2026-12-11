@@ -327,7 +327,7 @@ export default function CarriersClient() {
     <div className="w-full bg-[#F6F7F4] text-[#0D332B]">
       <PageHero
         title="Carrières : rejoignez l'équipe Suzali Conseil"
-        breadcrumbs={[{ label: "Carrières", href: "/carriers" }]}
+        breadcrumbs={[{ label: "Carrières", href: "/carrieres" }]}
         intro="Nous recrutons des profils passionnés par la croissance B2B, la stratégie commerciale et le digital. Vous avez l'envie de construire avec nous ?"
         actions={
           <MagneticButton

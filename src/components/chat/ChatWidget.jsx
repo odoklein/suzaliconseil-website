@@ -667,7 +667,7 @@ function Bubble({ role, content, pending }) {
 }
 
 /* Rendu minimal et sûr : **gras**, liens internes (/offres) et https://… ; rien d'autre. */
-const SITE_PATHS = "offres|services|contact|etudes-de-cas|equipe|actualites|carriers|mentions-legales";
+const SITE_PATHS = "offres|services|contact|etudes-de-cas|equipe|actualites|carrieres|carriers|mentions-legales";
 const TOKEN = new RegExp(
   `(\\*\\*[^*]+\\*\\*|https?:\\/\\/[^\\s)]+|(?<=^|[\\s(«"'])\\/(?:${SITE_PATHS})(?:[a-z0-9\\-/#]*)?)`,
   "gi",

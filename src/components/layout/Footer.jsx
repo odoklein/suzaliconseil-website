@@ -24,7 +24,7 @@ const Footer = () => {
     pathname === "/offres" ||
     pathname === "/etudes-de-cas" ||
     pathname === "/suzalink-crm" ||
-    pathname === "/carriers" ||
+    pathname === "/carrieres" ||
     pathname?.startsWith("/portal");
 
   return (
@@ -141,7 +141,7 @@ const Footer = () => {
               </li>
               <li>
                 <Link
-                  href="/carriers"
+                  href="/carrieres"
                   className="hover:text-white hover:translate-x-1 transform inline-block transition-all duration-200"
                 >
                   Carrières

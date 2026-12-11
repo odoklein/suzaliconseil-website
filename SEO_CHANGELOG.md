@@ -586,3 +586,9 @@ Pushed straight to `main` on the owner's instruction (fast-forward, no force); l
 - Checked locally on test data: build and lint OK, axe 0 issues on every admin page, browser test of 23 actions. Production (06:40 UTC): `/admin/*` → 307 to login without a session, login page shows the new title, `/`, `/actualites`, `/offres`, `/sitemap.xml`, `/robots.txt` 200, cron route 401 with `x-cron-features`.
 
 **To check by hand:** log in once and open each section; the AI buttons need the AI key on the server.
+
+## 2026-12-11 — P1: /carriers renamed to /carrieres (owner approved)
+
+Permanent redirect (308) from /carriers; footer, team page and sitemap updated. Checked in production after deploy.
+
+**To do by hand:** request indexing of /carrieres in Search Console.

@@ -42,7 +42,7 @@ export const STATIC_LASTMOD = {
   "/equipe": "2026-12-10",
   "/actualites": "2026-10-22",
   "/contact": "2026-10-22",
-  "/carriers": "2026-10-22",
+  "/carrieres": "2026-10-22",
 };
 
 /** Date plus récente entre deux valeurs (chaînes AAAA-MM-JJ ou Date), sous forme de Date. */
