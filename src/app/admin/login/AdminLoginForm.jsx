@@ -35,16 +35,25 @@ export default function AdminLoginForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      <label htmlFor="admin-password" className="block text-sm font-semibold text-white">
+        Mot de passe
+      </label>
       <input
+        id="admin-password"
         type="password"
+        autoComplete="current-password"
+        autoFocus
+        aria-invalid={error ? "true" : undefined}
+        aria-describedby={error ? "admin-login-error" : undefined}
         value={password}
         onChange={(e) => setPassword(e.target.value)}
-        placeholder="Mot de passe admin"
         className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/40"
         required
       />
       {error && (
-        <p className="text-sm text-red-300">{error}</p>
+        <p id="admin-login-error" role="alert" className="text-sm font-medium text-red-200">
+          {error}
+        </p>
       )}
       <button
         type="submit"

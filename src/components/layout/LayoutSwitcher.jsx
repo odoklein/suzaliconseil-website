@@ -12,8 +12,10 @@ const ChatWidget = dynamic(() => import("../chat/ChatWidget"), { ssr: false });
 export default function LayoutSwitcher({ children, services }) {
   const pathname = usePathname();
   const isPortal = pathname?.startsWith("/portal");
+  // L'admin a son propre cadre (menu latéral) : ni menu du site, ni pied de page, ni bulle de chat.
+  const isAdmin = pathname?.startsWith("/admin");
 
-  if (isPortal) {
+  if (isPortal || isAdmin) {
     return <>{children}</>;
   }
 

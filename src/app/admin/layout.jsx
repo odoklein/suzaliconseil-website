@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Admin Actualités | Suzali Conseil",
+  title: "Admin | Suzali Conseil",
   robots: { index: false, follow: false },
 };
 

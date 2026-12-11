@@ -327,15 +327,15 @@ export default function AdminChat({ initialConversationId, vapidPublicKey, statu
     <div className="space-y-4">
       <div className="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/5 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h1 className="text-lg font-bold text-[#0D332B]">
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-950">
             Messagerie du chat
             {totalUnread > 0 && (
-              <span className="ml-2 rounded-full bg-red-500 px-2 py-0.5 align-middle text-xs font-bold text-white">
+              <span className="ml-2 rounded-full bg-red-700 px-2 py-0.5 align-middle text-xs font-bold text-white">
                 {totalUnread}
               </span>
             )}
           </h1>
-          <p className="mt-0.5 text-xs text-gray-500">
+          <p className="mt-0.5 text-xs text-slate-600">
             Assistant IA : {status.ai ? "actif" : "inactif (OPENAI_API_KEY manquant)"} · Alertes email :{" "}
             {status.email ? "actives" : "inactives (SMTP non configuré)"} · Notifications bureau hors page :{" "}
             {vapidPublicKey ? (pushActive ? "actives ici" : "disponibles") : "VAPID non configuré"}
@@ -398,9 +398,9 @@ export default function AdminChat({ initialConversationId, vapidPublicKey, statu
             ))}
           </div>
           <ul className="min-h-0 flex-1 overflow-y-auto max-lg:max-h-80">
-            {loadingList && conversations.length === 0 && <li className="p-4 text-sm text-gray-500">Chargement…</li>}
+            {loadingList && conversations.length === 0 && <li className="p-4 text-sm text-slate-600">Chargement…</li>}
             {!loadingList && conversations.length === 0 && (
-              <li className="p-4 text-sm text-gray-500">Aucune conversation pour l&apos;instant.</li>
+              <li className="p-4 text-sm text-slate-600">Aucune conversation pour l&apos;instant.</li>
             )}
             {conversations.map((c) => {
               const active = c.id === selectedId;
@@ -418,9 +418,9 @@ export default function AdminChat({ initialConversationId, vapidPublicKey, statu
                           {visitorLabel(c)}
                         </span>
                       </span>
-                      <span className="shrink-0 text-[11px] text-gray-400">{formatWhen(c.lastMessage?.createdAt || c.updatedAt)}</span>
+                      <span className="shrink-0 text-[11px] text-slate-600">{formatWhen(c.lastMessage?.createdAt || c.updatedAt)}</span>
                     </div>
-                    <p className="mt-1 line-clamp-2 text-xs text-gray-500">
+                    <p className="mt-1 line-clamp-2 text-xs text-slate-600">
                       {c.lastMessage ? `${c.lastMessage.role === "visitor" ? "" : `${ROLE_LABEL[c.lastMessage.role]} : `}${c.lastMessage.content}` : ""}
                     </p>
                     <div className="mt-1.5 flex flex-wrap gap-1">
@@ -432,7 +432,7 @@ export default function AdminChat({ initialConversationId, vapidPublicKey, statu
                       </span>
                       {c.visitorEmail && <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-blue-700">Email</span>}
                       {c.unread > 0 && !active && (
-                        <span className="rounded bg-red-500 px-1.5 py-0.5 text-[10px] font-bold text-white">{c.unread} non lu{c.unread > 1 ? "s" : ""}</span>
+                        <span className="rounded bg-red-700 px-1.5 py-0.5 text-[10px] font-bold text-white">{c.unread} non lu{c.unread > 1 ? "s" : ""}</span>
                       )}
                     </div>
                   </button>
@@ -445,7 +445,7 @@ export default function AdminChat({ initialConversationId, vapidPublicKey, statu
         {/* Conversation */}
         <section className="flex min-h-[480px] flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 lg:min-h-0">
           {!selectedId ? (
-            <div className="flex flex-1 items-center justify-center p-8 text-sm text-gray-500">
+            <div className="flex flex-1 items-center justify-center p-8 text-sm text-slate-600">
               Sélectionnez une conversation.
             </div>
           ) : (
@@ -455,13 +455,13 @@ export default function AdminChat({ initialConversationId, vapidPublicKey, statu
                   <p className="font-bold text-gray-900">
                     {thread ? visitorLabel(thread) : "…"}
                     {thread && (
-                      <span className={`ml-2 text-xs font-semibold ${isOnline(thread) ? "text-emerald-600" : "text-gray-400"}`}>
+                      <span className={`ml-2 text-xs font-semibold ${isOnline(thread) ? "text-emerald-600" : "text-slate-600"}`}>
                         {isOnline(thread) ? "● en ligne" : `vu ${formatWhen(thread.visitorLastSeenAt)}`}
                       </span>
                     )}
                   </p>
                   {thread && (
-                    <p className="mt-1 text-xs text-gray-500">
+                    <p className="mt-1 text-xs text-slate-600">
                       {thread.visitorEmail ? (
                         <a href={`mailto:${thread.visitorEmail}`} className="font-semibold text-blue-700 hover:underline">
                           {thread.visitorEmail}
@@ -499,13 +499,13 @@ export default function AdminChat({ initialConversationId, vapidPublicKey, statu
               <div className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-gray-50/60 p-4">
                 {messages.map((m) =>
                   m.role === "system" ? (
-                    <p key={m.id} className="mx-auto max-w-lg rounded-lg bg-gray-100 px-3 py-1.5 text-center text-xs text-gray-500">
+                    <p key={m.id} className="mx-auto max-w-lg rounded-lg bg-gray-100 px-3 py-1.5 text-center text-xs text-slate-600">
                       {m.content}
                     </p>
                   ) : (
                     <div key={m.id} className={`flex ${m.role === "visitor" ? "justify-start" : "justify-end"}`}>
                       <div className="max-w-[80%]">
-                        <p className={`mb-1 text-[11px] font-semibold text-gray-400 ${m.role === "visitor" ? "" : "text-right"}`}>
+                        <p className={`mb-1 text-[11px] font-semibold text-slate-600 ${m.role === "visitor" ? "" : "text-right"}`}>
                           {ROLE_LABEL[m.role]} · {formatWhen(m.createdAt)}
                         </p>
                         <div
@@ -552,7 +552,7 @@ export default function AdminChat({ initialConversationId, vapidPublicKey, statu
                   className="w-full resize-none rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm outline-none focus:border-[#0D332B] focus:ring-2 focus:ring-emerald-100"
                 />
                 <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-[11px] text-gray-500">
+                  <p className="text-[11px] text-slate-600">
                     Répondre met l&apos;assistant IA en pause sur cette conversation. Si le visiteur a quitté le site et
                     laissé son email, il reçoit aussi votre réponse par email.
                   </p>

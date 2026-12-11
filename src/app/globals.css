@@ -1832,3 +1832,12 @@
 div:has(> .group\/team:hover) > .team-frame {
   transform: translate(1.25rem, 1.25rem);
 }
+
+/* Admin : un contour de focus visible sur tout élément interactif (clavier). */
+.admin-ui :where(a, button, select, summary, input[type="checkbox"], input[type="radio"], [tabindex]):focus-visible {
+  outline: 2px solid #0d332b;
+  outline-offset: 2px;
+}
+.admin-ui nav[aria-label="Menu de l'admin"] :where(a, button):focus-visible {
+  outline-color: #b0ff5b;
+}
