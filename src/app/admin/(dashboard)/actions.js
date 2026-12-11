@@ -218,7 +218,7 @@ export async function generateNow() {
 
 /* ---------------------------------------------------------------- Aide IA */
 
-const AI_OFF = { ok: false, error: "L'aide IA n'est pas configurée (clé MISTRAL_API_KEY absente)." };
+const AI_OFF = { ok: false, error: "L'aide IA n'est pas configurée (clé OPENAI_API_KEY absente)." };
 
 export async function suggestSeoAction({ title, content }) {
   if (!(await getAdminSession())) return UNAUTHORIZED;

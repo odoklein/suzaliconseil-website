@@ -7,7 +7,7 @@ import { uniquePostSlug } from "./post-slug-db.js";
 import { dbAttemptStore } from "./article-attempts-db.js";
 
 /*
- * Accès réels à la base et à Mistral pour la génération d'articles automatiques,
+ * Accès réels à la base et à OpenAI pour la génération d'articles automatiques,
  * injectés dans la logique testable de article-cron.js. Partagés par la route
  * /api/cron/generate-article ET par le bouton « Générer maintenant » de l'admin :
  * les deux passent par les mêmes contrôles (cadence hebdomadaire, cible inédite,
@@ -17,7 +17,7 @@ import { dbAttemptStore } from "./article-attempts-db.js";
 // Valeurs utilisées quand aucune ligne de réglages n'existe et qu'on ne doit rien écrire (dryRun).
 export const DEFAULT_SETTINGS = { id: null, lastRunAt: null, tone: "expert", autoPublish: "true" };
 
-/** Les accès réels à la base et à Mistral, injectés dans la logique testable (article-cron.js). */
+/** Les accès réels à la base et à OpenAI, injectés dans la logique testable (article-cron.js). */
 export const articleCronDeps = {
   async loadSettings({ createIfMissing }) {
     let [settings] = await db.select().from(contentGeneratorSettings).limit(1);

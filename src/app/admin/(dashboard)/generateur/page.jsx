@@ -3,6 +3,7 @@ import { contentGeneratorSettings } from "../../../../db/schema";
 import { getGeneratorStatus } from "../../../../lib/admin/queries";
 import { MAX_AUTO_ARTICLES_PER_WEEK } from "../../../../lib/article-cadence";
 import { isAiAssistConfigured } from "../../../../lib/admin/ai-assist";
+import { textModel } from "../../../../lib/openai-text";
 import { PageHeader, Panel, formatDate } from "../_components/ui";
 import GeneratorStatusLine from "../_components/GeneratorStatusLine";
 import GeneratorControls from "./GeneratorControls";
@@ -36,8 +37,8 @@ export default async function GeneratorPage() {
               <dd className="text-slate-900">{MAX_AUTO_ARTICLES_PER_WEEK} article par semaine au maximum (règle fixée dans le code)</dd>
             </div>
             <div className="flex justify-between gap-3">
-              <dt className="text-slate-600">Texte</dt>
-              <dd className="text-slate-900">Mistral</dd>
+              <dt className="text-slate-600">Modèle (texte)</dt>
+              <dd className="text-slate-900">OpenAI ({textModel()})</dd>
             </div>
             <div className="flex justify-between gap-3">
               <dt className="text-slate-600">Garde-fou</dt>

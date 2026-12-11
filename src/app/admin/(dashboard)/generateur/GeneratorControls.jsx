@@ -54,7 +54,7 @@ export default function GeneratorControls({ tone, autoPublish, canGenerate, aiCo
         <p className="text-sm text-slate-700">
           Lance tout de suite la génération prévue, avec les mêmes contrôles que le passage automatique : si un article a déjà été généré cette semaine, rien n&apos;est fait.
         </p>
-        {!aiConfigured && <Notice tone="warning" className="mt-3">La clé Mistral n&apos;est pas configurée sur ce serveur.</Notice>}
+        {!aiConfigured && <Notice tone="warning" className="mt-3">La clé OpenAI (OPENAI_API_KEY) n&apos;est pas configurée sur ce serveur.</Notice>}
         <button
           type="button"
           onClick={() => setConfirmOpen(true)}

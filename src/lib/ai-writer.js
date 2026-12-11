@@ -1,4 +1,4 @@
-import { Mistral } from "@mistralai/mistralai";
+import { completeJson, isOpenAiConfigured, textModel } from "./openai-text.js";
 import { SERVICES } from "./article-services.js";
 import { slugFromTitle } from "./post-slug.js";
 import { findUnsourcedFigures, describeFigures } from "./article-figures.js";
@@ -195,18 +195,15 @@ ${linkInstructions}
 }`;
 }
 /**
- * Génère un article d'actualité optimisé SEO via Mistral.
+ * Génère un article d'actualité optimisé SEO via OpenAI (modèle OPENAI_TEXT_MODEL).
  * @param {{ tone?: string, target?: object, usedKeywords?: Set<string> }} options
  *   - target : cible explicite (voir PRIORITY_TARGETS) ; sinon choisie via pickNextTarget(usedKeywords)
  * @returns {Promise<{title, slug, seoTitle, seoDescription, excerpt, content, metaKeywords, targetKeyword, faq, topic}>}
  */
 export async function generateArticle(options = {}) {
-  let apiKey = process.env.MISTRAL_API_KEY;
-  if (!apiKey) {
-    throw new Error("MISTRAL_API_KEY is not set");
+  if (!isOpenAiConfigured()) {
+    throw new Error("OPENAI_API_KEY is not set");
   }
-  apiKey = apiKey.replace(/[^\x20-\x7E]/g, "").trim();
-  const modelName = process.env.MISTRAL_MODEL || "mistral-large-latest";
 
   const tone = options.tone || "expert";
   const target = options.target || pickNextTarget(options.usedKeywords);
@@ -216,38 +213,16 @@ export async function generateArticle(options = {}) {
     );
   }
 
-  const client = new Mistral({ apiKey });
-
   const basePrompt = buildArticlePrompt({ target, tone, recentTitles: options.recentTitles });
 
   // Appelle le modèle et renvoie l'article brut (JSON analysé).
   const callModel = async (prompt) => {
-    let response;
     try {
-      response = await client.chat.complete({
-        model: modelName,
-        temperature: 0.85,
-        responseFormat: { type: "json_object" },
-        messages: [{ role: "user", content: prompt }],
-      });
+      return await completeJson(prompt, { temperature: 0.85 });
     } catch (error) {
-      console.error("Mistral chat.complete failed:", {
-        apiKeyLength: apiKey.length,
-        modelName,
-        errorMsg: error?.message,
-      });
+      console.error("OpenAI article generation failed:", { model: textModel(), errorMsg: error?.message });
       throw error;
     }
-
-    const rawContent = response?.choices?.[0]?.message?.content;
-    if (!rawContent) {
-      throw new Error("Mistral returned no content");
-    }
-
-    let raw = typeof rawContent === "string" ? rawContent.trim() : String(rawContent);
-    const jsonMatch = raw.match(/\{[\s\S]*\}/);
-    if (jsonMatch) raw = jsonMatch[0];
-    return JSON.parse(raw);
   };
 
   // Garde-fou « aucun chiffre non sourcé » : le prompt l'interdit, mais un prompt n'est

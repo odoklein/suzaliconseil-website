@@ -218,7 +218,7 @@ export async function getChatAttentionCount() {
 
 /**
  * État du générateur automatique, en LECTURE SEULE (même logique que ?dryRun=1 :
- * ni appel à Mistral, ni écriture).
+ * ni appel à OpenAI, ni écriture).
  * @returns {Promise<{ state: "ready"|"waiting"|"paused"|"empty"|"error", detail: object }>}
  */
 export async function getGeneratorStatus() {

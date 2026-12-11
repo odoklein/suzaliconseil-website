@@ -16,8 +16,8 @@ import { uniquePostSlug } from "../src/lib/post-slug-db.js";
 import { isNotNull } from "drizzle-orm";
 
 async function main() {
-  if (!process.env.MISTRAL_API_KEY) {
-    console.error("MISTRAL_API_KEY manquant dans .env.local — abandon.");
+  if (!process.env.OPENAI_API_KEY) {
+    console.error("OPENAI_API_KEY manquant dans .env.local — abandon.");
     process.exit(1);
   }
 

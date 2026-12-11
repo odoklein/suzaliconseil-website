@@ -145,7 +145,7 @@ export default function AssistPanel({ postId, title, content, faqRows, onUseSeo,
 
       <Section title="Aide IA (propositions à relire)">
         <p className="text-xs text-slate-600">
-          Propositions de Mistral tirées du texte de l&apos;article. Toute proposition contenant un chiffre absent du texte est écartée.
+          Propositions d&apos;OpenAI tirées du texte de l&apos;article. Toute proposition contenant un chiffre absent du texte est écartée.
         </p>
         <div className="flex flex-wrap gap-2">
           <button

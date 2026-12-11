@@ -29,7 +29,7 @@ async function handleCron(request) {
   }
 
   // ?dryRun=1 : exécute les contrôles (auth, cadence, cible, plafond d'essais) en lecture
-  // seule et dit ce que ferait un vrai appel, sans appeler Mistral ni rien écrire.
+  // seule et dit ce que ferait un vrai appel, sans appeler OpenAI ni rien écrire.
   const dryRunParam = new URL(request.url).searchParams.get("dryRun");
   const dryRun = dryRunParam === "1" || dryRunParam === "true";
 

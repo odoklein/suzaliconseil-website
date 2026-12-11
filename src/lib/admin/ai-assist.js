@@ -1,9 +1,9 @@
-import { Mistral } from "@mistralai/mistralai";
+import { completeJson, isOpenAiConfigured } from "../openai-text.js";
 import { findUnsourcedFigures } from "../article-figures.js";
 import { SEO_TITLE_MAX, SEO_DESCRIPTION_MIN, SEO_DESCRIPTION_MAX } from "./seo-health.js";
 
 /**
- * Aide IA de l'admin (Mistral, la même clé que le générateur d'articles).
+ * Aide IA de l'admin (OpenAI, la même clé que le générateur d'articles et le chat).
  *
  * Principe : l'IA ne fait que PROPOSER. Rien n'est enregistré ni envoyé sans un clic
  * de l'équipe. Chaque proposition est vérifiée ici :
@@ -12,17 +12,10 @@ import { SEO_TITLE_MAX, SEO_DESCRIPTION_MIN, SEO_DESCRIPTION_MAX } from "./seo-h
  *     inventer ») : une proposition qui en contient est écartée.
  */
 
-const MODEL = () => process.env.MISTRAL_MODEL || "mistral-large-latest";
 const SOURCE_LIMIT = 12000; // caractères de texte envoyés au modèle
 
 export function isAiAssistConfigured() {
-  return Boolean(process.env.MISTRAL_API_KEY);
-}
-
-function client() {
-  const apiKey = (process.env.MISTRAL_API_KEY || "").replace(/[^\x20-\x7E]/g, "").trim();
-  if (!apiKey) throw new Error("L'aide IA n'est pas configurée (clé MISTRAL_API_KEY absente).");
-  return new Mistral({ apiKey });
+  return isOpenAiConfigured();
 }
 
 export function htmlToText(html) {
@@ -39,19 +32,7 @@ export function htmlToText(html) {
     .trim();
 }
 
-async function askJson(prompt, temperature = 0.4) {
-  const response = await client().chat.complete({
-    model: MODEL(),
-    temperature,
-    responseFormat: { type: "json_object" },
-    messages: [{ role: "user", content: prompt }],
-  });
-  const raw = response?.choices?.[0]?.message?.content;
-  if (!raw) throw new Error("Le modèle n'a rien renvoyé.");
-  const text = typeof raw === "string" ? raw : String(raw);
-  const match = text.match(/\{[\s\S]*\}/);
-  return JSON.parse(match ? match[0] : text);
-}
+const askJson = (prompt, temperature = 0.4) => completeJson(prompt, { temperature });
 
 const normalize = (s) => String(s || "").toLowerCase().replace(/\s+/g, "").replace(/,/g, ".");
 

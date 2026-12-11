@@ -102,7 +102,7 @@ de l'équipe marketing : **dès qu'une est débloquée, elle passe avant la pist
     qui ne concurrencent aucune page service.
   - Cadence : 1 article par semaine maximum.
   - Vérifier aussi que les articles générés n'ont plus de suffixe aléatoire dans le slug (voir B2).
-  - *(En ligne le 22/10/2026. La génération automatique reste en pause tant que le propriétaire n'a pas créé la table `article_generation_attempts` avec `docs/article-attempts-table.sql` : la route répond 503 sans appeler Mistral. Avant tout vrai appel : `?dryRun=1`.)*
+  - *(En ligne le 22/10/2026. La génération automatique reste en pause tant que le propriétaire n'a pas créé la table `article_generation_attempts` avec `docs/article-attempts-table.sql` : la route répond 503 sans appeler le modèle d’IA. Avant tout vrai appel : `?dryRun=1`.)*
 
 - [x] **T3 — Publier les 4 articles du plan contenu avec leur FAQ** · id plan : `t-publier`
   - *(En ligne le 05/11/2026 depuis l'admin, FAQ comprise ; dans le sitemap depuis B4b, PR #22. Reste : demander l'indexation des 4 URL dans la Search Console.)*

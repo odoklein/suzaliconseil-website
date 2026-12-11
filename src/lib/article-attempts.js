@@ -4,14 +4,14 @@
  * Pourquoi : un article rejeté (chiffres non sourcés, erreur du modèle) ne met pas
  * lastRunAt à jour, donc le garde-fou hebdomadaire (article-cadence.js) ne l'arrête
  * pas : sans ce plafond, un planificateur qui appelle la route toutes les minutes
- * déclencherait des appels Mistral en boucle. Chaque essai (1 appel de la route =
- * 1 à 2 appels Mistral, voir ai-writer.js) est enregistré AVANT d'appeler le modèle,
+ * déclencherait des appels OpenAI en boucle. Chaque essai (1 appel de la route =
+ * 1 à 2 appels OpenAI, voir ai-writer.js) est enregistré AVANT d'appeler le modèle,
  * donc même un plantage en cours de route compte. Au plus 3 essais par 24 h, soit au
- * plus 6 appels Mistral par 24 h.
+ * plus 6 appels OpenAI par 24 h.
  *
  * Ce module ne touche aucune base : il reçoit un « store » ({ list(since), add(at) }),
  * ce qui le rend testable. Le store réel est dans article-attempts-db.js ; si la table
- * est absente il LÈVE une erreur (aucun appel Mistral ne part sans pouvoir enregistrer
+ * est absente il LÈVE une erreur (aucun appel OpenAI ne part sans pouvoir enregistrer
  * l'essai).
  */
 export const MAX_ATTEMPTS_PER_DAY = 3;
@@ -51,7 +51,7 @@ export async function peekAttempts(store, now = new Date()) {
 
 /**
  * Vérifie le plafond ; s'il n'est pas atteint, enregistre l'essai et l'autorise.
- * Un essai refusé n'est PAS enregistré (il n'appelle pas Mistral).
+ * Un essai refusé n'est PAS enregistré (il n'appelle pas OpenAI).
  *
  * @param {{ list: (since: Date) => Promise<Array<Date|string>>, add: (at: Date) => Promise<void> }} store
  * @param {Date} [now]

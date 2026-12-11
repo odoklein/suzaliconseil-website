@@ -5,7 +5,7 @@
 //   node scripts/migrate-attempts-table.mjs --apply    -> crée la table
 //
 // Idempotent (IF NOT EXISTS) et sans effet sur les tables existantes. Sans cette table, la route
-// cron répond 503 et n'appelle JAMAIS Mistral (échec propre, voir src/lib/article-cron.js).
+// cron répond 503 et n'appelle JAMAIS OpenAI (échec propre, voir src/lib/article-cron.js).
 // Le même SQL est dans docs/article-attempts-table.sql (à coller dans la console Neon).
 // Le script affiche l'hôte de la base visée : à vérifier avant --apply (une DATABASE_URL du
 // shell prime sur .env.local).
