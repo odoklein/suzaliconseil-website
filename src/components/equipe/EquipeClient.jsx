@@ -371,7 +371,7 @@ export default function EquipeClient() {
       <ClosingCta
         title="Rejoignez l'équipe"
         intro="Vous partagez notre vision de la croissance ? Nous recrutons des profils passionnés en stratégie commerciale, digital et opérations."
-        primary={{ label: "Voir les postes ouverts", href: "/carriers" }}
+        primary={{ label: "Voir les postes ouverts", href: "/carrieres" }}
         slotLabel="Candidature"
         slotMeta="sous 5 jours ouvrés"
       />

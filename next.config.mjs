@@ -107,6 +107,7 @@ const nextConfig = {
   },
   async redirects() {
     const configured = [
+      { source: "/carriers", destination: "/carrieres", permanent: true },
       {
         source: "/:path*",
         has: [
