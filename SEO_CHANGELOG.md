@@ -586,3 +586,11 @@ Pushed straight to `main` on the owner's instruction (fast-forward, no force); l
 - Checked locally on test data: build and lint OK, axe 0 issues on every admin page, browser test of 23 actions. Production (06:40 UTC): `/admin/*` → 307 to login without a session, login page shows the new title, `/`, `/actualites`, `/offres`, `/sitemap.xml`, `/robots.txt` 200, cron route 401 with `x-cron-features`.
 
 **To check by hand:** log in once and open each section; the AI buttons need the AI key on the server.
+
+## 2026-12-11 — OpenAI for all AI text (`abc2368`, owner approved)
+
+Pushed to `main` on the owner's instruction (fast-forward); new build served at 06:48 UTC. The weekly article generator (`src/lib/ai-writer.js`) and the admin AI help (`src/lib/admin/ai-assist.js`) now call OpenAI through `src/lib/openai-text.js` (JSON mode, model `OPENAI_TEXT_MODEL`, default `gpt-4.1`), like the site chat and the cover images. `@mistralai/mistralai` removed. Checked locally against a fake OpenAI server (no real call, no cost): the 4 features send the right request and parse the answer; invented figures and wrong lengths are rejected. Production: `/admin/*` → 307 to login, public pages 200, cron route 401 with `x-cron-features`.
+
+**To do by hand**
+- Try one AI button in the admin (e.g. « Proposer titre et description SEO ») to confirm the OpenAI key works for text.
+- Optional: delete the unused `MISTRAL_API_KEY` from the hosting settings.
