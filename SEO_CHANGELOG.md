@@ -592,3 +592,7 @@ Pushed straight to `main` on the owner's instruction (fast-forward, no force); l
 Permanent redirect (308) from /carriers; footer, team page and sitemap updated. Checked in production after deploy.
 
 **To do by hand:** request indexing of /carrieres in Search Console.
+
+## 2026-12-11 — Team page: one member added to the technology pole (owner approved)
+
+`/equipe`: Biba Laurent, SEO & Contenu.
