@@ -67,12 +67,6 @@ const POLES = [
         description: "Design system, interfaces et parcours de conversion.",
         linkedin: null,
       },
-      {
-        name: "Biba Laurent",
-        role: "SEO & Contenu",
-        description: "Référencement naturel et contenus du site.",
-        linkedin: null,
-      },
     ],
   },
   {

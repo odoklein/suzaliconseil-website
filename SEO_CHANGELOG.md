@@ -596,3 +596,7 @@ Permanent redirect (308) from /carriers; footer, team page and sitemap updated. 
 ## 2026-12-11 — Team page: one member added to the technology pole (owner approved)
 
 `/equipe`: Biba Laurent, SEO & Contenu.
+
+## 2026-12-14 — Team page: member removed from the technology pole (owner approved)
+
+`/equipe`: Biba Laurent removed; the technology pole is back to 3 entries.
