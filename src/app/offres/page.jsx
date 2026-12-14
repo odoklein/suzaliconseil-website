@@ -59,8 +59,8 @@ export default function OffresPage() {
             </MagneticButton>
           </>
         }
-        image="/images/pricing-b2b-strategy.png"
-        imageAlt="Deux professionnels préparent une stratégie commerciale B2B"
+        image="/images/offres-conseillers-agenda.webp"
+        imageAlt="Deux conseillers B2B préparent un planning de rendez-vous autour d’un agenda papier"
         align="center"
       >
         <ul

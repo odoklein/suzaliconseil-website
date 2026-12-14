@@ -29,8 +29,8 @@ const SERVICE_VISUALS = {
     position: "center",
   },
   "/services/campagnes-email-sms-b2b": {
-    src: "/images/actualites/dashboard-commercial.png",
-    alt: "Dirigeant consultant un tableau de bord commercial avec pipeline et taux de conversion",
+    src: "/images/actualites/agenda-rdv-planifies.webp",
+    alt: "Agenda hebdomadaire papier où trois créneaux de rendez-vous planifiés sont surlignés en vert",
     position: "center",
   },
   "/services/marketing-b2b-externalise": {

@@ -10,8 +10,8 @@ import ArticleRow, { decodeEntities } from "./_components/ArticleRow";
 // Visual for the featured article when it has no cover of its own, or when
 // its cover fails to load. Fixed, so the page never changes between renders.
 const FEATURED_VISUAL = {
-  src: "/images/actualites/dashboard-commercial.png",
-  alt: "Dirigeant consultant un tableau de bord commercial interactif avec pipeline, taux de conversion et prévisions de revenus",
+  src: "/images/actualites/agenda-rdv-planifies.webp",
+  alt: "Agenda hebdomadaire papier où trois créneaux de rendez-vous planifiés sont surlignés en vert",
 };
 
 const CATEGORY_LABEL = { commercial: "Commercial", digital: "Digital" };

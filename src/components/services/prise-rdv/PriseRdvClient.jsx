@@ -103,8 +103,8 @@ export default function PriseRdvClient({ children }) {
             </MagneticButton>
           </>
         }
-        image="/images/pricing-b2b-strategy.png"
-        imageAlt="Deux consultants analysent des graphiques autour d'un ordinateur portable"
+        image="/images/offres-conseillers-agenda.webp"
+        imageAlt="Deux conseillers B2B préparent un planning de rendez-vous autour d’un agenda papier"
       >
         <HeroNotes items={["Qualification BANT", "Briefing avant chaque RDV", "Sync CRM automatique"]} />
       </PageHero>
