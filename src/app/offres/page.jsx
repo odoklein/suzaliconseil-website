@@ -59,8 +59,8 @@ export default function OffresPage() {
             </MagneticButton>
           </>
         }
-        image="/images/pricing-b2b-strategy.png"
-        imageAlt="Deux professionnels préparent une stratégie commerciale B2B"
+        image="/images/equipe-bureaux.webp"
+        imageAlt="L'équipe Suzali Conseil dans ses bureaux à Paris"
         align="center"
       >
         <ul

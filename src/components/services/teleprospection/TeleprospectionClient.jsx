@@ -106,8 +106,8 @@ export default function TeleprospectionClient({ children }) {
             </MagneticButton>
           </>
         }
-        image="/images/hero-office.webp"
-        imageAlt="Open space lumineux avec postes de travail et vue sur la ville"
+        image="/images/equipe/equipe-2-v3.webp"
+        imageAlt="Membre de l'équipe commerciale en appel à son poste"
       >
         <HeroNotes
           items={["Conformité RGPD", "Démarrage sous 7 jours", "Sans engagement"]}
