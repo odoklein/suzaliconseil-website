@@ -617,3 +617,14 @@ PRs #47, #48, #49, #50. Deploys queued one after another; all four live about 15
 Production checked (22:5x UTC): `/`, `/contact`, `/services/digital/strategie-digitale`, `/offres`, `/sitemap.xml`, `/robots.txt` 200; no `tel:` link on home, contact and Stratégie; phone field present; new Growth Standard line present; old expertise list gone.
 
 **To check by hand:** send one test message from /contact and check the phone number in the email and in the admin.
+
+## 2026-12-15 — Trust wording and digital pole (owner approved)
+
+PRs #51 and #52, live at 23:10 UTC (about 16 minutes after merge).
+
+- #51 « 1998 » replaced by « plus de 25 ans d'expérience cumulée » (home method intro) and « 25+ ans · D'expérience cumulée » (team page); JSON-LD `foundingDate` now `2025-10-08`, the registration date of the current legal structure; the « 4,2/5 sur Google · 5 avis » badge replaced by « Voir tous nos avis sur Google », the two verbatim reviews kept.
+- #52 Home Digital pole presented as support for prospecting: new line, reworded link labels (same target pages), button « Le digital au service de vos ventes ».
+
+Production checked: `/`, `/equipe`, `/contact`, `/offres`, `/sitemap.xml` 200; no « 1998 » or rating on `/` and `/equipe`; new Digital line and review link present.
+
+**Waiting on material from Hichem:** 4 client logos (Spruce, Kavcom, Allo, Teane) with permission to show them, named testimonials, a SuzaLink screenshot for the hero, videos and team photos.
