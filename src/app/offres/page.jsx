@@ -59,8 +59,8 @@ export default function OffresPage() {
             </MagneticButton>
           </>
         }
-        image="/images/offres-conseillers-agenda.webp"
-        imageAlt="Deux conseillers B2B préparent un planning de rendez-vous autour d’un agenda papier"
+        image="/images/equipe-bureaux.webp"
+        imageAlt="L'équipe Suzali Conseil dans ses bureaux à Paris"
         align="center"
       >
         <ul

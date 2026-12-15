@@ -600,3 +600,7 @@ Permanent redirect (308) from /carriers; footer, team page and sitemap updated. 
 ## 2026-12-14 — Team page: member removed from the technology pole (owner approved)
 
 `/equipe`: Biba Laurent removed; the technology pole is back to 3 entries.
+
+## 2026-12-15 — Stock images replaced by team photos (owner approved)
+
+Offres, Téléprospection, Prise de rendez-vous, the other prospection service pages and the Actualités fallback image now use the existing team and office photos; alt texts updated. The owner chose team photos over the green illustrations of `263f2c3` on the pages both touched.

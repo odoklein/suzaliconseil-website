@@ -19,28 +19,28 @@ const SERVICE_VISUALS = {
     position: "center 35%",
   },
   "/services/fichier-prospection-b2b": {
-    src: "/images/services-growth-system.webp",
-    alt: "Composition architecturale représentant deux expertises qui convergent vers une trajectoire commune",
+    src: "/images/equipe/equipe-5-v3.webp",
+    alt: "Membre de l'équipe commerciale en appel, relisant un fichier de prospection",
     position: "center",
   },
   "/services/qualification-leads-b2b": {
-    src: "/images/hero-office.webp",
-    alt: "Open space lumineux avec postes de travail et vue sur la ville",
+    src: "/images/equipe/equipe-2-v3.webp",
+    alt: "Membre de l'équipe commerciale en appel à son poste",
     position: "center",
   },
   "/services/campagnes-email-sms-b2b": {
-    src: "/images/actualites/agenda-rdv-planifies.webp",
-    alt: "Agenda hebdomadaire papier où trois créneaux de rendez-vous planifiés sont surlignés en vert",
+    src: "/images/equipe/equipe-4-v2.webp",
+    alt: "Membre de l'équipe commerciale prenant des notes pendant un appel",
     position: "center",
   },
   "/services/marketing-b2b-externalise": {
-    src: "/images/services-growth-system.webp",
-    alt: "Composition architecturale représentant deux expertises qui convergent vers une trajectoire commune",
+    src: "/images/equipe/equipe-7-v3.webp",
+    alt: "Membre de l'équipe commerciale en appel, au clavier",
     position: "center",
   },
   "/services/agence-generation-de-leads-paris": {
-    src: "/images/hero-office.webp",
-    alt: "Open space lumineux avec postes de travail et vue sur la ville",
+    src: "/images/equipe-bureaux.webp",
+    alt: "L'équipe Suzali Conseil dans ses bureaux à Paris",
     position: "center",
   },
 };
