@@ -11,6 +11,11 @@ const commercialTags = [
   ["Prospection commerciale", "/services/prospection-commerciale-externalisee"],
   ["Outbound marketing", "/services/outbound-marketing-b2b"],
   ["Cold emailing", "/services/campagnes-email-sms-b2b"],
+  // Formerly in a separate « Toutes nos expertises en détail » list, merged
+  // here so each service is listed once on the home page.
+  ["Qualification de leads", "/services/qualification-leads-b2b"],
+  ["Fichier de prospection B2B", "/services/fichier-prospection-b2b"],
+  ["Force de vente externalisée", "/services/vente-marque-blanche"],
 ];
 
 const digitalTags = [
@@ -22,18 +27,6 @@ const digitalTags = [
   ["IA Personnalisée", "/services/digital/developpement-automatisation"],
 ];
 
-const allExpertises = [
-  ["Agence de prospection B2B", "/services/commercial"],
-  ["Prospection externalisée", "/services/prospection-commerciale-externalisee"],
-  ["Génération de leads", "/services/generation-leads-b2b"],
-  ["Téléprospection B2B", "/services/teleprospection-b2b"],
-  ["Prise de rendez-vous", "/services/prise-rendez-vous-b2b"],
-  ["Qualification de leads", "/services/qualification-leads-b2b"],
-  ["Fichier de prospection B2B", "/services/fichier-prospection-b2b"],
-  ["Campagnes email et SMS", "/services/campagnes-email-sms-b2b"],
-  ["Outbound marketing B2B", "/services/outbound-marketing-b2b"],
-  ["Force de vente externalisée", "/services/vente-marque-blanche"],
-];
 
 function Pole({ tone, title, line, tags, href, cta, className, delay }) {
   const onInk = tone === "ink";
@@ -142,28 +135,6 @@ const ServicesPoles = () => {
           />
         </div>
 
-        <div className="mt-20 grid gap-8 border-t border-[#0D332B]/12 pt-10 md:mt-24 lg:grid-cols-12">
-          <h3 className="font-heading text-2xl font-semibold tracking-[-0.035em] text-[#0D332B] lg:col-span-4">
-            Toutes nos expertises en détail
-          </h3>
-          <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:col-span-8">
-            {allExpertises.map(([label, href]) => (
-              <li key={label}>
-                <Link
-                  href={href}
-                  className="ledger-row group flex items-center justify-between gap-4 border-b border-[#0D332B]/12 px-1 py-3.5 text-[15px] font-semibold tracking-[-0.015em] text-[#0D332B] outline-none focus-visible:ring-2 focus-visible:ring-[#0D332B]"
-                >
-                  {label}
-                  <ArrowRight
-                    size={16}
-                    aria-hidden="true"
-                    className="shrink-0 text-[#4E8D38] transition-transform duration-300 group-hover:translate-x-1"
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   );
