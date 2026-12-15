@@ -13,12 +13,11 @@ const CHANNELS = [
     href: "mailto:contact@suzaliconseil.com",
   },
   {
-    label: "Téléphone & WhatsApp",
-    note: "Appel ou message, du lundi au vendredi",
+    label: "WhatsApp",
+    note: "Écrivez-nous, du lundi au vendredi",
     value: "+33 6 43 63 81 10",
     actions: [
-      { label: "Appeler", href: "tel:+33643638110" },
-      { label: "WhatsApp", href: "https://wa.me/33643638110", external: true },
+      { label: "Écrire sur WhatsApp", href: "https://wa.me/33643638110", external: true },
     ],
   },
   {

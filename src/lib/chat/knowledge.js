@@ -9,7 +9,7 @@ import { getMegaMenuData } from "../data.js";
 
 const CONTACT = {
   email: "contact@suzaliconseil.com",
-  phone: "06 43 63 81 10 (appel ou WhatsApp)",
+  phone: "WhatsApp uniquement (messages) : 06 43 63 81 10. Ne pas proposer d'appeler ce numéro.",
   address: "10 rue de la Paix, 75002 Paris",
 };
 

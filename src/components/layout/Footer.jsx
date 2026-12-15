@@ -7,7 +7,7 @@ import {
   Linkedin,
   MapPin,
   Mail,
-  Phone,
+  MessageCircle,
 } from "lucide-react";
 
 import { usePathname } from "next/navigation";
@@ -213,15 +213,17 @@ const Footer = () => {
                 </a>
               </li>
               <li className="flex items-center gap-3 group">
-                <Phone
+                <MessageCircle
                   size={18}
                   className="text-[#B0FF5B]/50 group-hover:text-[#B0FF5B] transition-colors"
                 />
                 <a
-                  href="tel:+33643638110"
+                  href="https://wa.me/33643638110"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-white transition-colors"
                 >
-                  +33 6 43 63 81 10
+                  WhatsApp : +33 6 43 63 81 10
                 </a>
               </li>
             </ul>

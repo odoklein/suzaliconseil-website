@@ -23,7 +23,7 @@ export function textToHtml(text) {
 }
 
 export const CONTACT_EMAIL = "contact@suzaliconseil.com";
-export const CONTACT_PHONE = "06 43 63 81 10";
+export const CONTACT_PHONE = "WhatsApp 06 43 63 81 10";
 
 /**
  * Mise en page commune.

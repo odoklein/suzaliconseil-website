@@ -13,7 +13,7 @@ export default function StrategieCTA() {
         </>
       }
       primary={{ label: "Réserver mon échange stratégique", href: "/contact" }}
-      secondary={{ label: "Nous appeler", href: "tel:+33643638110" }}
+      secondary={{ label: "Nous écrire sur WhatsApp", href: "https://wa.me/33643638110" }}
       slotLabel="Échange stratégique"
       slotMeta="Diagnostic offert"
     />
