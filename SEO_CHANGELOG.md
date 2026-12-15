@@ -604,3 +604,16 @@ Permanent redirect (308) from /carriers; footer, team page and sitemap updated. 
 ## 2026-12-15 — Stock images replaced by team photos (owner approved)
 
 Offres, Téléprospection, Prise de rendez-vous, the other prospection service pages and the Actualités fallback image now use the existing team and office photos; alt texts updated. The owner chose team photos over the green illustrations of `263f2c3` on the pages both touched.
+
+## 2026-12-15 — Hichem's site requests, first batch (owner approved)
+
+PRs #47, #48, #49, #50. Deploys queued one after another; all four live about 15 minutes after merge.
+
+- #47 WhatsApp only: footer, contact page and Stratégie digitale CTA link to WhatsApp, no call link; form emails and the chat assistant say WhatsApp. The legal notice page and the JSON-LD `telephone` keep the number.
+- #48 Contact form: required phone field. No database change: the number is saved as the first line of the message and shown in the notification email (now HTML-escaped).
+- #49 Home « premier mois » block: 150 € per meeting now shown with the Growth Standard monthly fee, read from `offer-terms`.
+- #50 Home: « Toutes nos expertises en détail » removed; its 3 extra services moved into the Commercial pole.
+
+Production checked (22:5x UTC): `/`, `/contact`, `/services/digital/strategie-digitale`, `/offres`, `/sitemap.xml`, `/robots.txt` 200; no `tel:` link on home, contact and Stratégie; phone field present; new Growth Standard line present; old expertise list gone.
+
+**To check by hand:** send one test message from /contact and check the phone number in the email and in the admin.

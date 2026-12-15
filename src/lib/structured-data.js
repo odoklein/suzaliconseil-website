@@ -49,7 +49,8 @@ export function organizationSchema() {
     email: EMAIL,
     telephone: TELEPHONE,
     address: ADDRESS,
-    foundingDate: "1998",
+    // Registration date of the current legal structure (SIRET 992 281 097).
+    foundingDate: "2025-10-08",
     founder: {
       "@type": "Person",
       name: "Hichem Hammouche",
