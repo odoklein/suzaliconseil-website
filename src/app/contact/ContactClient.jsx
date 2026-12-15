@@ -96,11 +96,19 @@ export default function ContactClient() {
           </div>
         </div>
 
-        <div>
-          <label htmlFor="subject" className={LABEL}>
-            Sujet
-          </label>
-          <input type="text" id="subject" name="subject" placeholder="Comment pouvons-nous vous aider ?" className={FIELD} />
+        <div className="grid gap-5 md:grid-cols-2">
+          <div>
+            <label htmlFor="phone" className={LABEL}>
+              Téléphone
+            </label>
+            <input type="tel" id="phone" name="phone" required placeholder="06 12 34 56 78" autoComplete="tel" inputMode="tel" className={FIELD} />
+          </div>
+          <div>
+            <label htmlFor="subject" className={LABEL}>
+              Sujet
+            </label>
+            <input type="text" id="subject" name="subject" placeholder="Comment pouvons-nous vous aider ?" className={FIELD} />
+          </div>
         </div>
 
         <div>
