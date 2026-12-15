@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Reveal from "./kit/Reveal";
 import SectionHead from "./kit/SectionHead";
+import { GROWTH_STANDARD } from "../../lib/offer-terms";
 
 // Commitments a client can check in the first month, taken from the offers
 // themselves (delays, pricing, reporting) rather than unmeasured percentages.
@@ -14,10 +15,9 @@ const stats = [
     href: "/services/prospection-commerciale-externalisee",
   },
   {
-    figure: "150 €",
-    title: "HT par rendez-vous validé et honoré",
-    description:
-      "Une part variable par rendez-vous validé selon vos critères, en plus du forfait.",
+    figure: GROWTH_STANDARD.perRdv,
+    title: `HT ${GROWTH_STANDARD.perRdvLabel}, en plus du forfait`,
+    description: `Offre ${GROWTH_STANDARD.name} : ${GROWTH_STANDARD.line}. La part variable ne s'applique qu'aux rendez-vous validés selon vos critères.`,
     href: "/services/prise-rendez-vous-b2b",
   },
   {
