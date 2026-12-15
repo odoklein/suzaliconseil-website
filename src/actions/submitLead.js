@@ -162,7 +162,7 @@ function confirmationHtml({ fullName, offers, offerName, phone, companyName }) {
 ${recap}
 <p style="margin:0 0 6px;font-weight:600;color:#0d332b">Vos coordonnées</p>
 ${yourDetails}
-<p style="margin:18px 0 0">Notre équipe vous recontacte très rapidement pour cadrer votre besoin. Une question d'ici là ? Répondez simplement à cet email ou appelez-nous au ${CONTACT_PHONE}.</p>
+<p style="margin:18px 0 0">Notre équipe vous recontacte très rapidement pour cadrer votre besoin. Une question d'ici là ? Répondez simplement à cet email ou écrivez-nous sur ${CONTACT_PHONE}.</p>
 <p style="margin:14px 0 0;font-size:12px;color:#4e605b">Prix tels qu'affichés sur suzaliconseil.com le jour de votre demande.</p>`;
 
   return emailLayout({
@@ -183,7 +183,7 @@ function confirmationText({ fullName, offers, offerName, phone, companyName }) {
     "",
     `Vos coordonnées : ${[fullName, companyName, phone].filter(Boolean).join(" · ")}`,
     "",
-    `Notre équipe vous recontacte très rapidement. Une question d'ici là ? Répondez à cet email ou appelez-nous au ${CONTACT_PHONE}.`,
+    `Notre équipe vous recontacte très rapidement. Une question d'ici là ? Répondez à cet email ou écrivez-nous sur ${CONTACT_PHONE}.`,
     "",
     "Suzali Conseil",
     `${CONTACT_EMAIL} · ${SITE_URL}`,
