@@ -18,13 +18,15 @@ const commercialTags = [
   ["Force de vente externalisée", "/services/vente-marque-blanche"],
 ];
 
+// Digital is presented as what turns prospecting into signed clients
+// (owner decision, 2026-12-15), not as a separate web agency catalogue.
 const digitalTags = [
-  ["E-commerce", "/services/digital/sites-web-ecommerce"],
-  ["Stratégie digitale", "/services/digital/strategie-digitale"],
-  ["Google Ads & Social Ads", "/services/digital/seo-acquisition"],
-  ["Automatisation", "/services/digital/developpement-automatisation"],
+  ["Landing pages et sites qui convertissent", "/services/digital/sites-web-ecommerce"],
+  ["CRM et automatisation des relances", "/services/digital/developpement-automatisation"],
+  ["Google Ads et Social Ads", "/services/digital/seo-acquisition"],
   ["Référencement naturel (SEO)", "/services/digital/seo-acquisition"],
-  ["IA Personnalisée", "/services/digital/developpement-automatisation"],
+  ["Stratégie digitale", "/services/digital/strategie-digitale"],
+  ["IA personnalisée", "/services/digital/developpement-automatisation"],
 ];
 
 
@@ -126,10 +128,10 @@ const ServicesPoles = () => {
           <Pole
             tone="signal"
             title="Digital"
-            line="Créez une présence digitale qui attire, engage et convertit."
+            line="Le relais de votre prospection : chaque contact obtenu trouve une page, un suivi et une relance."
             tags={digitalTags}
             href="/services/digital"
-            cta="Notre agence digitale B2B"
+            cta="Le digital au service de vos ventes"
             className="md:col-span-5"
             delay={120}
           />
