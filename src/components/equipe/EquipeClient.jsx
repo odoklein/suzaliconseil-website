@@ -102,10 +102,11 @@ const FILTERS = [
   ...POLES.map((p) => ({ id: p.id, label: p.filterLabel ?? p.label })),
 ];
 
-// Founding year given by the owner on 2026-12-10: activity since 1998 (the legal
-// structure is renewed every 3 to 4 years, the current one registered on 08/10/2025).
+// Activity since 1998 (owner, 2026-12-10), but the current legal structure was
+// registered on 08/10/2025. On 2026-12-15 the owner chose to state cumulative
+// experience instead of a founding year, so a Pappers check never contradicts it.
 const STATS = [
-  { value: "1998", suffix: "", label: "Création du cabinet, à Paris" },
+  { value: "25", suffix: "+ ans", label: "D'expérience cumulée" },
   { value: "2", suffix: "", label: "Pôles, commercial et digital" },
   { value: "4", suffix: "", label: "Canaux : téléphone, email, SMS, LinkedIn" },
 ];

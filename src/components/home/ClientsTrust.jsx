@@ -4,12 +4,11 @@ import { ArrowUpRight, Star } from "lucide-react";
 import Reveal from "./kit/Reveal";
 import SectionHead from "./kit/SectionHead";
 
-// Public Google Business Profile. Rating and count are shown as-is so the
-// selected quotes below never stand in for the full picture.
+// Public Google Business Profile. The rating badge was removed on the owner's
+// decision (2026-12-15); the link to every review stays next to the quotes so
+// they never stand in for the full picture.
 const GOOGLE_REVIEWS_URL =
   "https://www.google.com/maps?cid=15371480359553245640";
-const GOOGLE_RATING = "4,2";
-const GOOGLE_REVIEW_COUNT = 5;
 
 // Verbatim client reviews from that profile (only obvious typos fixed).
 // Never add reviews written by team members here.
@@ -147,8 +146,7 @@ const ClientsTrust = () => {
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 text-sm font-medium text-[#4E605B] transition-colors hover:text-[#0D332B]"
             >
-              <span className="font-semibold text-[#0D332B]">{GOOGLE_RATING}/5</span>
-              sur Google · {GOOGLE_REVIEW_COUNT} avis
+              Voir tous nos avis sur Google
               <ArrowUpRight
                 size={16}
                 className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
