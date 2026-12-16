@@ -58,3 +58,30 @@ export const frRootMetadata = {
     },
   },
 };
+
+
+// Équivalent anglais, pour src/app/(en)/en/layout.jsx.
+const EN_DESCRIPTION =
+  "Lead generation, qualified meetings and digital acquisition for B2B companies in France.";
+
+export const enRootMetadata = {
+  ...frRootMetadata,
+  title: {
+    default: "B2B prospecting agency in France | Suzali Conseil",
+    template: "%s | Suzali Conseil",
+  },
+  description:
+    "Suzali Conseil, B2B prospecting agency: lead generation, qualified meetings with decision-makers and digital acquisition in France. Book a call.",
+  keywords: undefined,
+  openGraph: {
+    ...frRootMetadata.openGraph,
+    title: "B2B prospecting agency in France | Suzali Conseil",
+    description: EN_DESCRIPTION,
+    locale: "en_US",
+  },
+  twitter: {
+    ...frRootMetadata.twitter,
+    title: "B2B prospecting agency in France | Suzali Conseil",
+    description: EN_DESCRIPTION,
+  },
+};

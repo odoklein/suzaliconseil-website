@@ -32,6 +32,8 @@ function sortKeys(value) {
 
 function extract(html, status) {
   const $ = cheerio.load(html);
+  // The FR | EN switch is a planned addition on every page: left out of the comparison.
+  $("[data-language-switch]").remove();
   const meta = (sel) => $(sel).attr("content") ?? null;
   const social = {};
   $('meta[property^="og:"], meta[name^="twitter:"]').each((_, el) => {
