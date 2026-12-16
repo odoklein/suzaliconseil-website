@@ -2,6 +2,8 @@
 
 import { useId, useState } from "react";
 import { Calendar, Phone, Users, Video } from "lucide-react";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { pick } from "@/lib/i18n/pick";
 
 /*
  * A drawn copy of the SuzaLink client portal (src/app/portal), for marketing pages.
@@ -14,38 +16,84 @@ import { Calendar, Phone, Users, Video } from "lucide-react";
  *   and the caption says so.
  */
 
-const COUNTERS = [
-  { label: "Contacts contactés par le SDR", value: "248", icon: Users },
-  { label: "En attente (contactés)", value: "31", sub: "RDV à planifier", icon: Phone },
-  { label: "RDV planifiés", value: "12", icon: Calendar, signal: true },
-  { label: "Rendez-vous cette semaine", value: "4", icon: Calendar },
-];
-
 /* chip-status steps: 0 Contacté (grey) → 1 Qualifié (green) → 2 RDV planifié (lime). */
-const CONTACTS = [
-  { who: "Directrice financière", where: "ETI industrielle · Lyon", status: "RDV planifié", step: 2, when: "Aujourd'hui" },
-  { who: "Directeur commercial", where: "Éditeur SaaS · Paris", status: "Qualifié", step: 1, when: "Aujourd'hui" },
-  { who: "Gérant", where: "PME logistique · Lille", status: "Contacté", step: 0, when: "Hier" },
-  { who: "DRH", where: "Groupe de services · Nantes", status: "RDV planifié", step: 2, when: "Hier" },
-  { who: "Responsable achats", where: "Industrie · Bordeaux", status: "Contacté", step: 0, when: "Lun." },
-];
-
-const MEETINGS = [
-  { day: "JEU.", time: "10:00", title: "Découverte · Directrice financière, ETI industrielle", status: "Planifié", step: 2, note: "Budget validé, décision au T1. Compte rendu d'appel joint.", visio: true },
-  { day: "VEN.", time: "14:30", title: "Découverte · DRH, groupe de services", status: "Planifié", step: 2, note: "Souhaite une démo pour 3 sites.", visio: true },
-  { day: "MAR.", time: "11:00", title: "Découverte · Directeur général, PME tech", status: "Terminé", step: 1, note: "Proposition envoyée par votre commercial." },
-  { day: "LUN.", time: "16:00", title: "Découverte · Gérant, négoce", status: "Absent", step: 0, note: "Nouveau créneau proposé par l'équipe." },
-];
-
-const TABS = [
-  { id: "dashboard", label: "Tableau de bord" },
-  { id: "contacts", label: "Contacts" },
-  { id: "meetings", label: "Rendez-vous" },
-];
+const COPY = {
+  fr: {
+    counters: [
+      { label: "Contacts contactés par le SDR", value: "248", icon: Users },
+      { label: "En attente (contactés)", value: "31", sub: "RDV à planifier", icon: Phone },
+      { label: "RDV planifiés", value: "12", icon: Calendar, signal: true },
+      { label: "Rendez-vous cette semaine", value: "4", icon: Calendar },
+    ],
+    contacts: [
+      { who: "Directrice financière", where: "ETI industrielle · Lyon", status: "RDV planifié", step: 2, when: "Aujourd'hui" },
+      { who: "Directeur commercial", where: "Éditeur SaaS · Paris", status: "Qualifié", step: 1, when: "Aujourd'hui" },
+      { who: "Gérant", where: "PME logistique · Lille", status: "Contacté", step: 0, when: "Hier" },
+      { who: "DRH", where: "Groupe de services · Nantes", status: "RDV planifié", step: 2, when: "Hier" },
+      { who: "Responsable achats", where: "Industrie · Bordeaux", status: "Contacté", step: 0, when: "Lun." },
+    ],
+    meetings: [
+      { day: "JEU.", time: "10:00", title: "Découverte · Directrice financière, ETI industrielle", status: "Planifié", step: 2, note: "Budget validé, décision au T1. Compte rendu d'appel joint.", visio: true },
+      { day: "VEN.", time: "14:30", title: "Découverte · DRH, groupe de services", status: "Planifié", step: 2, note: "Souhaite une démo pour 3 sites.", visio: true },
+      { day: "MAR.", time: "11:00", title: "Découverte · Directeur général, PME tech", status: "Terminé", step: 1, note: "Proposition envoyée par votre commercial." },
+      { day: "LUN.", time: "16:00", title: "Découverte · Gérant, négoce", status: "Absent", step: 0, note: "Nouveau créneau proposé par l'équipe." },
+    ],
+    tabs: [
+      { id: "dashboard", label: "Tableau de bord" },
+      { id: "contacts", label: "Contacts" },
+      { id: "meetings", label: "Rendez-vous" },
+    ],
+    area: "· Espace client",
+    live: "Mis à jour en continu",
+    tabsLabel: "Vues de l'espace client",
+    caption: "Interface de l'espace client SuzaLink · données d'illustration",
+    week: "Votre campagne, cette semaine",
+    called: "Contacts appelés par l'équipe",
+    filter: "Filtrer : tous les statuts",
+    meetingsTitle: "Rendez-vous à venir et passés",
+    visio: " Lien visio",
+  },
+  en: {
+    counters: [
+      { label: "Contacts reached by the SDR", value: "248", icon: Users },
+      { label: "Pending (contacted)", value: "31", sub: "Meetings to schedule", icon: Phone },
+      { label: "Meetings booked", value: "12", icon: Calendar, signal: true },
+      { label: "Meetings this week", value: "4", icon: Calendar },
+    ],
+    contacts: [
+      { who: "Finance Director", where: "Mid-sized industrial company · Lyon", status: "Meeting booked", step: 2, when: "Today" },
+      { who: "Sales Director", where: "SaaS publisher · Paris", status: "Qualified", step: 1, when: "Today" },
+      { who: "Managing Director", where: "Logistics SME · Lille", status: "Contacted", step: 0, when: "Yesterday" },
+      { who: "HR Director", where: "Services group · Nantes", status: "Meeting booked", step: 2, when: "Yesterday" },
+      { who: "Purchasing Manager", where: "Manufacturing · Bordeaux", status: "Contacted", step: 0, when: "Mon." },
+    ],
+    meetings: [
+      { day: "THU.", time: "10:00", title: "Discovery · Finance Director, mid-sized industrial company", status: "Scheduled", step: 2, note: "Budget approved, decision in Q1. Call report attached.", visio: true },
+      { day: "FRI.", time: "14:30", title: "Discovery · HR Director, services group", status: "Scheduled", step: 2, note: "Wants a demo for 3 sites.", visio: true },
+      { day: "TUE.", time: "11:00", title: "Discovery · CEO, tech SME", status: "Completed", step: 1, note: "Proposal sent by your sales rep." },
+      { day: "MON.", time: "16:00", title: "Discovery · Managing Director, trading company", status: "No-show", step: 0, note: "New slot offered by the team." },
+    ],
+    tabs: [
+      { id: "dashboard", label: "Dashboard" },
+      { id: "contacts", label: "Contacts" },
+      { id: "meetings", label: "Meetings" },
+    ],
+    area: "· Client area",
+    live: "Continuously updated",
+    tabsLabel: "Client area views",
+    caption: "SuzaLink client area interface · illustrative data",
+    week: "Your campaign, this week",
+    called: "Contacts called by the team",
+    filter: "Filter: all statuses",
+    meetingsTitle: "Upcoming and past meetings",
+    visio: " Video link",
+  },
+};
 
 export default function PortalMock({ className = "", initialTab = "dashboard" }) {
   const [tab, setTab] = useState(initialTab);
   const uid = useId();
+  const copy = pick(COPY, useLocale());
 
   return (
     <figure className={className}>
@@ -53,14 +101,14 @@ export default function PortalMock({ className = "", initialTab = "dashboard" })
         {/* Window bar */}
         <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 md:px-6">
           <p className="font-heading text-[15px] font-semibold tracking-[-0.02em]">
-            SuzaLink <span className="font-normal text-[#B9CBC4]">· Espace client</span>
+            SuzaLink <span className="font-normal text-[#B9CBC4]">{copy.area}</span>
           </p>
-          <span className="font-mono text-[11px] text-[#B9CBC4]">Mis à jour en continu</span>
+          <span className="font-mono text-[11px] text-[#B9CBC4]">{copy.live}</span>
         </div>
 
         {/* Tabs */}
-        <div role="tablist" aria-label="Vues de l'espace client" className="flex gap-1 border-b border-white/10 px-3 pt-2 md:px-4">
-          {TABS.map((t) => {
+        <div role="tablist" aria-label={copy.tabsLabel} className="flex gap-1 border-b border-white/10 px-3 pt-2 md:px-4">
+          {copy.tabs.map((t) => {
             const active = tab === t.id;
             return (
               <button
@@ -91,24 +139,24 @@ export default function PortalMock({ className = "", initialTab = "dashboard" })
           aria-labelledby={`${uid}-tab-${tab}`}
           className="min-h-[340px] p-4 md:p-6"
         >
-          {tab === "dashboard" && <Dashboard />}
-          {tab === "contacts" && <Contacts />}
-          {tab === "meetings" && <Meetings />}
+          {tab === "dashboard" && <Dashboard copy={copy} />}
+          {tab === "contacts" && <Contacts copy={copy} />}
+          {tab === "meetings" && <Meetings copy={copy} />}
         </div>
       </div>
       <figcaption className="mt-3 font-mono text-[12px] text-[#4E605B]">
-        Interface de l&apos;espace client SuzaLink · données d&apos;illustration
+        {copy.caption}
       </figcaption>
     </figure>
   );
 }
 
-function Dashboard() {
+function Dashboard({ copy }) {
   return (
     <div>
-      <p className="mb-4 text-[13px] text-[#B9CBC4]">Votre campagne, cette semaine</p>
+      <p className="mb-4 text-[13px] text-[#B9CBC4]">{copy.week}</p>
       <ul className="grid grid-cols-2 gap-3">
-        {COUNTERS.map(({ label, value, sub, icon: Icon, signal }) => (
+        {copy.counters.map(({ label, value, sub, icon: Icon, signal }) => (
           <li
             key={label}
             className={`rounded-xl p-4 ${signal ? "bg-[#B0FF5B] text-[#0D332B]" : "bg-white/[0.06]"}`}
@@ -128,17 +176,17 @@ function Dashboard() {
   );
 }
 
-function Contacts() {
+function Contacts({ copy }) {
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[13px] text-[#B9CBC4]">Contacts appelés par l&apos;équipe</p>
+        <p className="text-[13px] text-[#B9CBC4]">{copy.called}</p>
         <span className="rounded-full border border-white/15 px-3 py-1 font-mono text-[11px] text-[#B9CBC4]">
-          Filtrer : tous les statuts
+          {copy.filter}
         </span>
       </div>
       <ul className="divide-y divide-white/10">
-        {CONTACTS.map((c) => (
+        {copy.contacts.map((c) => (
           <li key={c.who + c.where} className="flex items-center justify-between gap-3 py-3">
             <div className="min-w-0">
               <p className="truncate text-[14px] font-semibold">{c.who}</p>
@@ -157,12 +205,12 @@ function Contacts() {
   );
 }
 
-function Meetings() {
+function Meetings({ copy }) {
   return (
     <div>
-      <p className="mb-3 text-[13px] text-[#B9CBC4]">Rendez-vous à venir et passés</p>
+      <p className="mb-3 text-[13px] text-[#B9CBC4]">{copy.meetingsTitle}</p>
       <ul className="space-y-2">
-        {MEETINGS.map((m) => (
+        {copy.meetings.map((m) => (
           <li key={m.title} className="flex gap-4 rounded-xl bg-white/[0.05] p-3 md:p-4">
             <div className="w-12 shrink-0 text-center">
               <p className="font-mono text-[11px] text-[#B9CBC4]">{m.day}</p>
@@ -178,7 +226,7 @@ function Meetings() {
               <p className="mt-1 text-[12px] leading-snug text-[#B9CBC4]">{m.note}</p>
               {m.visio && (
                 <p className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#B0FF5B]">
-                  <Video size={13} aria-hidden="true" /> Lien visio
+                  <Video size={13} aria-hidden="true" />{copy.visio}
                 </p>
               )}
             </div>

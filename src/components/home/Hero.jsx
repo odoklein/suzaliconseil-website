@@ -6,10 +6,37 @@ import MagneticButton from "../ui/MagneticButton";
 import AgendaField from "./AgendaField";
 import useSafeReducedMotion from "../../lib/useSafeReducedMotion";
 import { useBooking } from "../../context/BookingContext";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { localizedPath } from "@/lib/i18n/routes";
+import { pick } from "@/lib/i18n/pick";
 
 // Même mot-clé que le <title> : « génération de leads B2B » a sa propre page
 // (/services/generation-leads-b2b), que l'accueil ne doit pas concurrencer.
-const HEADLINE = "Agence de prospection B2B en France";
+const COPY = {
+  fr: {
+    headline: "Agence de prospection B2B en France",
+    lead: (
+      <>
+        Prospection commerciale, outbound marketing et solutions
+        digitales pour générer des rendez-vous qualifiés et accélérer
+        votre croissance.
+      </>
+    ),
+    bookCall: "Planifier un appel",
+    offers: "Découvrir nos offres",
+  },
+  en: {
+    headline: "B2B prospecting agency in France",
+    lead: (
+      <>
+        Sales prospecting, outbound marketing and digital solutions to
+        generate qualified meetings and accelerate your growth.
+      </>
+    ),
+    bookCall: "Book a call",
+    offers: "Explore our offers",
+  },
+};
 const WORD_STAGGER_MS = 65;
 
 const GRID_STYLE = {
@@ -20,6 +47,8 @@ const GRID_STYLE = {
 
 export default function Hero() {
   const { openBooking } = useBooking();
+  const locale = useLocale();
+  const t = pick(COPY, locale);
   const reduceMotion = useSafeReducedMotion();
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
@@ -43,7 +72,7 @@ export default function Hero() {
     el.style.setProperty("--my", `${y * 100}%`);
   };
 
-  const words = HEADLINE.split(" ");
+  const words = t.headline.split(" ");
   const afterHeadline = words.length * WORD_STAGGER_MS;
 
   return (
@@ -91,9 +120,7 @@ export default function Hero() {
               className="hero-focus mt-7 max-w-[34rem] text-lg leading-relaxed text-[#CFDDD7] lg:text-xl"
               style={{ "--rise-delay": `${afterHeadline + 120}ms` }}
             >
-              Prospection commerciale, outbound marketing et solutions
-              digitales pour générer des rendez-vous qualifiés et accélérer
-              votre croissance.
+              {t.lead}
             </p>
 
             <div
@@ -105,15 +132,15 @@ export default function Hero() {
                 variant="primary"
                 className="w-full whitespace-nowrap sm:w-auto"
               >
-                Planifier un appel
+                {t.bookCall}
               </MagneticButton>
 
               <MagneticButton
-                href="/offres"
+                href={localizedPath("/offres", locale)}
                 variant="outline-light"
                 className="w-full whitespace-nowrap sm:w-auto"
               >
-                Découvrir nos offres
+                {t.offers}
               </MagneticButton>
             </div>
           </motion.div>

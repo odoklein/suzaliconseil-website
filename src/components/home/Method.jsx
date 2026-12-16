@@ -8,8 +8,10 @@ import Marker from "./kit/Marker";
 import SectionHead from "./kit/SectionHead";
 import Reveal from "./kit/Reveal";
 import { useBooking } from "../../context/BookingContext";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { pick } from "@/lib/i18n/pick";
 
-const steps = [
+const STEPS_FR = [
   {
     number: "1",
     title: "Analyse & Ciblage",
@@ -35,6 +37,58 @@ const steps = [
       "Analyser les données, ajuster les actions et automatiser ce qui fonctionne pour maximiser vos résultats.",
   },
 ];
+
+const STEPS_EN = [
+  {
+    number: "1",
+    title: "Analysis & Targeting",
+    description:
+      "Understand your business, your offers and your ideal clients to lay solid foundations before any action.",
+  },
+  {
+    number: "2",
+    title: "Strategy & Action Plan",
+    description:
+      "Define a tailored multichannel strategy to generate qualified leads quickly.",
+  },
+  {
+    number: "3",
+    title: "Execution & Tracking",
+    description:
+      "Deploy and run your campaigns in real time through SuzaLink CRM for transparent tracking.",
+  },
+  {
+    number: "4",
+    title: "Continuous Optimization",
+    description:
+      "Analyze the data, adjust the actions and automate what works to maximize your results.",
+  },
+];
+
+const COPY = {
+  fr: {
+    steps: STEPS_FR,
+    title: (
+      <>
+        Notre <Marker>méthode</Marker>
+      </>
+    ),
+    intro:
+      "Chez Suzali Conseil, chaque mission suit la même méthode, issue de plus de 25 ans d'expérience cumulée et écrite dans votre proposition. Un process transparent, pensé pour transformer vos objectifs en résultats.",
+    cta: "Audit gratuit de prospection",
+  },
+  en: {
+    steps: STEPS_EN,
+    title: (
+      <>
+        Our <Marker>method</Marker>
+      </>
+    ),
+    intro:
+      "At Suzali Conseil, every engagement follows the same method, drawn from more than 25 years of combined experience and written into your proposal. A transparent process, designed to turn your goals into results.",
+    cta: "Free prospecting audit",
+  },
+};
 
 /* A step lights its marker once the reading line (mid-screen) reaches it. */
 function Step({ step }) {
@@ -68,6 +122,7 @@ function Step({ step }) {
 
 const Method = () => {
   const { openBooking } = useBooking();
+  const t = pick(COPY, useLocale());
   const listRef = useRef(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -82,17 +137,13 @@ const Method = () => {
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="h-fit lg:sticky lg:top-32 lg:col-span-5">
             <SectionHead
-              title={
-                <>
-                  Notre <Marker>méthode</Marker>
-                </>
-              }
-              intro="Chez Suzali Conseil, chaque mission suit la même méthode, issue de plus de 25 ans d'expérience cumulée et écrite dans votre proposition. Un process transparent, pensé pour transformer vos objectifs en résultats."
+              title={t.title}
+              intro={t.intro}
             />
             <Reveal delay={220} className="mt-10">
               <MagneticButton onClick={openBooking} variant="primary">
                 <span className="inline-flex items-center gap-3 whitespace-nowrap">
-                  Audit gratuit de prospection
+                  {t.cta}
                   <ArrowRight size={20} aria-hidden="true" />
                 </span>
               </MagneticButton>
@@ -111,7 +162,7 @@ const Method = () => {
               aria-hidden="true"
             />
             <ol ref={listRef} className="relative">
-              {steps.map((step) => (
+              {t.steps.map((step) => (
                 <Step key={step.number} step={step} />
               ))}
             </ol>

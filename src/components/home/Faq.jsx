@@ -5,6 +5,9 @@ import SectionHead from "./kit/SectionHead";
 import { TRANSACTIONAL_SERVICES } from "../../lib/transactional-services";
 import { faqSchema } from "../../lib/structured-data";
 import JsonLd from "../seo/JsonLd";
+import { TRANSACTIONAL_SERVICES_EN } from "@/lib/i18n/transactional-services-en";
+import { localizedPath } from "@/lib/i18n/routes";
+import { pick } from "@/lib/i18n/pick";
 
 /*
  * Questions are pulled from the service pages themselves so the homepage and
@@ -27,37 +30,64 @@ const ENTRIES = SELECTED.map(({ service, index, label }) => {
   return { question, answer, href: source.path, label };
 });
 
-const Faq = () => {
+// English: the same six questions, read from the English service pages.
+const LABELS_EN = {
+  externalisee: "Outsourced prospecting",
+  qualification: "B2B lead qualification",
+  fichier: "B2B prospect database",
+  campagnes: "B2B email and SMS campaigns",
+};
+const ENTRIES_EN = SELECTED.map(({ service, index }) => {
+  const source = TRANSACTIONAL_SERVICES_EN[service];
+  const [question, answer] = source.faqs[index];
+  return { question, answer, href: source.path, label: LABELS_EN[service] };
+});
+
+const COPY = {
+  fr: {
+    entries: ENTRIES,
+    path: "/",
+    title: "Ce que les équipes nous demandent le plus.",
+    intro: "Les réponses aux questions qui reviennent avant chaque démarrage de mission.",
+    other: "Une autre question ? Écrivez-nous",
+  },
+  en: {
+    entries: ENTRIES_EN,
+    path: "/en",
+    title: "What teams ask us most.",
+    intro: "Answers to the questions that come up before every engagement starts.",
+    other: "Another question? Write to us",
+  },
+};
+
+const Faq = ({ locale = "fr" }) => {
+  const t = pick(COPY, locale);
   return (
     <section className="border-t border-[#0D332B]/10 bg-[#F6F7F4] py-24 md:py-32">
-      <JsonLd data={faqSchema(ENTRIES, "/")} />
+      <JsonLd data={faqSchema(t.entries, t.path)} />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="lg:grid lg:grid-cols-12 lg:gap-16">
           <div className="mb-12 h-fit lg:sticky lg:top-32 lg:col-span-5 lg:mb-0">
             <SectionHead
               size="md"
-              title={
-                <>
-                  Ce que les équipes nous demandent le plus.
-                </>
-              }
-              intro="Les réponses aux questions qui reviennent avant chaque démarrage de mission."
+              title={<>{t.title}</>}
+              intro={t.intro}
               introClassName="md:text-lg"
             />
             <Reveal delay={220} className="mt-8">
               <Link
-                href="/contact"
+                href={localizedPath("/contact", locale)}
                 className="inline-flex items-center gap-2 text-sm font-semibold tracking-[-0.01em] text-[#0D332B] underline decoration-[#B0FF5B] decoration-[3px] underline-offset-[6px] transition-colors hover:decoration-[#0D332B]"
               >
-                Une autre question ? Écrivez-nous
+                {t.other}
               </Link>
             </Reveal>
           </div>
 
           {/* Accordion — native <details>, so it opens without JavaScript */}
           <div className="border-t border-[#0D332B]/14 lg:col-span-7">
-            {ENTRIES.map(({ question, answer, href, label }) => (
+            {t.entries.map(({ question, answer, href, label }) => (
               <details key={question} className="faq-item group border-b border-[#0D332B]/14">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-7 outline-none focus-visible:ring-2 focus-visible:ring-[#0D332B] md:py-8 [&::-webkit-details-marker]:hidden">
                   <h3 className="font-heading text-lg font-semibold leading-snug tracking-[-0.025em] text-[#0D332B] transition-colors md:text-[1.35rem]">
