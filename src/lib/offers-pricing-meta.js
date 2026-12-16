@@ -1,4 +1,4 @@
-import { ALL_OFFERS, getOffersByIds } from "./offers-catalog";
+import { ALL_OFFERS, getOffersByIds } from "./offers-catalog.js";
 
 /*
  * Pricing metadata, kept separate from the catalogue so the displayed
