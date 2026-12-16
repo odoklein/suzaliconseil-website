@@ -54,6 +54,8 @@ function remapArticleDestination(redirect) {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   experimental: {
+    // Deux layouts racine, (fr) et (en) : 404 des URL sans route → src/app/global-not-found.jsx.
+    globalNotFound: true,
     serverActions: {
       bodySizeLimit: "5mb",
     },

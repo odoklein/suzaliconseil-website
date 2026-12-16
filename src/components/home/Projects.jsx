@@ -8,6 +8,39 @@ import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useBooking } from "../../context/BookingContext";
 import MagneticButton from "../ui/MagneticButton";
 import SectionHead from "./kit/SectionHead";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { pick } from "@/lib/i18n/pick";
+
+const COPY = {
+  fr: {
+    noVisual: "Visuel à venir",
+    title: "Nos collaborations qui font la différence",
+    intro: (
+      <>
+        Découvrez comment notre équipe a accompagné des entreprises et
+        organisations ambitieuses. Chaque projet incarne notre vision :
+        écouter, concevoir, exécuter et optimiser.
+      </>
+    ),
+    cta: "Audit gratuit de prospection",
+    // Projects are stored in French only: no lang override on French pages.
+    projectLang: undefined,
+  },
+  en: {
+    noVisual: "Visual coming soon",
+    title: "Our collaborations that make a difference",
+    intro: (
+      <>
+        See how our team has supported ambitious companies and organizations.
+        Each project embodies our vision: listen, design, execute and
+        optimize.
+      </>
+    ),
+    cta: "Free prospecting audit",
+    // Project titles and descriptions come from the database in French.
+    projectLang: "fr",
+  },
+};
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -33,13 +66,14 @@ function usePinnedMode() {
   return pinned;
 }
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, t }) {
   const Wrapper = project.link ? Link : "div";
   const wrapperProps = project.link ? { href: project.link } : {};
 
   return (
     <Wrapper
       {...wrapperProps}
+      lang={t.projectLang}
       className="group flex w-[82vw] shrink-0 snap-start flex-col outline-none focus-visible:ring-2 focus-visible:ring-[#B0FF5B] sm:w-[26rem] lg:w-[26rem]"
     >
       <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] lg:aspect-[16/10] bg-[#1A4D43]">
@@ -55,7 +89,7 @@ function ProjectCard({ project }) {
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center text-sm text-[#B9CBC4]">
-            Visuel à venir
+            {t.noVisual}
           </div>
         )}
         {project.link && (
@@ -81,6 +115,7 @@ function ProjectCard({ project }) {
 
 const Projects = ({ projects = [] }) => {
   const { openBooking } = useBooking();
+  const t = pick(COPY, useLocale());
   const pinned = usePinnedMode();
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
@@ -113,21 +148,15 @@ const Projects = ({ projects = [] }) => {
         tone="ink"
         size="md"
         className="lg:col-span-7"
-        title={
-          <>
-            Nos collaborations qui font la différence
-          </>
-        }
+        title={<>{t.title}</>}
       />
       <div className="lg:col-span-5 lg:pb-1">
         <p className="max-w-[46ch] text-base leading-relaxed text-[#B9CBC4] xl:text-lg">
-          Découvrez comment notre équipe a accompagné des entreprises et
-          organisations ambitieuses. Chaque projet incarne notre vision :
-          écouter, concevoir, exécuter et optimiser.
+          {t.intro}
         </p>
         <MagneticButton onClick={openBooking} variant="primary" className="mt-7">
           <span className="inline-flex items-center gap-2 whitespace-nowrap">
-            Audit gratuit de prospection
+            {t.cta}
             <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
           </span>
         </MagneticButton>
@@ -142,7 +171,7 @@ const Projects = ({ projects = [] }) => {
         <div className="mx-auto mt-14 max-w-7xl md:mt-16">
           <div className="flex snap-x snap-mandatory scroll-px-4 gap-6 overflow-x-auto px-4 pb-4 sm:scroll-px-6 sm:px-6 lg:scroll-px-8 lg:px-8 [scrollbar-width:none]">
             {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+              <ProjectCard key={project.id} project={project} t={t} />
             ))}
           </div>
         </div>
@@ -161,7 +190,7 @@ const Projects = ({ projects = [] }) => {
         <div className="mx-auto mt-10 w-full max-w-7xl px-8">
           <motion.div ref={trackRef} className="flex w-max gap-8" style={{ x }}>
             {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+              <ProjectCard key={project.id} project={project} t={t} />
             ))}
           </motion.div>
           <div className="mt-8 h-[3px] w-full overflow-hidden rounded-full bg-white/10" aria-hidden="true">

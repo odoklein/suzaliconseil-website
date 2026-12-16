@@ -134,12 +134,16 @@ export function faqSchema(items, path) {
   };
 }
 
-/** Fil d'Ariane : `items` sans l'accueil, qui est ajouté en tête. */
-export function breadcrumbSchema(items) {
+/** Fil d'Ariane : `items` sans l'accueil, qui est ajouté en tête (accueil anglais pour locale "en"). */
+export function breadcrumbSchema(items, locale = "fr") {
+  const home =
+    locale === "en"
+      ? { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/en` }
+      : { "@type": "ListItem", position: 1, name: "Accueil", item: SITE_URL };
   return {
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Accueil", item: SITE_URL },
+      home,
       ...items.map((item, i) => ({
         "@type": "ListItem",
         position: i + 2,

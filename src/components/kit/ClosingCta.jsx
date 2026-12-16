@@ -5,8 +5,30 @@ import MagneticButton from "../ui/MagneticButton";
 import Reveal from "../home/kit/Reveal";
 import AgendaGrid from "./AgendaGrid";
 import { useBooking } from "../../context/BookingContext";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { pick } from "@/lib/i18n/pick";
 
-const DAYS = ["Lun", "Mar", "Mer", "Jeu", "Ven"];
+// Textes par défaut ; une page peut passer les siens (déjà dans sa langue).
+const COPY = {
+  fr: {
+    days: ["Lun", "Mar", "Mer", "Jeu", "Ven"],
+    title: "Prêt à accélérer votre croissance ?",
+    intro:
+      "Réservez un appel stratégique gratuit avec notre équipe. En 30 minutes, nous identifions vos opportunités de croissance.",
+    slotLabel: "Appel stratégique",
+    slotMeta: "30 min · offert",
+    bookCall: "Planifier un appel",
+  },
+  en: {
+    days: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+    title: "Ready to accelerate your growth?",
+    intro:
+      "Book a free strategy call with our team. In 30 minutes, we identify your growth opportunities.",
+    slotLabel: "Strategy call",
+    slotMeta: "30 min · free",
+    bookCall: "Book a call",
+  },
+};
 
 /*
  * ClosingCta - the last chapter of every page. Full-bleed ink that runs
@@ -17,18 +39,23 @@ const DAYS = ["Lun", "Mar", "Mer", "Jeu", "Ven"];
  * primary, the button opens the booking modal.
  */
 export default function ClosingCta({
-  title = "Prêt à accélérer votre croissance ?",
-  intro = "Réservez un appel stratégique gratuit avec notre équipe. En 30 minutes, nous identifions vos opportunités de croissance.",
+  title,
+  intro,
   primary,
   secondary,
-  slotLabel = "Appel stratégique",
-  slotMeta = "30 min · offert",
+  slotLabel,
+  slotMeta,
   aside,
   id,
 }) {
+  const t = pick(COPY, useLocale());
+  title ??= t.title;
+  intro ??= t.intro;
+  slotLabel ??= t.slotLabel;
+  slotMeta ??= t.slotMeta;
   const { openBooking } = useBooking();
   const stageRef = useRef(null);
-  const p = primary ?? { label: "Planifier un appel", onClick: openBooking };
+  const p = primary ?? { label: t.bookCall, onClick: openBooking };
 
   const handlePointerMove = (e) => {
     if (e.pointerType !== "mouse") return;
@@ -91,18 +118,18 @@ export default function ClosingCta({
           </Reveal>
         </div>
 
-        {aside ?? <BookedSlot label={slotLabel} meta={slotMeta} />}
+        {aside ?? <BookedSlot label={slotLabel} meta={slotMeta} days={t.days} />}
       </div>
     </section>
   );
 }
 
 /* One empty week with a single lime slot: the call this chapter offers. */
-function BookedSlot({ label, meta }) {
+function BookedSlot({ label, meta, days }) {
   return (
     <Reveal variant="focus" delay={200} className="hidden min-w-0 lg:block" aria-hidden="true">
       <div className="grid grid-cols-5 gap-2">
-        {DAYS.map((d) => (
+        {days.map((d) => (
           <span key={d} className="pb-1 font-mono text-[0.7rem] tracking-normal text-[#B9CBC4]/70">
             {d}
           </span>

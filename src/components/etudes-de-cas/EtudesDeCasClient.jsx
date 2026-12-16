@@ -8,14 +8,17 @@ import {
   TECH_CASES,
   COUTURE_CASES,
 } from "../../lib/case-studies";
+import * as CASES_EN from "@/lib/i18n/case-studies-en";
 import MagneticButton from "../ui/MagneticButton";
 import { PageHero, ClosingCta, SectionHead, Reveal } from "../kit";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { localizedPath } from "@/lib/i18n/routes";
+import { pick } from "@/lib/i18n/pick";
 
-const EXPERTISES = [
-  { label: "Commercial + digital", href: "#missions" },
-  { label: "Performance commerciale", href: "#commercial" },
-  { label: "Produits digitaux", href: "#digital" },
-];
+const CASES = {
+  fr: { COMMERCIAL_CASES, TECH_CASES, COUTURE_CASES },
+  en: CASES_EN,
+};
 
 /* Tone helpers: every case can sit on paper or on ink. */
 const TONES = {
@@ -46,16 +49,153 @@ const TONES = {
 const INLINE_LINK =
   "font-semibold underline decoration-[#B0FF5B] decoration-[3px] underline-offset-[5px] transition-colors";
 
+/* Inline links: (href) => fragment, so the French text and spacing stay as they were. */
+const COPY = {
+  fr: {
+    expertises: [
+      { label: "Commercial + digital", href: "#missions" },
+      { label: "Performance commerciale", href: "#commercial" },
+      { label: "Produits digitaux", href: "#digital" },
+    ],
+    detailsToggle: "Voir le contexte et les livrables",
+    startingPoint: "Point de départ",
+    approach: "Démarche menée",
+    deliverables: "Livrables remis",
+    channels: "Canaux :",
+    imageAlt: (client) => `Projet réalisé pour ${client}`,
+    heroTitle: "Études de cas : nos missions B2B, du défi au livrable",
+    heroIntro:
+      "Découvrez le contexte, les décisions et les livrables de missions qui relient acquisition, vente et outils.",
+    crumb: "Études de cas",
+    explore: "Explorer les missions",
+    services: "Voir nos services",
+    heroImageAlt: "Aperçu du projet Investissement Locatif mené par Suzali Conseil",
+    heroImageCaption: "Une campagne et son parcours digital conçus comme un seul système.",
+    navLabel: "Catégories des études de cas",
+    navTitle: "Explorer par expertise",
+    missionsTitle: "Quand les deux expertises se répondent",
+    missionsIntro: (href) => (
+      <>
+        Ces missions relient le travail commercial à l&apos;outil, au
+        parcours ou à l&apos;automatisation qui permet de le faire durer.
+        Une logique au cœur de notre approche{" "}
+        <Link href={href} className={`${INLINE_LINK} text-[#0D332B] hover:decoration-[#0D332B]`}>
+          commerciale et digitale
+        </Link>
+        .
+      </>
+    ),
+    commercialImageAlt: "Équipe de prospection Suzali Conseil",
+    commercialTitle: "Ouvrir les bonnes conversations",
+    commercialIntro: (href) => (
+      <>
+        Deux missions où la qualité du ciblage, de la qualification
+        et de la transmission comptait plus que le volume brut.
+        Découvrez aussi notre{" "}
+        <Link
+          href={href}
+          className={`${INLINE_LINK} text-[#F7FAF8] hover:decoration-[#F7FAF8]`}
+        >
+          accompagnement commercial
+        </Link>
+        .
+      </>
+    ),
+    digitalTitle: "Des outils qui tiennent l'activité",
+    digitalIntro: (href) => (
+      <>
+        Portails, plateformes et tableaux de bord conçus autour du
+        travail réel des équipes et de leurs utilisateurs. Retrouvez les
+        expertises de notre{" "}
+        <Link href={href} className={`${INLINE_LINK} text-[#0D332B] hover:decoration-[#0D332B]`}>
+          pôle digital
+        </Link>
+        .
+      </>
+    ),
+    ctaTitle: "Votre projet ressemble‑t‑il à l'un de ces parcours ?",
+    ctaIntro:
+      "Nous pouvons cadrer le prochain mouvement, qu'il soit commercial, digital ou construit à la jonction des deux.",
+    ctaSecondary: "Voir les offres",
+  },
+  en: {
+    expertises: [
+      { label: "Sales + digital", href: "#missions" },
+      { label: "Sales performance", href: "#commercial" },
+      { label: "Digital products", href: "#digital" },
+    ],
+    detailsToggle: "See the context and deliverables",
+    startingPoint: "Starting point",
+    approach: "Approach taken",
+    deliverables: "Deliverables",
+    channels: "Channels:",
+    imageAlt: (client) => `Project delivered for ${client}`,
+    heroTitle: "Case studies: our B2B engagements, from challenge to deliverable",
+    heroIntro:
+      "Discover the context, decisions and deliverables of engagements that connect acquisition, sales and tools.",
+    crumb: "Case studies",
+    explore: "Explore the engagements",
+    services: "See our services",
+    heroImageAlt: "Preview of the Investissement Locatif project delivered by Suzali Conseil",
+    heroImageCaption: "A campaign and its digital journey designed as a single system.",
+    navLabel: "Case study categories",
+    navTitle: "Explore by expertise",
+    missionsTitle: "When the two areas of expertise work together",
+    missionsIntro: (href) => (
+      <>
+        These engagements connect sales work to the tool, the journey or
+        the automation that makes it last. This logic is at the heart of
+        our{" "}
+        <Link href={href} className={`${INLINE_LINK} text-[#0D332B] hover:decoration-[#0D332B]`}>
+          sales and digital approach
+        </Link>
+        .
+      </>
+    ),
+    commercialImageAlt: "Suzali Conseil prospecting team",
+    commercialTitle: "Opening the right conversations",
+    commercialIntro: (href) => (
+      <>
+        Two engagements where the quality of targeting, qualification and
+        handover mattered more than raw volume. Also discover our{" "}
+        <Link
+          href={href}
+          className={`${INLINE_LINK} text-[#F7FAF8] hover:decoration-[#F7FAF8]`}
+        >
+          sales support
+        </Link>
+        .
+      </>
+    ),
+    digitalTitle: "Tools that keep the business running",
+    digitalIntro: (href) => (
+      <>
+        Portals, platforms and dashboards designed around the real work of
+        teams and their users. Explore the expertise of our{" "}
+        <Link href={href} className={`${INLINE_LINK} text-[#0D332B] hover:decoration-[#0D332B]`}>
+          digital team
+        </Link>
+        .
+      </>
+    ),
+    ctaTitle: "Does your project look like one of these journeys?",
+    ctaIntro:
+      "We can scope the next move, whether it is sales, digital or built where the two meet.",
+    ctaSecondary: "See the offers",
+  },
+};
+
 /* The accordion: context, approach and deliverables, opened on demand. */
 function StudyDetails({ study, compact = false, tone = "paper" }) {
   const t = TONES[tone];
+  const c = pick(COPY, useLocale());
 
   return (
     <details className={`faq-item group mt-8 border-t ${t.hair}`}>
       <summary
         className={`flex min-h-12 cursor-pointer list-none items-center justify-between gap-5 py-4 text-[15px] font-semibold tracking-[-0.01em] outline-none focus-visible:ring-2 ${t.ring} ${t.strong} [&::-webkit-details-marker]:hidden`}
       >
-        Voir le contexte et les livrables
+        {c.detailsToggle}
         <span
           className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-[background-color,border-color,transform,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-open:rotate-45 ${t.toggle}`}
         >
@@ -64,14 +204,14 @@ function StudyDetails({ study, compact = false, tone = "paper" }) {
       </summary>
 
       <div className="pb-2 pt-3">
-        <h4 className={`text-sm font-semibold ${t.strong}`}>Point de départ</h4>
+        <h4 className={`text-sm font-semibold ${t.strong}`}>{c.startingPoint}</h4>
         <p className={`mt-3 max-w-[65ch] leading-relaxed ${t.body}`}>
           {study.contexte}
         </p>
 
         <div className={`mt-8 grid gap-8 ${compact ? "" : "md:grid-cols-2"}`}>
           <div>
-            <h4 className={`text-sm font-semibold ${t.strong}`}>Démarche menée</h4>
+            <h4 className={`text-sm font-semibold ${t.strong}`}>{c.approach}</h4>
             <ul className={`mt-4 border-t ${t.hair}`}>
               {study.demarche.map((step) => (
                 <li
@@ -91,7 +231,7 @@ function StudyDetails({ study, compact = false, tone = "paper" }) {
           </div>
 
           <div>
-            <h4 className={`text-sm font-semibold ${t.strong}`}>Livrables remis</h4>
+            <h4 className={`text-sm font-semibold ${t.strong}`}>{c.deliverables}</h4>
             <ul className={`mt-4 border-t ${t.hair}`}>
               {study.livrables.map((item) => (
                 <li
@@ -112,7 +252,7 @@ function StudyDetails({ study, compact = false, tone = "paper" }) {
         </div>
 
         <p className={`mt-7 font-mono text-[0.78rem] tracking-normal ${t.meta}`}>
-          <span className={`font-sans text-sm font-semibold ${t.strong}`}>Canaux :</span>{" "}
+          <span className={`font-sans text-sm font-semibold ${t.strong}`}>{c.channels}</span>{" "}
           {study.canaux.join(" · ")}
         </p>
       </div>
@@ -157,13 +297,14 @@ function StudyHeading({ study, tone = "paper", large = false }) {
 }
 
 function StudyImage({ study, sizes, eager = false, className = "aspect-[16/10]" }) {
+  const c = pick(COPY, useLocale());
   return (
     <div
       className={`relative overflow-hidden rounded-[18px] bg-[#1A4D43] shadow-[0_50px_90px_-40px_rgba(13,51,43,0.35)] ${className}`}
     >
       <Image
         src={study.image}
-        alt={`Projet réalisé pour ${study.clientLabel}`}
+        alt={c.imageAlt(study.clientLabel)}
         fill
         priority={eager}
         sizes={sizes}
@@ -212,8 +353,8 @@ function CommercialStudy({ study, index }) {
 }
 
 /* Digital products: project imagery over its story, as on the homepage. */
-function DigitalStudy({ study, index }) {
-  const wide = index === TECH_CASES.length - 1;
+function DigitalStudy({ study, index, total }) {
+  const wide = index === total - 1;
 
   return (
     <Reveal
@@ -248,38 +389,41 @@ function DigitalStudy({ study, index }) {
 }
 
 export default function EtudesDeCasClient() {
+  const locale = useLocale();
+  const t = pick(COPY, locale);
+  const cases = CASES[locale] ?? CASES.fr;
   return (
     <div className="w-full bg-[#F6F7F4] text-[#0D332B]">
       <PageHero
-        title="Études de cas : nos missions B2B, du défi au livrable"
-        intro="Découvrez le contexte, les décisions et les livrables de missions qui relient acquisition, vente et outils."
-        breadcrumbs={[{ label: "Études de cas", href: "/etudes-de-cas" }]}
+        title={t.heroTitle}
+        intro={t.heroIntro}
+        breadcrumbs={[{ label: t.crumb, href: localizedPath("/etudes-de-cas", locale) }]}
         actions={
           <>
             <MagneticButton href="#missions" variant="primary" className="w-full whitespace-nowrap sm:w-auto">
-              Explorer les missions
+              {t.explore}
             </MagneticButton>
-            <MagneticButton href="/services" variant="outline-light" className="w-full whitespace-nowrap sm:w-auto">
-              Voir nos services
+            <MagneticButton href={localizedPath("/services", locale)} variant="outline-light" className="w-full whitespace-nowrap sm:w-auto">
+              {t.services}
             </MagneticButton>
           </>
         }
         image="/projects/investissementLocatif.png"
-        imageAlt="Aperçu du projet Investissement Locatif mené par Suzali Conseil"
+        imageAlt={t.heroImageAlt}
         imagePosition="top"
-        imageCaption="Une campagne et son parcours digital conçus comme un seul système."
+        imageCaption={t.heroImageCaption}
         align="start"
       />
 
       {/* Expertise index: a hairline strip of anchors. */}
       <nav
-        aria-label="Catégories des études de cas"
+        aria-label={t.navLabel}
         className="border-y border-[#0D332B]/10 bg-[#FCFDFC]"
       >
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 sm:px-6 md:flex-row md:items-center md:gap-10 lg:px-8">
-          <p className="text-sm font-semibold text-[#0D332B]">Explorer par expertise</p>
+          <p className="text-sm font-semibold text-[#0D332B]">{t.navTitle}</p>
           <ul className="flex flex-wrap gap-x-7 gap-y-1">
-            {EXPERTISES.map(({ label, href }) => (
+            {t.expertises.map(({ label, href }) => (
               <li key={href}>
                 <Link
                   href={href}
@@ -298,22 +442,12 @@ export default function EtudesDeCasClient() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHead
             className="max-w-4xl"
-            title="Quand les deux expertises se répondent"
-            intro={
-              <>
-                Ces missions relient le travail commercial à l&apos;outil, au
-                parcours ou à l&apos;automatisation qui permet de le faire durer.
-                Une logique au cœur de notre approche{" "}
-                <Link href="/services" className={`${INLINE_LINK} text-[#0D332B] hover:decoration-[#0D332B]`}>
-                  commerciale et digitale
-                </Link>
-                .
-              </>
-            }
+            title={t.missionsTitle}
+            intro={t.missionsIntro(localizedPath("/services", locale))}
           />
 
           <div className="mt-16 space-y-20 md:mt-20 md:space-y-28">
-            {COUTURE_CASES.map((study, index) => (
+            {cases.COUTURE_CASES.map((study, index) => (
               <HybridStudy
                 key={study.id}
                 study={study}
@@ -333,7 +467,7 @@ export default function EtudesDeCasClient() {
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-[#1A4D43] shadow-[0_50px_90px_-40px_rgba(0,0,0,0.6)] lg:aspect-[4/5]">
                   <Image
                     src="/images/equipeprospection.png"
-                    alt="Équipe de prospection Suzali Conseil"
+                    alt={t.commercialImageAlt}
                     fill
                     sizes="(max-width: 1024px) 100vw, 38vw"
                     className="object-cover"
@@ -346,25 +480,12 @@ export default function EtudesDeCasClient() {
               <SectionHead
                 tone="ink"
                 size="md"
-                title="Ouvrir les bonnes conversations"
-                intro={
-                  <>
-                    Deux missions où la qualité du ciblage, de la qualification
-                    et de la transmission comptait plus que le volume brut.
-                    Découvrez aussi notre{" "}
-                    <Link
-                      href="/services/commercial"
-                      className={`${INLINE_LINK} text-[#F7FAF8] hover:decoration-[#F7FAF8]`}
-                    >
-                      accompagnement commercial
-                    </Link>
-                    .
-                  </>
-                }
+                title={t.commercialTitle}
+                intro={t.commercialIntro(localizedPath("/services/commercial", locale))}
               />
 
               <div className="mt-12 border-t border-white/12 md:mt-14">
-                {COMMERCIAL_CASES.map((study, index) => (
+                {cases.COMMERCIAL_CASES.map((study, index) => (
                   <CommercialStudy key={study.id} study={study} index={index} />
                 ))}
               </div>
@@ -378,32 +499,22 @@ export default function EtudesDeCasClient() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHead
             className="max-w-4xl"
-            title="Des outils qui tiennent l'activité"
-            intro={
-              <>
-                Portails, plateformes et tableaux de bord conçus autour du
-                travail réel des équipes et de leurs utilisateurs. Retrouvez les
-                expertises de notre{" "}
-                <Link href="/services/digital" className={`${INLINE_LINK} text-[#0D332B] hover:decoration-[#0D332B]`}>
-                  pôle digital
-                </Link>
-                .
-              </>
-            }
+            title={t.digitalTitle}
+            intro={t.digitalIntro(localizedPath("/services/digital", locale))}
           />
 
           <div className="mt-16 grid gap-x-10 gap-y-16 md:mt-20 lg:grid-cols-12 lg:gap-y-20">
-            {TECH_CASES.map((study, index) => (
-              <DigitalStudy key={study.id} study={study} index={index} />
+            {cases.TECH_CASES.map((study, index) => (
+              <DigitalStudy key={study.id} study={study} index={index} total={cases.TECH_CASES.length} />
             ))}
           </div>
         </div>
       </section>
 
       <ClosingCta
-        title="Votre projet ressemble‑t‑il à l'un de ces parcours ?"
-        intro="Nous pouvons cadrer le prochain mouvement, qu'il soit commercial, digital ou construit à la jonction des deux."
-        secondary={{ label: "Voir les offres", href: "/offres" }}
+        title={t.ctaTitle}
+        intro={t.ctaIntro}
+        secondary={{ label: t.ctaSecondary, href: localizedPath("/offres", locale) }}
       />
     </div>
   );

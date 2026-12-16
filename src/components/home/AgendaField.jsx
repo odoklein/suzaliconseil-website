@@ -3,6 +3,8 @@
 import { useInView } from "framer-motion";
 import { useLayoutEffect, useRef, useState } from "react";
 import useSafeReducedMotion from "../../lib/useSafeReducedMotion";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { pick } from "@/lib/i18n/pick";
 
 /*
  * AgendaField - the hero's visual. The week is drawn straight onto the ink in
@@ -13,24 +15,63 @@ import useSafeReducedMotion from "../../lib/useSafeReducedMotion";
  * Roles only, never company names: the data is illustrative and the caption
  * says so.
  */
-const DAYS = ["Lun", "Mar", "Mer", "Jeu", "Ven"];
-const SLOTS = ["9h", "10h", "11h", "14h", "15h", "16h"];
-
-const MEETINGS = [
-  { role: "DG", short: "DG", day: 0, slot: 4 },
-  { role: "Fondatrice", short: "Fond.", day: 0, slot: 1 },
-  { role: "Dir. commercial", short: "Dir.co", day: 1, slot: 0 },
-  { role: "Dir. marketing", short: "Mkt", day: 1, slot: 3 },
-  { role: "DRH", short: "DRH", day: 2, slot: 1 },
-  { role: "DAF", short: "DAF", day: 3, slot: 2 },
-  { role: "Gérant", short: "Gér.", day: 3, slot: 5 },
-  { role: "Dir. achats", short: "Achats", day: 4, slot: 3 },
+// Where each meeting sits in the week; its labels come from COPY (same order).
+const MEETING_SLOTS = [
+  { day: 0, slot: 4 },
+  { day: 0, slot: 1 },
+  { day: 1, slot: 0 },
+  { day: 1, slot: 3 },
+  { day: 2, slot: 1 },
+  { day: 3, slot: 2 },
+  { day: 3, slot: 5 },
+  { day: 4, slot: 3 },
 ];
-// The meeting that ends in a signed contract.
-const DEAL = MEETINGS[0];
+const DAY_COUNT = 5;
+const SLOT_COUNT = 6;
+
+const COPY = {
+  fr: {
+    days: ["Lun", "Mar", "Mer", "Jeu", "Ven"],
+    slots: ["9h", "10h", "11h", "14h", "15h", "16h"],
+    roles: [
+      { role: "DG", short: "DG" },
+      { role: "Fondatrice", short: "Fond." },
+      { role: "Dir. commercial", short: "Dir.co" },
+      { role: "Dir. marketing", short: "Mkt" },
+      { role: "DRH", short: "DRH" },
+      { role: "DAF", short: "DAF" },
+      { role: "Gérant", short: "Gér." },
+      { role: "Dir. achats", short: "Achats" },
+    ],
+    booked: "rendez-vous qualifiés planifiés cette semaine",
+    contract: "Contrat signé avec le DG",
+    signed: "Signé · ",
+    friday: "Ven.",
+    caption: "Données d'illustration",
+  },
+  en: {
+    days: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+    slots: ["9am", "10am", "11am", "2pm", "3pm", "4pm"],
+    roles: [
+      { role: "CEO", short: "CEO" },
+      { role: "Founder", short: "Fdr." },
+      { role: "Sales Dir.", short: "Sales" },
+      { role: "Marketing Dir.", short: "Mkt" },
+      { role: "HR Dir.", short: "HR" },
+      { role: "CFO", short: "CFO" },
+      { role: "Managing Dir.", short: "MD" },
+      { role: "Purchasing Dir.", short: "Purch." },
+    ],
+    booked: "qualified meetings booked this week",
+    contract: "Contract signed with the CEO",
+    signed: "Signed · ",
+    friday: "Fri.",
+    caption: "Illustrative data",
+  },
+};
 
 // Where the sweep is (0 → 1 across the week) when each meeting gets booked.
-const bookedAt = ({ day, slot }) => (day + 0.2 + (slot / SLOTS.length) * 0.6) / DAYS.length;
+const bookedAt = ({ day, slot }) => (day + 0.2 + (slot / SLOT_COUNT) * 0.6) / DAY_COUNT;
 
 // The sweep is linear: it is time passing, so each booking lands exactly when
 // the line crosses it.
@@ -51,6 +92,12 @@ const SIGN_MS = 1100;
 const FLOURISH_MS = 260;
 
 export default function AgendaField() {
+  const t = pick(COPY, useLocale());
+  const DAYS = t.days;
+  const SLOTS = t.slots;
+  const MEETINGS = MEETING_SLOTS.map((m, i) => ({ ...t.roles[i], ...m }));
+  // The meeting that ends in a signed contract.
+  const DEAL = MEETINGS[0];
   const ref = useRef(null);
   const signRef = useRef(null);
   const flourishRef = useRef(null);
@@ -230,13 +277,13 @@ export default function AgendaField() {
             </span>
           </span>
           <span className="max-w-[12rem] text-sm leading-snug text-[#CFDDD7]">
-            rendez-vous qualifiés planifiés cette semaine
+            {t.booked}
           </span>
         </div>
 
         {/* The contract line. Its space is always reserved, so nothing shifts
             when the signature arrives. */}
-        <div className="w-[8.5rem] shrink-0 sm:w-[10.5rem]" role="img" aria-label="Contrat signé avec le DG">
+        <div className="w-[8.5rem] shrink-0 sm:w-[10.5rem]" role="img" aria-label={t.contract}>
           <svg
             viewBox="0 0 140 44"
             className={`h-10 w-full overflow-visible text-[#B0FF5B] sm:h-11 ${reduceMotion || ink !== "idle" ? "" : "opacity-0"}`}
@@ -267,13 +314,13 @@ export default function AgendaField() {
             </g>
           </svg>
           <div className="flex justify-between border-t border-[#F7FAF8]/15 pt-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#B9CBC4]">
-            <span className={signed ? "agenda-signed" : "opacity-0"}>Signé · {DEAL.short}</span>
-            <span className={signed ? "agenda-signed" : "opacity-0"}>Ven.</span>
+            <span className={signed ? "agenda-signed" : "opacity-0"}>{t.signed}{DEAL.short}</span>
+            <span className={signed ? "agenda-signed" : "opacity-0"}>{t.friday}</span>
           </div>
         </div>
       </div>
       <figcaption className="mt-3 text-right text-xs text-[#B9CBC4]">
-        Données d&apos;illustration
+        {t.caption}
       </figcaption>
     </figure>
   );

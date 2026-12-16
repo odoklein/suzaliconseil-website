@@ -7,6 +7,7 @@ import { ChevronRight } from "lucide-react";
 import AgendaGrid from "./AgendaGrid";
 import JsonLd from "../seo/JsonLd";
 import { breadcrumbSchema } from "../../lib/structured-data";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
 
 const WORD_STAGGER_MS = 55;
 
@@ -154,14 +155,21 @@ export default function PageHero({
 }
 
 /* Breadcrumbs drawn on the ink, with their BreadcrumbList JSON-LD (server HTML). */
+const CRUMBS = {
+  fr: { nav: "Fil d'Ariane", home: "Accueil", href: "/" },
+  en: { nav: "Breadcrumb", home: "Home", href: "/en" },
+};
+
 function InkCrumbs({ items }) {
+  const locale = useLocale();
+  const t = CRUMBS[locale] ?? CRUMBS.fr;
   return (
-    <nav aria-label="Fil d'Ariane" className="hero-focus mb-8 lg:mb-10">
-      <JsonLd data={breadcrumbSchema(items)} />
+    <nav aria-label={t.nav} className="hero-focus mb-8 lg:mb-10">
+      <JsonLd data={breadcrumbSchema(items, locale)} />
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[#B9CBC4]">
         <li>
-          <Link href="/" className="rounded transition-colors hover:text-[#F7FAF8]">
-            Accueil
+          <Link href={t.href} className="rounded transition-colors hover:text-[#F7FAF8]">
+            {t.home}
           </Link>
         </li>
         {items.map((item, i) => {

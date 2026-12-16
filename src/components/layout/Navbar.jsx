@@ -6,19 +6,59 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import MegaMenu from "./MegaMenu";
+import LanguageSwitch from "./LanguageSwitch";
 import { useBooking } from "../../context/BookingContext";
 import { startSmoothScroll, stopSmoothScroll } from "../../lib/smooth-scroll";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { localizedPath } from "@/lib/i18n/routes";
+import { pick } from "@/lib/i18n/pick";
 
 /* One source of truth: the desktop bar and the mobile panel read the same list,
-   so a new route can never appear in one and not the other. */
-const NAV_LINKS = [
-  { href: "/offres", label: "Offres" },
-  { href: "/suzalink-crm", label: "SuzaLink" },
-  { href: "/etudes-de-cas", label: "Études de cas" },
-  { href: "/equipe", label: "Équipe" },
-  { href: "/actualites", label: "Actualités" },
-  { href: "/contact", label: "Contact" },
-];
+   so a new route can never appear in one and not the other.
+   Hrefs are French paths; localizedPath() gives the English ones. */
+const COPY = {
+  fr: {
+    links: [
+      { href: "/offres", label: "Offres" },
+      { href: "/suzalink-crm", label: "SuzaLink" },
+      { href: "/etudes-de-cas", label: "Études de cas" },
+      { href: "/equipe", label: "Équipe" },
+      { href: "/actualites", label: "Actualités" },
+      { href: "/contact", label: "Contact" },
+    ],
+    skip: "Aller au contenu",
+    homeLabel: "Suzali Conseil, accueil",
+    mainNav: "Navigation principale",
+    mobileNav: "Navigation mobile",
+    services: "Services",
+    ourServices: "Nos services",
+    clientArea: "Espace client",
+    bookCall: "Planifier un appel",
+    openMenu: "Ouvrir le menu",
+    closeMenu: "Fermer le menu",
+  },
+  en: {
+    links: [
+      { href: "/offres", label: "Pricing" },
+      { href: "/suzalink-crm", label: "SuzaLink" },
+      { href: "/etudes-de-cas", label: "Case studies" },
+      { href: "/equipe", label: "Team" },
+      // Articles exist in French only: the link says so and keeps its French URL.
+      { href: "/actualites", label: "Insights (in French)", keepFrench: true },
+      { href: "/contact", label: "Contact" },
+    ],
+    skip: "Skip to content",
+    homeLabel: "Suzali Conseil, home",
+    mainNav: "Main navigation",
+    mobileNav: "Mobile navigation",
+    services: "Services",
+    ourServices: "Our services",
+    clientArea: "Client area",
+    bookCall: "Book a call",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+  },
+};
 
 const MEGA_MENU_ID = "nav-services-panel";
 const MOBILE_PANEL_ID = "nav-mobile-panel";
@@ -32,6 +72,13 @@ export default function Navbar({ services }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const { openBooking } = useBooking();
+  const locale = useLocale();
+  const t = pick(COPY, locale);
+  const NAV_LINKS = t.links.map((link) => ({
+    ...link,
+    href: link.keepFrench ? link.href : localizedPath(link.href, locale),
+  }));
+  const homeHref = localizedPath("/", locale);
 
   const servicesTriggerRef = useRef(null);
   const servicesWrapRef = useRef(null);
@@ -40,7 +87,7 @@ export default function Navbar({ services }) {
 
   const isCurrent = (href) =>
     pathname === href || pathname?.startsWith(`${href}/`);
-  const isServicesSection = pathname?.startsWith("/services");
+  const isServicesSection = pathname?.startsWith(localizedPath("/services", locale));
 
   const openServices = useCallback(() => {
     clearTimeout(closeTimer.current);
@@ -130,7 +177,7 @@ export default function Navbar({ services }) {
   return (
     <>
       <a href="#main" className="skip-link">
-        Aller au contenu
+        {t.skip}
       </a>
 
       <header
@@ -142,8 +189,8 @@ export default function Navbar({ services }) {
           <div className="flex h-[72px] items-center justify-between">
             {/* Logo */}
             <Link
-              href="/"
-              aria-label="Suzali Conseil, accueil"
+              href={homeHref}
+              aria-label={t.homeLabel}
               onClick={() => {
                 closeServices();
                 setIsMobileMenuOpen(false);
@@ -162,7 +209,7 @@ export default function Navbar({ services }) {
 
             {/* Desktop navigation */}
             <nav
-              aria-label="Navigation principale"
+              aria-label={t.mainNav}
               className="hidden items-center gap-6 lg:flex xl:gap-7"
             >
               <div
@@ -188,7 +235,7 @@ export default function Navbar({ services }) {
                       : "text-[var(--color-primary-dark)] hover:text-[var(--color-primary-main)]"
                   }`}
                 >
-                  Services
+                  {t.services}
                   <ChevronDown
                     size={14}
                     aria-hidden="true"
@@ -220,19 +267,20 @@ export default function Navbar({ services }) {
 
             {/* CTA & mobile toggle */}
             <div className="flex items-center gap-2">
+              <LanguageSwitch className="hidden text-[#4E605B] lg:flex" />
               <Link
                 href="/portal/login"
                 rel="nofollow"
                 className="nav-focus hidden rounded-full px-3 py-2 text-[13px] font-semibold tracking-[-0.01em] text-[#4E605B] transition-colors hover:text-[var(--color-primary-dark)] xl:inline-flex"
               >
-                Espace client
+                {t.clientArea}
               </Link>
               <button
                 type="button"
                 onClick={openBooking}
                 className="nav-cta nav-focus group/cta relative hidden items-center gap-2 overflow-hidden rounded-full bg-[#B0FF5B] px-5 py-2.5 text-sm font-bold tracking-[-0.01em] text-[#0D332B] shadow-[0_10px_24px_-15px_rgba(13,51,43,0.62)] transition-[background-color,transform,box-shadow] duration-[var(--dropdown-open-dur)] ease-[var(--dropdown-ease)] hover:-translate-y-0.5 hover:bg-[#C8FF8D] hover:shadow-[0_14px_30px_-16px_rgba(13,51,43,0.7)] active:translate-y-px lg:inline-flex"
               >
-                <span className="relative z-10">Planifier un appel</span>
+                <span className="relative z-10">{t.bookCall}</span>
                 <ArrowRight
                   size={16}
                   aria-hidden="true"
@@ -245,7 +293,7 @@ export default function Navbar({ services }) {
                 ref={mobileToggleRef}
                 type="button"
                 aria-label={
-                  isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"
+                  isMobileMenuOpen ? t.closeMenu : t.openMenu
                 }
                 aria-expanded={isMobileMenuOpen}
                 aria-controls={MOBILE_PANEL_ID}
@@ -277,22 +325,22 @@ export default function Navbar({ services }) {
           style={{ height: "calc(100dvh - var(--nav-h))" }}
         >
           <nav
-            aria-label="Navigation mobile"
+            aria-label={t.mobileNav}
             data-lenis-prevent
             className="flex h-full flex-col gap-6 overflow-y-auto overscroll-contain p-6 pb-10"
           >
             <div className="t-stagger-line" style={{ "--i": 0 }}>
               <p className="mb-3 text-sm font-bold tracking-[-0.01em] text-[var(--color-primary-dark)]">
-                Nos services
+                {t.ourServices}
               </p>
               <ul className="flex flex-col pl-4 border-l border-[var(--color-primary-dark)]/15">
                 {services.map((service) => (
                   <li key={service.id}>
                     <Link
-                      href={`/services/${service.slug}`}
+                      href={service.href}
                       onClick={() => setIsMobileMenuOpen(false)}
                       aria-current={
-                        isCurrent(`/services/${service.slug}`)
+                        isCurrent(service.href)
                           ? "page"
                           : undefined
                       }
@@ -333,8 +381,13 @@ export default function Navbar({ services }) {
               className="nav-focus t-stagger-line flex min-h-12 items-center text-base font-semibold text-[#4E605B]"
               style={{ "--i": NAV_LINKS.length + 1 }}
             >
-              Espace client
+              {t.clientArea}
             </Link>
+
+            <LanguageSwitch
+              className="t-stagger-line text-[#4E605B]"
+              onNavigate={() => setIsMobileMenuOpen(false)}
+            />
 
             <button
               type="button"
@@ -345,7 +398,7 @@ export default function Navbar({ services }) {
               className="nav-focus t-stagger-line mt-auto flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-[#B0FF5B] font-bold text-[#0D332B] shadow-[0_12px_30px_-16px_rgba(13,51,43,0.62)] transition-transform active:scale-[0.99]"
               style={{ "--i": NAV_LINKS.length + 1 }}
             >
-              Planifier un appel
+              {t.bookCall}
               <ArrowRight size={18} aria-hidden="true" />
             </button>
           </nav>

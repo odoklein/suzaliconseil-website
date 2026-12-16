@@ -1,7 +1,41 @@
-export async function getMegaMenuData() {
-  // Static data matching the user's provided database screenshot
+import { localizedPath } from "./i18n/routes.js";
 
-  return [
+// Menu en anglais : mêmes entrées (par id), textes traduits ; liens via la table FR ↔ EN.
+const EN_MENU = {
+  "commercial-uuid": { title: "Sales", description: "Improve your sales performance." },
+  c0: { title: "Outsourced prospecting", description: "A dedicated team to run and steer your prospecting." },
+  c1: { title: "B2B lead generation", description: "Targeted, qualified prospects for your pipeline." },
+  c9: { title: "Lead generation agency in Paris", description: "Lead generation focused on Paris and the Île-de-France region." },
+  c2: { title: "B2B telemarketing", description: "Direct contact and getting past gatekeepers." },
+  c3: { title: "B2B appointment setting", description: "Fill your calendar with qualified meetings." },
+  c4: { title: "B2B outbound marketing", description: "Proactive multichannel acquisition strategies." },
+  c10: { title: "Outsourced B2B marketing", description: "A dedicated team for your outbound, content and SEO." },
+  c5: { title: "White-label sales", description: "Hand your sales over to our dedicated experts." },
+  c6: { title: "B2B prospect database", description: "Targeted, verified contacts ready to use." },
+  c7: { title: "B2B lead qualification", description: "Scoring, calls and a clean handover in your CRM." },
+  c8: { title: "B2B email and SMS campaigns", description: "Segmented sequences and measurable follow-ups." },
+  "digital-uuid": { title: "Digital", description: "Grow your online visibility." },
+  d1: { title: "Full digital strategy", description: "A complete approach driven by performance and return on investment." },
+  d2: { title: "Websites & e-commerce", description: "Fast interfaces built for conversion." },
+  d3: { title: "SEO & digital campaigns", description: "SEO, Google Ads and social ads working together." },
+  d4: { title: "Branding & visual identity", description: "A consistent, professional and memorable brand image." },
+  d5: { title: "Development & automation", description: "Full-stack development and AI tools to simplify your growth." },
+};
+
+function translate(item, locale) {
+  const href = localizedPath(item.href, locale);
+  return locale === "en" ? { ...item, ...EN_MENU[item.id], href } : { ...item, href };
+}
+
+export async function getMegaMenuData(locale = "fr") {
+  return MENU.map((group) => ({
+    ...translate({ ...group, href: `/services/${group.slug}` }, locale),
+    subServices: group.subServices.map((item) => translate(item, locale)),
+  }));
+}
+
+// Static data matching the user's provided database screenshot
+const MENU = [
     {
       id: "commercial-uuid",
       title: "Commercial",
@@ -136,4 +170,3 @@ export async function getMegaMenuData() {
       ],
     },
   ];
-}

@@ -8,9 +8,43 @@ import LeadModal from "./LeadModal";
 import EstimateBar from "./EstimateBar";
 import { Reveal, SectionHead } from "../kit";
 import useSafeReducedMotion from "../../lib/useSafeReducedMotion";
-import { OFFER_CATEGORIES, getOfferCount } from "../../lib/offers-catalog";
-import { CADENCE_LABEL, getPricing } from "../../lib/offers-pricing-meta";
-import { serviceLabel } from "../../lib/article-services";
+import { getOfferCount } from "../../lib/offers-catalog";
+import { getPricing } from "../../lib/offers-pricing-meta";
+import { CADENCE_LABEL_BY_LOCALE, getOfferCategories } from "@/lib/i18n/offers-en";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { pick } from "@/lib/i18n/pick";
+import { offerServiceLabel } from "./service-labels";
+
+const COPY = {
+  fr: {
+    allOffers: "Toutes les offres",
+    title: "Choisissez ce que vous voulez obtenir, pas seulement une prestation.",
+    intro:
+      "Comparez les offres selon votre objectif : générer des leads B2B, obtenir des rendez-vous, convertir plus de trafic ou structurer votre écosystème digital. Tous les prix sont hors taxes.",
+    categoriesLabel: "Catégories d'offres",
+    filterLabel: "Filtrer les offres",
+    whatYouGet: "Ce que vous obtenez",
+    from: "À partir de",
+    requestQuote: "Demander un devis",
+    start: "Démarrer",
+    added: "Ajouté à l'estimation",
+    add: "Ajouter à mon estimation",
+  },
+  en: {
+    allOffers: "All offers",
+    title: "Choose what you want to achieve, not just a service.",
+    intro:
+      "Compare the offers by goal: generate B2B leads, get meetings, convert more traffic or structure your digital ecosystem. All prices are excluding VAT.",
+    categoriesLabel: "Offer categories",
+    filterLabel: "Filter offers",
+    whatYouGet: "What you get",
+    from: "From",
+    requestQuote: "Request a quote",
+    start: "Get started",
+    added: "Added to the estimate",
+    add: "Add to my estimate",
+  },
+};
 
 /*
  * The catalogue as a price ledger: one hairline row per offer, grouped by
@@ -25,12 +59,15 @@ export default function PricingContainer() {
   const [selectedOffer, setSelectedOffer] = useState(null);
   const [estimateIds, setEstimateIds] = useState([]);
   const reduceMotion = useSafeReducedMotion();
+  const locale = useLocale();
+  const t = pick(COPY, locale);
+  const categories = useMemo(() => getOfferCategories(locale), [locale]);
 
   const selectedCategory = useMemo(
     () =>
-      OFFER_CATEGORIES.find((category) => category.id === selectedCategoryId) ||
-      OFFER_CATEGORIES[0],
-    [selectedCategoryId],
+      categories.find((category) => category.id === selectedCategoryId) ||
+      categories[0],
+    [categories, selectedCategoryId],
   );
 
   const visibleSections = useMemo(() => {
@@ -56,7 +93,7 @@ export default function PricingContainer() {
   const closeLead = useCallback(() => setSelectedOffer(null), []);
 
   const filters = [
-    { id: "all", title: "Toutes les offres" },
+    { id: "all", title: t.allOffers },
     ...selectedCategory.sections.map(({ id, title }) => ({ id, title })),
   ];
 
@@ -64,8 +101,8 @@ export default function PricingContainer() {
     <div className="w-full">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHead
-          title="Choisissez ce que vous voulez obtenir, pas seulement une prestation."
-          intro="Comparez les offres selon votre objectif : générer des leads B2B, obtenir des rendez-vous, convertir plus de trafic ou structurer votre écosystème digital. Tous les prix sont hors taxes."
+          title={t.title}
+          intro={t.intro}
           size="md"
           className="max-w-4xl"
         />
@@ -77,10 +114,10 @@ export default function PricingContainer() {
         >
           <div
             role="tablist"
-            aria-label="Catégories d'offres"
+            aria-label={t.categoriesLabel}
             className="flex w-full rounded-full border border-[#0D332B]/14 bg-[#F6F7F4] p-1 sm:w-auto"
           >
-            {OFFER_CATEGORIES.map((category) => {
+            {categories.map((category) => {
               const isActive = selectedCategory.id === category.id;
 
               return (
@@ -112,7 +149,7 @@ export default function PricingContainer() {
           <div
             className="-mx-4 flex gap-1 overflow-x-auto px-4 sm:mx-0 sm:px-0"
             role="group"
-            aria-label="Filtrer les offres"
+            aria-label={t.filterLabel}
           >
             {filters.map((filter) => {
               const isActive = selectedSectionId === filter.id;
@@ -163,6 +200,8 @@ export default function PricingContainer() {
                       isSelected={estimateIds.includes(offer.id)}
                       onToggle={toggleEstimate}
                       onRequest={setSelectedOffer}
+                      t={t}
+                      locale={locale}
                     />
                   ))}
                 </ul>
@@ -188,7 +227,7 @@ export default function PricingContainer() {
   );
 }
 
-function OfferRow({ offer, isSelected, onToggle, onRequest }) {
+function OfferRow({ offer, isSelected, onToggle, onRequest, t, locale }) {
   const pricing = getPricing(offer.id);
   const isQuote = pricing.cadence === "quote";
   const inked = Boolean(offer.highlight);
@@ -221,7 +260,7 @@ function OfferRow({ offer, isSelected, onToggle, onRequest }) {
               </span>
             )}
           </div>
-          <p className={`mt-2 font-mono text-[12px] ${muted}`}>{CADENCE_LABEL[pricing.cadence]}</p>
+          <p className={`mt-2 font-mono text-[12px] ${muted}`}>{CADENCE_LABEL_BY_LOCALE[locale][pricing.cadence]}</p>
           <p className={`mt-4 max-w-[46ch] text-[15px] leading-relaxed ${inked ? "text-[#CFDDD7]" : "text-[#4E605B]"}`}>
             {offer.description}
           </p>
@@ -234,7 +273,7 @@ function OfferRow({ offer, isSelected, onToggle, onRequest }) {
                   : "text-[#0D332B] decoration-[#0D332B]/25 hover:decoration-[#0D332B]"
               }`}
             >
-              {serviceLabel(offer.serviceHref)}
+              {offerServiceLabel(offer.serviceHref, locale)}
               <ArrowUpRight
                 size={15}
                 aria-hidden="true"
@@ -248,7 +287,7 @@ function OfferRow({ offer, isSelected, onToggle, onRequest }) {
 
         {/* What you get */}
         <div className="min-w-0">
-          <p className={`text-sm font-semibold ${strong}`}>Ce que vous obtenez</p>
+          <p className={`text-sm font-semibold ${strong}`}>{t.whatYouGet}</p>
           <ul className="mt-2">
             {offer.features.map((feature) => (
               <li key={feature} className="flex items-start gap-3 py-1.5">
@@ -268,7 +307,7 @@ function OfferRow({ offer, isSelected, onToggle, onRequest }) {
 
         {/* Price and actions */}
         <div className={`flex min-w-0 flex-col border-t pt-6 lg:border-t-0 lg:pt-0 ${inked ? "border-white/12" : "border-[#0D332B]/10"}`}>
-          {!isQuote && <p className={`text-sm ${muted}`}>À partir de</p>}
+          {!isQuote && <p className={`text-sm ${muted}`}>{t.from}</p>}
           <p className={`mt-1 font-heading text-[clamp(2.4rem,3.6vw,3.2rem)] font-semibold leading-none tracking-[-0.05em] tabular-nums ${strong}`}>
             {offer.price}
           </p>
@@ -289,7 +328,7 @@ function OfferRow({ offer, isSelected, onToggle, onRequest }) {
                   : "bg-[#0D332B] text-[#F7FAF8] hover:bg-[#1A4D43] focus-visible:ring-[#0D332B]"
               }`}
             >
-              {isQuote ? "Demander un devis" : "Démarrer"}
+              {isQuote ? t.requestQuote : t.start}
               <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover/btn:translate-x-1" />
             </button>
 
@@ -311,12 +350,12 @@ function OfferRow({ offer, isSelected, onToggle, onRequest }) {
               {isSelected ? (
                 <>
                   <Check size={16} strokeWidth={2.75} aria-hidden="true" />
-                  Ajouté à l&apos;estimation
+                  {t.added}
                 </>
               ) : (
                 <>
                   <Plus size={16} strokeWidth={2.5} aria-hidden="true" />
-                  Ajouter à mon estimation
+                  {t.add}
                 </>
               )}
             </button>
