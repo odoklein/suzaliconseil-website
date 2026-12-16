@@ -21,6 +21,9 @@ import {
   LedgerList,
 } from "@/components/kit";
 import { getLenis } from "@/lib/smooth-scroll";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { localizedPath } from "@/lib/i18n/routes";
+import { pick } from "@/lib/i18n/pick";
 
 // Mock job listings (frontend only)
 const MOCK_JOBS = [
@@ -91,11 +94,181 @@ const PRACTICAL = [
   },
 ];
 
+// English listings: same roles, same order, same locations.
+const MOCK_JOBS_EN = [
+  {
+    id: "1",
+    title: "Sales Strategy Consultant",
+    department: "Strategy",
+    type: "Permanent",
+    location: "Paris / Hybrid",
+    excerpt:
+      "Support our clients in defining and rolling out their B2B sales strategy.",
+  },
+  {
+    id: "2",
+    title: "Business Developer",
+    department: "Sales & Growth",
+    type: "Permanent",
+    location: "Paris",
+    excerpt:
+      "Prospecting, lead qualification and opportunity generation for our clients.",
+  },
+  {
+    id: "3",
+    title: "Front-end / Full-stack Developer",
+    department: "Web & Creative",
+    type: "Permanent",
+    location: "Remote / Paris",
+    excerpt:
+      "High-performance websites, custom applications. React, Next.js, Node stack.",
+  },
+  {
+    id: "4",
+    title: "Digital Project Manager",
+    department: "Web & Creative",
+    type: "Permanent",
+    location: "Paris",
+    excerpt:
+      "Run digital projects from A to Z: websites, campaigns, internal tools.",
+  },
+];
+
+const WHY_JOIN_ITEMS_EN = [
+  {
+    title: "Concrete impact",
+    description:
+      "You work on strategic engagements that directly transform our clients' performance.",
+  },
+  {
+    title: "Continuous learning",
+    description:
+      "Training, industry watch and skills development are at the heart of our culture, so we stay at the cutting edge.",
+  },
+  {
+    title: "A supportive team",
+    description:
+      "An environment where mutual help and transparency let everyone grow with peace of mind.",
+  },
+];
+
+const PRACTICAL_EN = [
+  {
+    label: "Recruitment process",
+    text: "Applications reviewed within 5 business days. An interview, then an offer if the profile is a match.",
+  },
+  {
+    label: "Open positions",
+    text: "Sales strategy, business development, digital marketing and growth consulting.",
+  },
+];
+
+const COPY = {
+  fr: {
+    jobs: MOCK_JOBS,
+    whyJoin: WHY_JOIN_ITEMS,
+    practical: PRACTICAL,
+    apply: "Postuler",
+    formIntro: (
+      <>
+        Remplissez le formulaire ci-dessous. Joignez votre CV ou indiquez le
+        lien LinkedIn pour accélérer le traitement.
+      </>
+    ),
+    fullName: "Nom complet *",
+    fullNamePlaceholder: "Votre nom",
+    email: "Email professionnel *",
+    emailPlaceholder: "exemple@entreprise.com",
+    phone: "Téléphone",
+    position: "Poste visé *",
+    positionPlaceholder: "Ex. Consultant commercial, Business Developer",
+    cv: " CV (PDF ou Word) *",
+    removeFile: "Retirer le fichier",
+    cvHint: "Cliquez pour joindre votre CV (PDF ou Word, max. 5 Mo)",
+    linkedin: " Profil LinkedIn",
+    linkedinPlaceholder: "https://linkedin.com/in/votre-profil",
+    message: "Message / Motivation",
+    messagePlaceholder:
+      "Présentez-vous en quelques lignes et indiquez pourquoi vous souhaitez nous rejoindre...",
+    sending: "Envoi...",
+    submit: "Envoyer ma candidature",
+    heroTitle: "Carrières : rejoignez l'équipe Suzali Conseil",
+    crumb: "Carrières",
+    heroIntro:
+      "Nous recrutons des profils passionnés par la croissance B2B, la stratégie commerciale et le digital. Vous avez l'envie de construire avec nous ?",
+    jobsTitle: "Nos offres d'emploi",
+    jobsIntro:
+      "Découvrez les postes à pourvoir et postulez en un clic. Nous étudions chaque candidature sous 5 jours ouvrés.",
+    fullTime: " · Temps plein",
+    whyTitle: (
+      <>
+        Une équipe, des valeurs, des <Marker>résultats</Marker>
+      </>
+    ),
+    whyIntro:
+      "Nous croyons que la croissance durable passe par des équipes alignées sur une même vision et des méthodes éprouvées.",
+    inkStatement:
+      "Rejoignez une équipe qui mise sur l'expertise, la bienveillance et les résultats concrets.",
+    contactLabel: "Contact",
+    contactNote: "Une question sur nos offres ?",
+  },
+  en: {
+    jobs: MOCK_JOBS_EN,
+    whyJoin: WHY_JOIN_ITEMS_EN,
+    practical: PRACTICAL_EN,
+    apply: "Apply",
+    formIntro: (
+      <>
+        Fill in the form below. Attach your CV or add your LinkedIn link to
+        speed up processing.
+      </>
+    ),
+    fullName: "Full name *",
+    fullNamePlaceholder: "Your name",
+    email: "Business email *",
+    emailPlaceholder: "example@company.com",
+    phone: "Phone",
+    position: "Position applied for *",
+    positionPlaceholder: "E.g. Sales consultant, Business Developer",
+    cv: " CV (PDF or Word) *",
+    removeFile: "Remove the file",
+    cvHint: "Click to attach your CV (PDF or Word, max. 5 MB)",
+    linkedin: " LinkedIn profile",
+    linkedinPlaceholder: "https://linkedin.com/in/your-profile",
+    message: "Message / Motivation",
+    messagePlaceholder:
+      "Introduce yourself in a few lines and tell us why you would like to join us...",
+    sending: "Sending...",
+    submit: "Send my application",
+    heroTitle: "Careers: join the Suzali Conseil team",
+    crumb: "Careers",
+    heroIntro:
+      "We are hiring people who are passionate about B2B growth, sales strategy and digital. Do you want to build with us?",
+    jobsTitle: "Our job openings",
+    jobsIntro:
+      "Discover the open positions and apply in one click. We review every application within 5 business days.",
+    fullTime: " · Full-time",
+    whyTitle: (
+      <>
+        One team, shared values, <Marker>results</Marker>
+      </>
+    ),
+    whyIntro:
+      "We believe that sustainable growth comes from teams aligned on a shared vision and proven methods.",
+    inkStatement:
+      "Join a team that values expertise, kindness and concrete results.",
+    contactLabel: "Contact",
+    contactNote: "A question about our job openings?",
+  },
+};
+
 const FIELD =
   "w-full rounded-[12px] border border-[#0D332B]/16 bg-[#F6F7F4] px-4 py-3.5 text-[15px] text-[#0D332B] outline-none transition-[border-color,background-color,box-shadow] duration-300 placeholder:text-[#4E605B]/80 hover:border-[#0D332B]/30 focus:border-[#0D332B] focus:bg-white focus:ring-4 focus:ring-[#B0FF5B]/40";
 const LABEL = "mb-2 flex items-center gap-2 text-sm font-semibold text-[#0D332B]";
 
 export default function CarriersClient() {
+  const locale = useLocale();
+  const t = pick(COPY, locale);
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState(null);
   const [cvFile, setCvFile] = useState(null);
@@ -120,6 +293,7 @@ export default function CarriersClient() {
     setFeedback(null);
 
     const formData = new FormData(event.target);
+    formData.append("locale", locale);
     const result = await submitCareerApplication(formData);
 
     if (result.success) {
@@ -131,7 +305,7 @@ export default function CarriersClient() {
       setFeedback({ type: "error", message: result.error });
     }
     setLoading(false);
-  }, []);
+  }, [locale]);
 
   const clearCv = () => {
     setCvFile(null);
@@ -141,11 +315,10 @@ export default function CarriersClient() {
   const form = (
     <div className="rounded-[22px] bg-[#FCFDFC] p-6 text-[#0D332B] shadow-[0_50px_90px_-40px_rgba(0,0,0,0.6)] sm:p-8 md:p-10">
       <h2 className="font-heading text-[1.7rem] font-semibold leading-tight tracking-[-0.035em] md:text-[2rem]">
-        Postuler
+        {t.apply}
       </h2>
       <p className="mt-2 text-[15px] leading-relaxed text-[#4E605B]">
-        Remplissez le formulaire ci-dessous. Joignez votre CV ou indiquez le
-        lien LinkedIn pour accélérer le traitement.
+        {t.formIntro}
       </p>
 
       <form
@@ -174,28 +347,28 @@ export default function CarriersClient() {
         <div className="grid gap-5 md:grid-cols-2">
           <div>
             <label htmlFor="fullName" className={LABEL}>
-              Nom complet *
+              {t.fullName}
             </label>
             <input
               type="text"
               id="fullName"
               name="fullName"
               required
-              placeholder="Votre nom"
+              placeholder={t.fullNamePlaceholder}
               autoComplete="name"
               className={FIELD}
             />
           </div>
           <div>
             <label htmlFor="email" className={LABEL}>
-              Email professionnel *
+              {t.email}
             </label>
             <input
               type="email"
               id="email"
               name="email"
               required
-              placeholder="exemple@entreprise.com"
+              placeholder={t.emailPlaceholder}
               autoComplete="email"
               className={FIELD}
             />
@@ -205,7 +378,7 @@ export default function CarriersClient() {
         <div className="grid gap-5 md:grid-cols-2">
           <div>
             <label htmlFor="phone" className={LABEL}>
-              Téléphone
+              {t.phone}
             </label>
             <input
               type="tel"
@@ -218,7 +391,7 @@ export default function CarriersClient() {
           </div>
           <div>
             <label htmlFor="position" className={LABEL}>
-              Poste visé *
+              {t.position}
             </label>
             <input
               type="text"
@@ -227,7 +400,7 @@ export default function CarriersClient() {
               required
               value={applicationPosition}
               onChange={(e) => setApplicationPosition(e.target.value)}
-              placeholder="Ex. Consultant commercial, Business Developer"
+              placeholder={t.positionPlaceholder}
               className={FIELD}
             />
           </div>
@@ -235,7 +408,7 @@ export default function CarriersClient() {
 
         <div>
           <label htmlFor="cv" className={LABEL}>
-            <Upload size={15} aria-hidden="true" /> CV (PDF ou Word) *
+            <Upload size={15} aria-hidden="true" />{t.cv}
           </label>
           <div className="relative rounded-[12px] focus-within:ring-4 focus-within:ring-[#B0FF5B]/40">
             <input
@@ -259,7 +432,7 @@ export default function CarriersClient() {
                     type="button"
                     onClick={clearCv}
                     className="relative z-20 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#4E605B] transition-colors hover:bg-[#0D332B]/8 hover:text-[#0D332B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D332B]"
-                    aria-label="Retirer le fichier"
+                    aria-label={t.removeFile}
                   >
                     <X size={18} aria-hidden="true" />
                   </button>
@@ -268,7 +441,7 @@ export default function CarriersClient() {
                 <>
                   <Upload size={19} aria-hidden="true" className="shrink-0 text-[#4E605B]" />
                   <span className="text-sm text-[#4E605B]">
-                    Cliquez pour joindre votre CV (PDF ou Word, max. 5 Mo)
+                    {t.cvHint}
                   </span>
                 </>
               )}
@@ -278,25 +451,25 @@ export default function CarriersClient() {
 
         <div>
           <label htmlFor="linkedInUrl" className={LABEL}>
-            <Linkedin size={15} aria-hidden="true" /> Profil LinkedIn
+            <Linkedin size={15} aria-hidden="true" />{t.linkedin}
           </label>
           <input
             type="url"
             id="linkedInUrl"
             name="linkedInUrl"
-            placeholder="https://linkedin.com/in/votre-profil"
+            placeholder={t.linkedinPlaceholder}
             className={FIELD}
           />
         </div>
 
         <div>
           <label htmlFor="message" className={LABEL}>
-            Message / Motivation
+            {t.message}
           </label>
           <textarea
             id="message"
             name="message"
-            placeholder="Présentez-vous en quelques lignes et indiquez pourquoi vous souhaitez nous rejoindre..."
+            placeholder={t.messagePlaceholder}
             rows={5}
             className={`${FIELD} resize-none`}
           />
@@ -310,11 +483,11 @@ export default function CarriersClient() {
           {loading ? (
             <>
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" aria-hidden="true" />
-              Envoi...
+              {t.sending}
             </>
           ) : (
             <>
-              Envoyer ma candidature
+              {t.submit}
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </>
           )}
@@ -326,16 +499,16 @@ export default function CarriersClient() {
   return (
     <div className="w-full bg-[#F6F7F4] text-[#0D332B]">
       <PageHero
-        title="Carrières : rejoignez l'équipe Suzali Conseil"
-        breadcrumbs={[{ label: "Carrières", href: "/carrieres" }]}
-        intro="Nous recrutons des profils passionnés par la croissance B2B, la stratégie commerciale et le digital. Vous avez l'envie de construire avec nous ?"
+        title={t.heroTitle}
+        breadcrumbs={[{ label: t.crumb, href: localizedPath("/carrieres", locale) }]}
+        intro={t.heroIntro}
         actions={
           <MagneticButton
             onClick={scrollToForm}
             variant="primary"
             className="w-full whitespace-nowrap sm:w-auto"
           >
-            Postuler
+            {t.apply}
           </MagneticButton>
         }
       />
@@ -345,12 +518,12 @@ export default function CarriersClient() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHead
             className="max-w-4xl"
-            title="Nos offres d'emploi"
-            intro="Découvrez les postes à pourvoir et postulez en un clic. Nous étudions chaque candidature sous 5 jours ouvrés."
+            title={t.jobsTitle}
+            intro={t.jobsIntro}
           />
 
           <ul className="mt-14 border-t border-[#0D332B]/14 md:mt-20">
-            {MOCK_JOBS.map((job, idx) => (
+            {t.jobs.map((job, idx) => (
               <Reveal as="li" key={job.id} delay={Math.min(idx, 5) * 60}>
                 <button
                   type="button"
@@ -365,14 +538,14 @@ export default function CarriersClient() {
                       {job.title}
                     </span>
                     <span className="mt-2 block font-mono text-[0.75rem] tracking-normal text-[#4E605B]/90">
-                      {job.department} · {job.type} · {job.location} · Temps plein
+                      {job.department} · {job.type} · {job.location}{t.fullTime}
                     </span>
                   </span>
                   <span className="block max-w-[52ch] text-[15px] leading-relaxed text-[#4E605B] md:text-base">
                     {job.excerpt}
                   </span>
                   <span className="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0D332B] md:mt-0">
-                    Postuler
+                    {t.apply}
                     <ArrowRight
                       size={16}
                       aria-hidden="true"
@@ -391,14 +564,10 @@ export default function CarriersClient() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHead
             className="max-w-4xl"
-            title={
-              <>
-                Une équipe, des valeurs, des <Marker>résultats</Marker>
-              </>
-            }
-            intro="Nous croyons que la croissance durable passe par des équipes alignées sur une même vision et des méthodes éprouvées."
+            title={t.whyTitle}
+            intro={t.whyIntro}
           />
-          <LedgerList items={WHY_JOIN_ITEMS} className="mt-14 md:mt-20" />
+          <LedgerList items={t.whyJoin} className="mt-14 md:mt-20" />
         </div>
       </section>
 
@@ -415,12 +584,11 @@ export default function CarriersClient() {
               variant="focus"
               className="max-w-[24ch] font-heading text-[clamp(1.7rem,2.8vw,2.4rem)] font-semibold leading-[1.1] tracking-[-0.035em] text-[#F7FAF8]"
             >
-              Rejoignez une équipe qui mise sur l&apos;expertise, la
-              bienveillance et les résultats concrets.
+              {t.inkStatement}
             </Reveal>
 
             <ul className="mt-12 border-t border-white/12">
-              {PRACTICAL.map(({ label, text }, i) => (
+              {t.practical.map(({ label, text }, i) => (
                 <Reveal as="li" key={label} delay={120 + i * 60} className="border-b border-white/12 px-1 py-6">
                   <p className="text-[15px] font-semibold text-[#F7FAF8]">{label}</p>
                   <p className="mt-1.5 max-w-[46ch] text-[15px] leading-relaxed text-[#B9CBC4]">{text}</p>
@@ -432,8 +600,8 @@ export default function CarriersClient() {
                   className="ledger-row on-ink flex flex-col items-start gap-1.5 border-b border-white/12 px-1 py-6 outline-none sm:flex-row sm:items-center sm:justify-between sm:gap-6 focus-visible:ring-2 focus-visible:ring-[#B0FF5B]"
                 >
                   <span className="min-w-0">
-                    <span className="block text-[15px] font-semibold text-[#F7FAF8]">Contact</span>
-                    <span className="block text-sm text-[#B9CBC4]">Une question sur nos offres ?</span>
+                    <span className="block text-[15px] font-semibold text-[#F7FAF8]">{t.contactLabel}</span>
+                    <span className="block text-sm text-[#B9CBC4]">{t.contactNote}</span>
                   </span>
                   <span className="flex min-w-0 items-center gap-2 text-[15px] font-medium text-[#F7FAF8] sm:text-right">
                     <span>contact@suzaliconseil.com</span>

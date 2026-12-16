@@ -5,9 +5,46 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import LeadModal from "./LeadModal";
 import { Marker, Reveal, SectionHead } from "../kit";
-import { STARTER_OFFER } from "../../lib/offers-catalog";
-import { CADENCE_LABEL, getPricing } from "../../lib/offers-pricing-meta";
-import { serviceLabel } from "../../lib/article-services";
+import { getPricing } from "../../lib/offers-pricing-meta";
+import { CADENCE_LABEL_BY_LOCALE, getStarterOffer } from "@/lib/i18n/offers-en";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { pick } from "@/lib/i18n/pick";
+import { offerServiceLabel } from "./service-labels";
+
+const COPY = {
+  fr: {
+    title: (
+      <>
+        Pour démarrer, une seule offre : <Marker>le Pack Lancement</Marker>.
+      </>
+    ),
+    start: "Démarrer avec le ",
+    included: "Ce qui est inclus",
+    forWho: (months) => (
+      <>
+        Pour les startups et les petites PME qui veulent tester la prospection externalisée
+        avant d&apos;aller plus loin. Durée de {months} mois maximum.
+      </>
+    ),
+    recap: "Vous recevez par email le récapitulatif de l'offre dès l'envoi de votre demande.",
+  },
+  en: {
+    title: (
+      <>
+        To get started, a single offer: <Marker>the Pack Lancement</Marker>.
+      </>
+    ),
+    start: "Start with the ",
+    included: "What is included",
+    forWho: (months) => (
+      <>
+        For startups and small businesses that want to test outsourced prospecting
+        before going further. {months} months maximum.
+      </>
+    ),
+    recap: "You receive a summary of the offer by email (in French) as soon as you send your request.",
+  },
+};
 
 /*
  * L'offre de démarrage, seule sur son chapitre, juste sous le hero de /offres :
@@ -17,7 +54,9 @@ import { serviceLabel } from "../../lib/article-services";
 export default function StarterOffer() {
   const [isOpen, setIsOpen] = useState(false);
   const close = useCallback(() => setIsOpen(false), []);
-  const offer = STARTER_OFFER;
+  const locale = useLocale();
+  const t = pick(COPY, locale);
+  const offer = getStarterOffer(locale);
   const pricing = getPricing(offer.id);
 
   return (
@@ -26,11 +65,7 @@ export default function StarterOffer() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <SectionHead
             className="lg:col-span-7"
-            title={
-              <>
-                Pour démarrer, une seule offre : <Marker>le Pack Lancement</Marker>.
-              </>
-            }
+            title={t.title}
           />
           <Reveal
             as="p"
@@ -57,7 +92,7 @@ export default function StarterOffer() {
                 </span>
               )}
             </div>
-            <p className="mt-2 font-mono text-[12px] text-[#B9CBC4]">{CADENCE_LABEL[pricing.cadence]}</p>
+            <p className="mt-2 font-mono text-[12px] text-[#B9CBC4]">{CADENCE_LABEL_BY_LOCALE[locale][pricing.cadence]}</p>
 
             <p className="mt-10 font-heading text-[clamp(4rem,9vw,7rem)] font-semibold leading-none tracking-[-0.055em] tabular-nums">
               {offer.price}
@@ -70,7 +105,7 @@ export default function StarterOffer() {
                 onClick={() => setIsOpen(true)}
                 className="group/btn inline-flex min-h-14 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#B0FF5B] px-8 py-3 text-base font-semibold tracking-[-0.01em] text-[#0D332B] transition-colors duration-300 hover:bg-[#C8FF8D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B0FF5B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D332B]"
               >
-                Démarrer avec le {offer.name}
+                {t.start}{offer.name}
                 <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover/btn:translate-x-1" />
               </button>
               {offer.serviceHref && (
@@ -78,7 +113,7 @@ export default function StarterOffer() {
                   href={offer.serviceHref}
                   className="group/link inline-flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap px-2 sm:justify-start text-sm font-semibold text-[#F7FAF8] underline decoration-[#B0FF5B]/60 decoration-[2px] underline-offset-[6px] hover:decoration-[#B0FF5B]"
                 >
-                  {serviceLabel(offer.serviceHref)}
+                  {offerServiceLabel(offer.serviceHref, locale)}
                   <ArrowUpRight size={15} aria-hidden="true" className="text-[#B0FF5B]" />
                 </Link>
               )}
@@ -87,7 +122,7 @@ export default function StarterOffer() {
 
           {/* Contenu */}
           <div className="border-t border-white/12 p-8 sm:p-10 lg:border-l lg:border-t-0 lg:p-14">
-            <p className="text-sm font-semibold">Ce qui est inclus</p>
+            <p className="text-sm font-semibold">{t.included}</p>
             <ul className="mt-3 border-t border-white/12">
               {offer.features.map((feature) => (
                 <li key={feature} className="flex items-start gap-4 border-b border-white/12 py-5">
@@ -97,11 +132,10 @@ export default function StarterOffer() {
               ))}
             </ul>
             <p className="mt-8 text-[15px] leading-relaxed text-[#CFDDD7]">
-              Pour les startups et les petites PME qui veulent tester la prospection externalisée
-              avant d&apos;aller plus loin. Durée de {pricing.maxMonths} mois maximum.
+              {t.forWho(pricing.maxMonths)}
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-[#CFDDD7]">
-              Vous recevez par email le récapitulatif de l&apos;offre dès l&apos;envoi de votre demande.
+              {t.recap}
             </p>
           </div>
         </Reveal>

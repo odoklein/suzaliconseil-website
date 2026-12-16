@@ -21,6 +21,22 @@ const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+// Messages shown in the form. The emails (team alert, visitor summary) stay in French.
+const ERRORS = {
+  fr: {
+    required: "Veuillez remplir tous les champs obligatoires.",
+    email: "Adresse email invalide.",
+    rateLimit: "Trop de demandes envoyées. Réessayez dans une heure ou écrivez-nous.",
+    failed: "Une erreur est survenue lors de l'envoi.",
+  },
+  en: {
+    required: "Please fill in all required fields.",
+    email: "Invalid email address.",
+    rateLimit: "Too many requests sent. Please try again in an hour or write to us.",
+    failed: "An error occurred while sending your request.",
+  },
+};
+
 const field = (formData, name, max) => (formData.get(name)?.toString() || "").trim().slice(0, max);
 
 /**
@@ -42,6 +58,9 @@ export async function submitLead(formData) {
   // Champ piège invisible : rempli = robot. On répond « ok » sans rien faire.
   if (field(formData, "website", 200)) return { success: true, confirmationSent: false };
 
+  const fromEnglishSite = field(formData, "locale", 5) === "en";
+  const errors = fromEnglishSite ? ERRORS.en : ERRORS.fr;
+
   const fullName = field(formData, "fullName", 120);
   const email = field(formData, "email", 200).toLowerCase();
   const phone = field(formData, "phone", 40);
@@ -54,15 +73,15 @@ export async function submitLead(formData) {
     : field(formData, "offerName", 160);
 
   if (!fullName || !email) {
-    return { success: false, error: "Veuillez remplir tous les champs obligatoires." };
+    return { success: false, error: errors.required };
   }
   if (!EMAIL_PATTERN.test(email)) {
-    return { success: false, error: "Adresse email invalide." };
+    return { success: false, error: errors.email };
   }
 
   const ip = clientIp(await headers());
   if (!rateLimit(`lead:${ip}`, { limit: 5, windowMs: 3_600_000 })) {
-    return { success: false, error: "Trop de demandes envoyées. Réessayez dans une heure ou écrivez-nous." };
+    return { success: false, error: errors.rateLimit };
   }
 
   const storedMessage = offerName
@@ -80,7 +99,7 @@ export async function submitLead(formData) {
     });
   } catch (error) {
     console.error("Failed to submit lead:", error);
-    return { success: false, error: "Une erreur est survenue lors de l'envoi." };
+    return { success: false, error: errors.failed };
   }
 
   // 1. Alerte de l'équipe (comme avant).
@@ -91,6 +110,7 @@ export async function submitLead(formData) {
         replyTo: email,
         subject: offerName ? `[Offre] ${offerName} — ${fullName}` : `[Offre] Nouvelle demande de ${fullName}`,
         text: [
+          ...(fromEnglishSite ? ["Demande envoyée depuis la version anglaise du site", ""] : []),
           `Nom: ${fullName}`,
           `Email: ${email}`,
           `Téléphone: ${phone || "-"}`,

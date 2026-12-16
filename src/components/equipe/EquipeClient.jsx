@@ -4,6 +4,9 @@ import { useState } from "react";
 import Image from "next/image";
 import { Linkedin } from "lucide-react";
 import { PageHero, ClosingCta, SectionHead, Reveal } from "../kit";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { localizedPath } from "@/lib/i18n/routes";
+import { pick } from "@/lib/i18n/pick";
 
 /**
  * Pôles de l'équipe.
@@ -97,9 +100,94 @@ const POLES = [
   },
 ];
 
-const FILTERS = [
-  { id: "all", label: "Tous" },
-  ...POLES.map((p) => ({ id: p.id, label: p.filterLabel ?? p.label })),
+/* English roster: same people, same order; person names unchanged, job titles translated. */
+const POLES_EN = [
+  {
+    id: "direction",
+    label: "Management Team",
+    filterLabel: "Management",
+    tagline:
+      "Suzali Conseil's management defines the company's strategy, drives operational excellence and ensures the success of projects as well as the lasting satisfaction of our clients.",
+    members: [
+      {
+        name: "Hichem Hammouche",
+        role: "Chairman and Chief Executive Officer (CEO) & Founder",
+        focus: ["Strategic vision", "Innovation", "Development"],
+        description:
+          "Defines the company's vision, drives its growth strategy and develops key partnerships. He ensures innovation, service quality and the sustainable development of Suzali Conseil.",
+        linkedin: "https://www.linkedin.com/in/hichem-hammouche-ba957238/",
+        photo: {
+          src: "/images/manager-prospection-externalisee.webp",
+          alt: "Hichem Hammouche, founding president of Suzali Conseil, in the agency's offices",
+          position: "center 22%",
+        },
+      },
+      {
+        name: "Operations Management",
+        role: "Operational Excellence & Project Management",
+        description:
+          "Oversees all operations to ensure deadlines are met, deliverables meet quality standards and teams are coordinated. Ensures continuous process improvement and client satisfaction.",
+        linkedin: null,
+      },
+    ],
+  },
+  {
+    id: "tech",
+    label: "Technology Team",
+    tagline:
+      "Development, automation and design of the tools that support your growth.",
+    members: [
+      {
+        name: "Odo Klein",
+        role: "Applications & Platforms",
+        description: "Websites, e-commerce and development of SuzaLink CRM.",
+        linkedin: null,
+      },
+      {
+        name: "Automation Engineer",
+        role: "Integrations & Data",
+        description: "APIs, workflows and synchronization of your tools.",
+        linkedin: null,
+      },
+      {
+        name: "Product Designer",
+        role: "UI & Experience",
+        description: "Design system, interfaces and conversion journeys.",
+        linkedin: null,
+      },
+    ],
+  },
+  {
+    id: "sales",
+    label: "Sales Team",
+    tagline:
+      "Prospecting, qualification and account management, from first contact to client retention.",
+    members: [
+      {
+        name: "Business Developer",
+        role: "Prospecting & Acquisition",
+        description: "Targeting, multichannel outbound and account opening.",
+        linkedin: null,
+      },
+      {
+        name: "Qualification Specialist",
+        role: "Leads & Meetings",
+        description: "Lead qualification and appointment setting.",
+        linkedin: null,
+      },
+      {
+        name: "Account Manager",
+        role: "Follow-up & Retention",
+        description: "Client relationship, reporting and account development.",
+        linkedin: null,
+      },
+    ],
+  },
+];
+
+const filtersFor = (poles, allLabel) => [
+  { id: "all", label: allLabel },
+  ...poles.map((p) => ({ id: p.id, label: p.filterLabel ?? p.label })),
 ];
 
 // Activity since 1998 (owner, 2026-12-10), but the current legal structure was
@@ -131,18 +219,96 @@ const DEVELOPER_PHOTO = {
   alt: "Développeur de l'équipe technique codant sur son ordinateur, casque autour du cou",
 };
 
+const STATS_EN = [
+  { value: "25", suffix: "+ years", label: "Of combined experience" },
+  { value: "2", suffix: "", label: "Teams, sales and digital" },
+  { value: "4", suffix: "", label: "Channels: phone, email, SMS, LinkedIn" },
+];
+
+const TEAM_PHOTOS_EN = [
+  { src: "/images/equipe/equipe-1-v5.webp", alt: "Sales team member at the keyboard, headset around the neck, notebook on the desk", label: "Prospecting" },
+  { src: "/images/equipe/equipe-2-v3.webp", alt: "Sales team member focused on the screen during a call" },
+  { src: "/images/equipe/equipe-3-v2.webp", alt: "Sales team member on a call on a laptop" },
+  { src: "/images/equipe/equipe-4-v2.webp", alt: "Sales team member taking notes during a call" },
+  { src: "/images/equipe/equipe-5-v3.webp", alt: "Sales team member on a call, wearing a headset, reviewing a prospect database at the desk", label: "Qualification" },
+  { src: "/images/equipe/equipe-6-v3.webp", alt: "Sales team member smiling at the desk, headset around the neck", label: "Appointment setting" },
+  { src: "/images/equipe/equipe-7-v3.webp", alt: "Sales team member on a call, with glasses and headset, at the keyboard" },
+];
+
+const DEVELOPER_PHOTO_EN = {
+  src: "/images/equipe/developpeur.webp",
+  alt: "Developer from the technical team coding on a computer, headset around the neck",
+};
+
+const COPY = {
+  fr: {
+    poles: POLES,
+    allFilter: "Tous",
+    stats: STATS,
+    photos: TEAM_PHOTOS,
+    developerPhoto: DEVELOPER_PHOTO,
+    photosTitle: "L'équipe au travail",
+    photosIntro: "Développement, appels, emails, qualification des leads : une journée de l'équipe, à son poste.",
+    developerCaption: "Pôle Technologie · Développement",
+    cardTitle: "Une équipe dédiée à vos rendez-vous.",
+    cardText: "Ciblage, prise de contact et qualification, avant le passage de relais à vos commerciaux.",
+    linkedinLabel: (name) => `Profil LinkedIn de ${name}`,
+    memberCount: (count) => <>{count} membres</>,
+    heroTitle: "Notre équipe commerciale et digitale",
+    crumb: "Équipe",
+    heroIntro:
+      "Chaque membre de notre équipe s'engage à vous accompagner avec rigueur et efficacité, pour accélérer vos performances et sécuriser vos investissements digitaux.",
+    filterLabel: "Filtrer par pôle",
+    statsTitle: "L'équipe en bref",
+    statsIntro: "Une équipe resserrée, deux métiers sous le même toit.",
+    ctaTitle: "Rejoignez l'équipe",
+    ctaIntro:
+      "Vous partagez notre vision de la croissance ? Nous recrutons des profils passionnés en stratégie commerciale, digital et opérations.",
+    ctaPrimary: "Voir les postes ouverts",
+    ctaSlotLabel: "Candidature",
+    ctaSlotMeta: "sous 5 jours ouvrés",
+  },
+  en: {
+    poles: POLES_EN,
+    allFilter: "All",
+    stats: STATS_EN,
+    photos: TEAM_PHOTOS_EN,
+    developerPhoto: DEVELOPER_PHOTO_EN,
+    photosTitle: "The team at work",
+    photosIntro: "Development, calls, emails, lead qualification: a day with the team, at their desks.",
+    developerCaption: "Technology Team · Development",
+    cardTitle: "A team dedicated to your meetings.",
+    cardText: "Targeting, outreach and qualification, before the handoff to your sales reps.",
+    linkedinLabel: (name) => `${name}'s LinkedIn profile`,
+    memberCount: (count) => <>{count} members</>,
+    heroTitle: "Our sales and digital team",
+    crumb: "Team",
+    heroIntro:
+      "Every member of our team is committed to supporting you with rigor and efficiency, to accelerate your performance and secure your digital investments.",
+    filterLabel: "Filter by team",
+    statsTitle: "The team at a glance",
+    statsIntro: "A tight-knit team, two trades under one roof.",
+    ctaTitle: "Join the team",
+    ctaIntro:
+      "Do you share our vision of growth? We are hiring passionate people in sales strategy, digital and operations.",
+    ctaPrimary: "See open positions",
+    ctaSlotLabel: "Application",
+    ctaSlotMeta: "within 5 business days",
+  },
+};
+
 /* The team at work: a grid of portraits, closed by a short caption cell. */
-function TeamPhotos() {
+function TeamPhotos({ t }) {
   return (
     <section
-      aria-label="L'équipe au travail"
+      aria-label={t.photosTitle}
       className="border-b border-[#0D332B]/10 bg-[#FCFDFC] py-24 md:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHead
           size="md"
-          title="L'équipe au travail"
-          intro="Développement, appels, emails, qualification des leads : une journée de l'équipe, à son poste."
+          title={t.photosTitle}
+          intro={t.photosIntro}
         />
 
         <ul className="mt-12 grid grid-cols-2 gap-3 md:mt-16 md:gap-4 lg:grid-cols-4">
@@ -151,17 +317,17 @@ function TeamPhotos() {
             className="relative col-span-2 row-span-2 aspect-[3/4] overflow-hidden rounded-2xl bg-[#0D332B]/5"
           >
             <Image
-              src={DEVELOPER_PHOTO.src}
-              alt={DEVELOPER_PHOTO.alt}
+              src={t.developerPhoto.src}
+              alt={t.developerPhoto.alt}
               fill
               sizes="(min-width: 1280px) 616px, (min-width: 1024px) 47vw, 96vw"
               className="object-cover"
             />
             <p className="absolute bottom-4 left-4 rounded-full bg-[#0D332B]/85 px-4 py-2 text-[13px] font-semibold tracking-[-0.01em] text-[#F7FAF8] md:bottom-6 md:left-6 md:text-sm">
-              Pôle Technologie · Développement
+              {t.developerCaption}
             </p>
           </Reveal>
-          {TEAM_PHOTOS.map((photo, index) => (
+          {t.photos.map((photo, index) => (
             <Reveal
               as="li"
               key={photo.src}
@@ -184,10 +350,10 @@ function TeamPhotos() {
           ))}
           <li className="flex aspect-[3/4] flex-col justify-end rounded-2xl bg-[#0D332B] p-5 text-[#F7FAF8] md:p-7">
             <p className="font-heading text-[1.25rem] font-semibold leading-tight tracking-[-0.03em] md:text-[1.6rem]">
-              Une équipe dédiée à vos rendez-vous.
+              {t.cardTitle}
             </p>
             <p className="mt-3 text-[14px] leading-relaxed text-[#F7FAF8]/75 md:text-[15px]">
-              Ciblage, prise de contact et qualification, avant le passage de relais à vos commerciaux.
+              {t.cardText}
             </p>
           </li>
         </ul>
@@ -197,7 +363,7 @@ function TeamPhotos() {
 }
 
 /* One member, one hairline row: name and role, then what they hold. */
-function MemberRow({ member, index }) {
+function MemberRow({ member, index, t }) {
   return (
     <Reveal
       as="li"
@@ -240,7 +406,7 @@ function MemberRow({ member, index }) {
             href={member.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Profil LinkedIn de ${member.name}`}
+            aria-label={t.linkedinLabel(member.name)}
             className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#0D332B]/18 text-[#0D332B] transition-colors duration-300 hover:border-[#0D332B] hover:bg-[#0D332B] hover:text-[#F7FAF8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D332B] focus-visible:ring-offset-2"
           >
             <Linkedin size={17} aria-hidden="true" />
@@ -252,7 +418,7 @@ function MemberRow({ member, index }) {
 }
 
 /* A pôle: its name and mission on the left, the roster on the right. */
-function PoleBlock({ pole }) {
+function PoleBlock({ pole, t }) {
   return (
     <section
       aria-labelledby={`pole-${pole.id}`}
@@ -272,14 +438,14 @@ function PoleBlock({ pole }) {
             {pole.tagline}
           </Reveal>
           <p className="mt-5 font-mono text-[0.75rem] tracking-normal text-[#4E605B]/90">
-            {pole.members.length} membres
+            {t.memberCount(pole.members.length)}
           </p>
         </div>
       </div>
 
       <ul className="border-t border-[#0D332B]/14 lg:col-span-8">
         {pole.members.map((member, index) => (
-          <MemberRow key={member.name} member={member} index={index} />
+          <MemberRow key={member.name} member={member} index={index} t={t} />
         ))}
       </ul>
     </section>
@@ -287,30 +453,32 @@ function PoleBlock({ pole }) {
 }
 
 export default function EquipeClient() {
+  const locale = useLocale();
+  const t = pick(COPY, locale);
   const [department, setDepartment] = useState("all");
 
   const visiblePoles =
-    department === "all" ? POLES : POLES.filter((p) => p.id === department);
+    department === "all" ? t.poles : t.poles.filter((p) => p.id === department);
 
   return (
     <main className="w-full bg-[#F6F7F4] text-[#0D332B]">
       <PageHero
-        title="Notre équipe commerciale et digitale"
-        breadcrumbs={[{ label: "Équipe", href: "/equipe" }]}
-        intro="Chaque membre de notre équipe s'engage à vous accompagner avec rigueur et efficacité, pour accélérer vos performances et sécuriser vos investissements digitaux."
+        title={t.heroTitle}
+        breadcrumbs={[{ label: t.crumb, href: localizedPath("/equipe", locale) }]}
+        intro={t.heroIntro}
         size="xl"
       />
 
-      <TeamPhotos />
+      <TeamPhotos t={t} />
       {/* The roster, filterable by pôle. */}
       <section className="bg-[#F6F7F4] py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div
             role="group"
-            aria-label="Filtrer par pôle"
+            aria-label={t.filterLabel}
             className="flex flex-wrap gap-2 border-b border-[#0D332B]/10 pb-8"
           >
-            {FILTERS.map((d) => {
+            {filtersFor(t.poles, t.allFilter).map((d) => {
               const active = department === d.id;
               return (
                 <button
@@ -332,7 +500,7 @@ export default function EquipeClient() {
 
           <div className="mt-16 space-y-20 md:mt-20 md:space-y-28">
             {visiblePoles.map((pole) => (
-              <PoleBlock key={pole.id} pole={pole} />
+              <PoleBlock key={pole.id} pole={pole} t={t} />
             ))}
           </div>
         </div>
@@ -345,12 +513,12 @@ export default function EquipeClient() {
             <SectionHead
               size="md"
               className="lg:col-span-5"
-              title="L'équipe en bref"
-              intro="Une équipe resserrée, deux métiers sous le même toit."
+              title={t.statsTitle}
+              intro={t.statsIntro}
             />
 
             <ul className="grid border-t border-[#0D332B]/14 sm:grid-cols-3 lg:col-span-7">
-              {STATS.map((stat, i) => (
+              {t.stats.map((stat, i) => (
                 <Reveal
                   as="li"
                   key={stat.label}
@@ -370,11 +538,11 @@ export default function EquipeClient() {
       </section>
 
       <ClosingCta
-        title="Rejoignez l'équipe"
-        intro="Vous partagez notre vision de la croissance ? Nous recrutons des profils passionnés en stratégie commerciale, digital et opérations."
-        primary={{ label: "Voir les postes ouverts", href: "/carrieres" }}
-        slotLabel="Candidature"
-        slotMeta="sous 5 jours ouvrés"
+        title={t.ctaTitle}
+        intro={t.ctaIntro}
+        primary={{ label: t.ctaPrimary, href: localizedPath("/carrieres", locale) }}
+        slotLabel={t.ctaSlotLabel}
+        slotMeta={t.ctaSlotMeta}
       />
     </main>
   );

@@ -4,7 +4,47 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import useSafeReducedMotion from "../../lib/useSafeReducedMotion";
 import { ArrowRight, ChevronUp, X } from "lucide-react";
-import { buildEstimate, formatEuros } from "../../lib/offers-pricing-meta";
+import { buildEstimate } from "../../lib/offers-pricing-meta";
+import { formatEurosLocalized, localizeOffer, unitLabel } from "@/lib/i18n/offers-en";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { pick } from "@/lib/i18n/pick";
+
+const COPY = {
+  fr: {
+    requestName: (count) => `Estimation personnalisée (${count} offre${count > 1 ? "s" : ""})`,
+    ariaLabel: "Votre estimation",
+    remove: (name) => `Retirer ${name} de l'estimation`,
+    usageTitle: "Facturé à l'usage",
+    count: (count) => (
+      <>
+        {count} offre{count > 1 ? "s" : ""}
+      </>
+    ),
+    atLaunch: "au lancement",
+    perMonth: "/mois",
+    usage: "+ facturation à l'usage",
+    quote: (count) => <>+ {count} sur devis</>,
+    clear: "Vider",
+    request: "Recevoir mon estimation",
+  },
+  en: {
+    requestName: (count) => `Custom estimate (${count} offer${count > 1 ? "s" : ""})`,
+    ariaLabel: "Your estimate",
+    remove: (name) => `Remove ${name} from the estimate`,
+    usageTitle: "Billed per use",
+    count: (count) => (
+      <>
+        {count} offer{count > 1 ? "s" : ""}
+      </>
+    ),
+    atLaunch: "at launch",
+    perMonth: "/month",
+    usage: "+ pay-per-use billing",
+    quote: (count) => <>+ {count} on quote</>,
+    clear: "Clear",
+    request: "Get my estimate",
+  },
+};
 
 /**
  * Sticky estimate bar.
@@ -17,8 +57,18 @@ import { buildEstimate, formatEuros } from "../../lib/offers-pricing-meta";
 export default function EstimateBar({ offerIds, onRemove, onClear, onRequest }) {
   const [isOpen, setIsOpen] = useState(false);
   const reduceMotion = useSafeReducedMotion();
+  const locale = useLocale();
+  const t = pick(COPY, locale);
 
-  const estimate = useMemo(() => buildEstimate(offerIds), [offerIds]);
+  // Amounts from the French module; offer texts and unit labels in the page language.
+  const estimate = useMemo(() => {
+    const built = buildEstimate(offerIds);
+    return {
+      ...built,
+      offers: built.offers.map((offer) => localizeOffer(offer, locale)),
+      usage: built.usage.map((item) => ({ ...item, label: unitLabel(item.label, locale) })),
+    };
+  }, [offerIds, locale]);
   const count = offerIds.length;
 
   const handleRequest = () => {
@@ -27,7 +77,7 @@ export default function EstimateBar({ offerIds, onRemove, onClear, onRequest }) 
     onRequest({
       id: "estimation-personnalisee",
       offerIds: estimate.offers.map((offer) => offer.id),
-      name: `Estimation personnalisée (${count} offre${count > 1 ? "s" : ""})`,
+      name: t.requestName(count),
       price: "",
       billing: "",
       description: estimate.offers.map((offer) => offer.name).join(" + "),
@@ -47,7 +97,7 @@ export default function EstimateBar({ offerIds, onRemove, onClear, onRequest }) 
           exit={reduceMotion ? undefined : { y: 120, opacity: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="fixed inset-x-0 bottom-0 z-[9990] px-3 pb-3 md:px-6 md:pb-6"
-          aria-label="Votre estimation"
+          aria-label={t.ariaLabel}
         >
           <div className="mx-auto max-w-5xl overflow-hidden rounded-[22px] border border-white/12 bg-[#0D332B] shadow-[0_40px_80px_-30px_rgba(13,51,43,0.7)]">
             {/* Expanded detail */}
@@ -77,7 +127,7 @@ export default function EstimateBar({ offerIds, onRemove, onClear, onRequest }) 
                         <button
                           type="button"
                           onClick={() => onRemove(offer.id)}
-                          aria-label={`Retirer ${offer.name} de l'estimation`}
+                          aria-label={t.remove(offer.name)}
                           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#B9CBC4] transition-colors hover:bg-white/10 hover:text-[#F7FAF8]"
                         >
                           <X size={16} />
@@ -88,7 +138,7 @@ export default function EstimateBar({ offerIds, onRemove, onClear, onRequest }) 
                     {estimate.usage.length > 0 && (
                       <div className="py-3">
                         <p className="text-sm font-semibold text-[#F7FAF8]">
-                          Facturé à l&apos;usage
+                          {t.usageTitle}
                         </p>
                         <ul className="mt-2 space-y-1">
                           {estimate.usage.map((item, index) => (
@@ -96,7 +146,7 @@ export default function EstimateBar({ offerIds, onRemove, onClear, onRequest }) 
                               key={`${item.offerName}-${index}`}
                               className="font-mono text-xs tabular-nums text-[#B9CBC4]"
                             >
-                              {formatEuros(item.amount)} {item.label}
+                              {formatEurosLocalized(item.amount, locale)} {item.label}
                             </li>
                           ))}
                         </ul>
@@ -116,7 +166,7 @@ export default function EstimateBar({ offerIds, onRemove, onClear, onRequest }) 
                   aria-expanded={isOpen}
                   className="flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-white/20 px-4 text-xs font-semibold text-[#F7FAF8] transition-colors hover:border-white/40 hover:bg-white/10"
                 >
-                  {count} offre{count > 1 ? "s" : ""}
+                  {t.count(count)}
                   <ChevronUp
                     size={15}
                     className={`transition-transform duration-300 ${isOpen ? "" : "rotate-180"}`}
@@ -130,31 +180,31 @@ export default function EstimateBar({ offerIds, onRemove, onClear, onRequest }) 
                   {estimate.oneShot > 0 && (
                     <span className="flex items-baseline gap-1.5">
                       <span className="font-heading text-2xl font-semibold tracking-[-0.04em] tabular-nums text-[#F7FAF8]">
-                        {formatEuros(estimate.oneShot)}
+                        {formatEurosLocalized(estimate.oneShot, locale)}
                       </span>
                       <span className="text-xs text-[#B9CBC4]">
-                        au lancement
+                        {t.atLaunch}
                       </span>
                     </span>
                   )}
                   {estimate.monthly > 0 && (
                     <span className="flex items-baseline gap-1.5">
                       <span className="font-heading text-2xl font-semibold tracking-[-0.04em] tabular-nums text-[#F7FAF8]">
-                        {formatEuros(estimate.monthly)}
+                        {formatEurosLocalized(estimate.monthly, locale)}
                       </span>
                       <span className="text-xs text-[#B9CBC4]">
-                        /mois
+                        {t.perMonth}
                       </span>
                     </span>
                   )}
                   {estimate.usage.length > 0 && (
                     <span className="text-xs text-[#B9CBC4]">
-                      + facturation à l&apos;usage
+                      {t.usage}
                     </span>
                   )}
                   {estimate.quoteCount > 0 && (
                     <span className="text-xs text-[#B9CBC4]">
-                      + {estimate.quoteCount} sur devis
+                      {t.quote(estimate.quoteCount)}
                     </span>
                   )}
                 </div>
@@ -166,14 +216,14 @@ export default function EstimateBar({ offerIds, onRemove, onClear, onRequest }) 
                   onClick={onClear}
                   className="min-h-11 rounded-full px-4 text-xs font-semibold text-[#B9CBC4] transition-colors hover:text-[#F7FAF8]"
                 >
-                  Vider
+                  {t.clear}
                 </button>
                 <button
                   type="button"
                   onClick={handleRequest}
                   className="group flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#B0FF5B] px-6 py-3 text-sm font-semibold tracking-[-0.01em] text-[#0D332B] transition-colors duration-300 hover:bg-[#C8FF8D] md:flex-none"
                 >
-                  Recevoir mon estimation
+                  {t.request}
                   <ArrowRight
                     size={16}
                     className="transition-transform group-hover:translate-x-1"

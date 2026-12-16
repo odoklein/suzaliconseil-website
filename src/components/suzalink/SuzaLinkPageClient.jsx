@@ -3,6 +3,9 @@
 import MagneticButton from "../ui/MagneticButton";
 import { PageHero, ClosingCta, SectionHead, Reveal, LedgerList, FaqList, Marker } from "../kit";
 import PortalMock from "./PortalMock";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { localizedPath } from "@/lib/i18n/routes";
+import { pick } from "@/lib/i18n/pick";
 
 /*
  * /suzalink-crm — the client portal as a selling point.
@@ -76,20 +79,182 @@ const FAQ = [
   },
 ];
 
+const VIEWS_EN = [
+  {
+    title: "Dashboard",
+    description:
+      "Four counters: contacts called by the team, contacts awaiting a meeting, scheduled meetings, meetings this week.",
+    meta: "Overview",
+  },
+  {
+    title: "Contacts",
+    description:
+      "Every decision-maker contacted, with their company, contact details and status: contacted, qualified, meeting scheduled, won or lost. Search and filter by status.",
+    meta: "The detail",
+  },
+  {
+    title: "Meetings",
+    description:
+      "Upcoming meetings and their history, with their date, status (scheduled, completed, canceled, no-show), video call link and the team's notes.",
+    meta: "The calendar",
+  },
+];
+
+const REASONS_EN = [
+  {
+    title: "You see the work as it happens",
+    description:
+      "No need to wait until the end of the month: a contact called this morning appears in your portal with its status.",
+  },
+  {
+    title: "Every meeting keeps its record",
+    description:
+      "Date, status, video call link and notes stay attached to the meeting. Your sales rep knows who they are meeting and why.",
+  },
+  {
+    title: "The weekly review starts from the same data",
+    description:
+      "The figures discussed each week are the ones you check yourself. No separate presentation, no discrepancy.",
+  },
+];
+
+const FAQ_EN = [
+  {
+    question: "How do you access the SuzaLink client portal?",
+    answer:
+      "With a login and an access code specific to your company, which we send you for your engagement. You only see your own contacts and meetings.",
+  },
+  {
+    question: "What can you see in the client portal?",
+    answer:
+      "A dashboard with four counters, the list of contacts called by the team with their status, and your upcoming and past meetings with their video call link and the team's notes.",
+  },
+  {
+    question: "Does SuzaLink replace our CRM?",
+    answer:
+      "No. SuzaLink is the tool our team uses to run your prospecting. Your sales reps keep their CRM: integration with your CRM is part of the Growth Standard offer.",
+  },
+  {
+    question: "Who updates the information?",
+    answer:
+      "The Suzali team running your prospecting. Contact statuses and meetings are recorded in SuzaLink as the calls happen, then displayed in your portal.",
+  },
+];
+
+/* Service links are French paths; localizedPath() gives the English ones. */
+const COPY = {
+  fr: {
+    views: VIEWS,
+    reasons: REASONS,
+    faq: FAQ,
+    heroTitle: "SuzaLink, l'espace client de votre prospection",
+    heroIntro:
+      "Votre mission de prospection se pilote dans SuzaLink, le CRM de Suzali Conseil. Avec votre accès, vous suivez les contacts appelés, leur statut et vos rendez-vous, au moment où l'équipe les enregistre.",
+    crumb: "SuzaLink CRM",
+    seePortal: "Voir l'espace client",
+    seeOffers: "Voir les offres",
+    viewsTitle: (
+      <>
+        Trois vues, <Marker>une seule</Marker> source.
+      </>
+    ),
+    viewsIntro:
+      "Cliquez sur les onglets : c'est la structure de l'espace client que vous recevez pour votre mission.",
+    reasonsTitle: "Un espace consultable, plutôt qu'un rapport mensuel.",
+    reasonsIntro: "La transparence promise dans chaque mission, vous la vérifiez vous-même.",
+    missionTitle: "Où SuzaLink intervient dans votre mission.",
+    services: [
+      {
+        title: "Prospection commerciale externalisée",
+        description: "L'équipe dédiée enregistre chaque contact et chaque rendez-vous dans SuzaLink.",
+        href: "/services/prospection-commerciale-externalisee",
+      },
+      {
+        title: "Prise de rendez-vous B2B",
+        description: "Les rendez-vous posés apparaissent dans votre espace avec leur date et leurs notes.",
+        href: "/services/prise-rendez-vous-b2b",
+      },
+      {
+        title: "Téléprospection B2B",
+        description: "Les appels de l'équipe alimentent le statut de chaque contact.",
+        href: "/services/teleprospection-b2b",
+      },
+      {
+        title: "Offres et tarifs",
+        description: "Comparez les formules de prospection et leurs prix hors taxes.",
+        href: "/offres",
+      },
+    ],
+    faqTitle: "Questions sur l'espace client",
+    ctaTitle: "Voir comment votre mission se suivrait.",
+    ctaIntro:
+      "Réservez un appel stratégique gratuit. En 30 minutes, nous regardons votre cible et vous montrons comment la mission se suit dans SuzaLink.",
+  },
+  en: {
+    views: VIEWS_EN,
+    reasons: REASONS_EN,
+    faq: FAQ_EN,
+    heroTitle: "SuzaLink, the client portal for your prospecting",
+    heroIntro:
+      "Your prospecting engagement is run in SuzaLink, the Suzali Conseil CRM. With your access, you follow the contacts called, their status and your meetings, as soon as the team records them.",
+    crumb: "SuzaLink CRM",
+    seePortal: "See the client portal",
+    seeOffers: "See the offers",
+    viewsTitle: (
+      <>
+        Three views, <Marker>a single</Marker> source.
+      </>
+    ),
+    viewsIntro:
+      "Click the tabs: this is the structure of the client portal you receive for your engagement.",
+    reasonsTitle: "A portal you can check, rather than a monthly report.",
+    reasonsIntro: "The transparency promised in every engagement, you can verify it yourself.",
+    missionTitle: "Where SuzaLink fits into your engagement.",
+    services: [
+      {
+        title: "Outsourced sales prospecting",
+        description: "The dedicated team records every contact and every meeting in SuzaLink.",
+        href: "/services/prospection-commerciale-externalisee",
+      },
+      {
+        title: "B2B appointment setting",
+        description: "The meetings booked appear in your portal with their date and notes.",
+        href: "/services/prise-rendez-vous-b2b",
+      },
+      {
+        title: "B2B telemarketing",
+        description: "The team's calls update the status of each contact.",
+        href: "/services/teleprospection-b2b",
+      },
+      {
+        title: "Offers and pricing",
+        description: "Compare the prospecting plans and their prices excluding VAT.",
+        href: "/offres",
+      },
+    ],
+    faqTitle: "Questions about the client portal",
+    ctaTitle: "See how your engagement would be tracked.",
+    ctaIntro:
+      "Book a free strategy call. In 30 minutes, we look at your target and show you how the engagement is tracked in SuzaLink.",
+  },
+};
+
 export default function SuzaLinkPageClient() {
+  const locale = useLocale();
+  const t = pick(COPY, locale);
   return (
     <div className="bg-[#F6F7F4]">
       <PageHero
-        title="SuzaLink, l'espace client de votre prospection"
-        intro="Votre mission de prospection se pilote dans SuzaLink, le CRM de Suzali Conseil. Avec votre accès, vous suivez les contacts appelés, leur statut et vos rendez-vous, au moment où l'équipe les enregistre."
-        breadcrumbs={[{ label: "SuzaLink CRM", href: "/suzalink-crm" }]}
+        title={t.heroTitle}
+        intro={t.heroIntro}
+        breadcrumbs={[{ label: t.crumb, href: localizedPath("/suzalink-crm", locale) }]}
         actions={
           <>
             <MagneticButton href="#vues" variant="primary" className="w-full whitespace-nowrap sm:w-auto">
-              Voir l&apos;espace client
+              {t.seePortal}
             </MagneticButton>
-            <MagneticButton href="/offres" variant="outline-light" className="w-full whitespace-nowrap sm:w-auto">
-              Voir les offres
+            <MagneticButton href={localizedPath("/offres", locale)} variant="outline-light" className="w-full whitespace-nowrap sm:w-auto">
+              {t.seeOffers}
             </MagneticButton>
           </>
         }
@@ -102,15 +267,11 @@ export default function SuzaLinkPageClient() {
           <div className="lg:col-span-5">
             <SectionHead
               size="md"
-              title={
-                <>
-                  Trois vues, <Marker>une seule</Marker> source.
-                </>
-              }
-              intro="Cliquez sur les onglets : c'est la structure de l'espace client que vous recevez pour votre mission."
+              title={t.viewsTitle}
+              intro={t.viewsIntro}
             />
             <Reveal delay={160} className="mt-10">
-              <LedgerList items={VIEWS} />
+              <LedgerList items={t.views} />
             </Reveal>
           </div>
           <Reveal variant="focus" delay={120} className="lg:col-span-7 lg:pt-4">
@@ -125,11 +286,11 @@ export default function SuzaLinkPageClient() {
           <SectionHead
             size="md"
             className="max-w-3xl"
-            title="Un espace consultable, plutôt qu'un rapport mensuel."
-            intro="La transparence promise dans chaque mission, vous la vérifiez vous-même."
+            title={t.reasonsTitle}
+            intro={t.reasonsIntro}
           />
           <Reveal as="ol" delay={160} className="mt-14 grid gap-0 border-t border-[#0D332B]/10 md:mt-16 md:grid-cols-3">
-            {REASONS.map((r, i) => (
+            {t.reasons.map((r, i) => (
               <li
                 key={r.title}
                 className={`border-b border-[#0D332B]/10 py-8 md:border-b-0 md:py-10 ${i > 0 ? "md:border-l md:pl-8" : ""} ${i < 2 ? "md:pr-8" : ""}`}
@@ -151,32 +312,11 @@ export default function SuzaLinkPageClient() {
           <SectionHead
             size="md"
             className="max-w-3xl"
-            title="Où SuzaLink intervient dans votre mission."
+            title={t.missionTitle}
           />
           <Reveal delay={160} className="mt-12 md:mt-14">
             <LedgerList
-              items={[
-                {
-                  title: "Prospection commerciale externalisée",
-                  description: "L'équipe dédiée enregistre chaque contact et chaque rendez-vous dans SuzaLink.",
-                  href: "/services/prospection-commerciale-externalisee",
-                },
-                {
-                  title: "Prise de rendez-vous B2B",
-                  description: "Les rendez-vous posés apparaissent dans votre espace avec leur date et leurs notes.",
-                  href: "/services/prise-rendez-vous-b2b",
-                },
-                {
-                  title: "Téléprospection B2B",
-                  description: "Les appels de l'équipe alimentent le statut de chaque contact.",
-                  href: "/services/teleprospection-b2b",
-                },
-                {
-                  title: "Offres et tarifs",
-                  description: "Comparez les formules de prospection et leurs prix hors taxes.",
-                  href: "/offres",
-                },
-              ]}
+              items={t.services.map((item) => ({ ...item, href: localizedPath(item.href, locale) }))}
             />
           </Reveal>
         </div>
@@ -184,14 +324,15 @@ export default function SuzaLinkPageClient() {
 
       <FaqList
         className="border-t border-[#0D332B]/10"
-        title="Questions sur l'espace client"
-        items={FAQ}
+        title={t.faqTitle}
+        items={t.faq}
+        locale={locale}
       />
 
       <ClosingCta
-        title="Voir comment votre mission se suivrait."
-        intro="Réservez un appel stratégique gratuit. En 30 minutes, nous regardons votre cible et vous montrons comment la mission se suit dans SuzaLink."
-        secondary={{ label: "Voir les offres", href: "/offres" }}
+        title={t.ctaTitle}
+        intro={t.ctaIntro}
+        secondary={{ label: t.seeOffers, href: localizedPath("/offres", locale) }}
       />
     </div>
   );
