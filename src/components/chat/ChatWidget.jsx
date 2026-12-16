@@ -8,6 +8,7 @@ import { ArrowUp, Mail, MessageCircle, UserRound, X } from "lucide-react";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { alternatesFor } from "@/lib/i18n/routes";
 import { pick } from "@/lib/i18n/pick";
+import { toVisitorLanguage } from "@/lib/chat/visitor-messages-en";
 
 /*
  * Bulle de chat du site : assistant IA (OpenAI) + messagerie de l'équipe.
@@ -31,6 +32,8 @@ const COPY = {
     welcome:
       "Salut 👋 Je suis l'assistant de Suzali Conseil. Une question sur nos offres de prospection B2B ou nos services digitaux ? Je vous réponds tout de suite, et un conseiller peut prendre le relais.",
     genericError: "Une erreur est survenue. Réessayez.",
+    typing: "L'assistant écrit…",
+    leaveEmail: "Laissez votre email, nous vous répondons.",
     hello: "Salut",
     teaser: "Une question sur nos offres ? Je vous réponds tout de suite.",
     hideTeaser: "Masquer le message",
@@ -66,6 +69,8 @@ const COPY = {
     welcome:
       "Hi 👋 I'm the Suzali Conseil assistant. A question about our B2B prospecting offers or our digital services? I'll answer right away, and an advisor can take over.",
     genericError: "Something went wrong. Please try again.",
+    typing: "The assistant is typing…",
+    leaveEmail: "Leave your email and we'll get back to you.",
     hello: "Hi",
     teaser: "A question about our offers? I'll answer right away.",
     hideTeaser: "Hide message",
@@ -122,7 +127,8 @@ function saveSession(session) {
 }
 
 export default function ChatWidget() {
-  const t = pick(COPY, useLocale());
+  const locale = useLocale();
+  const t = pick(COPY, locale);
   const pathname = usePathname();
   const [enabled, setEnabled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -298,7 +304,7 @@ export default function ChatWidget() {
       }),
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || t.genericError);
+    if (!res.ok) throw new Error(data.error ? toVisitorLanguage(data.error, locale) : t.genericError);
     if (data.token && data.conversationId) {
       const next = { conversationId: data.conversationId, token: data.token };
       saveSession(next);
@@ -570,7 +576,7 @@ export default function ChatWidget() {
                 className="flex"
                 role="status"
               >
-                <span className="sr-only">L&apos;assistant écrit…</span>
+                <span className="sr-only">{t.typing}</span>
                 <span className="rounded-[16px] rounded-bl-[6px] bg-[#F1F4F2] px-4 py-3">
                   <TypingDots />
                 </span>
@@ -582,7 +588,7 @@ export default function ChatWidget() {
                 onSubmit={submitContact}
                 className="rounded-[16px] border border-[#0D332B]/12 bg-white p-4"
               >
-                <p className="text-[14px] font-semibold">Laissez votre email, nous vous répondons.</p>
+                <p className="text-[14px] font-semibold">{t.leaveEmail}</p>
                 <label className="mt-3 block text-[12px] font-semibold" htmlFor="chat-name">
                   {t.name}
                 </label>
@@ -692,6 +698,7 @@ function TypingDots() {
 
 function Bubble({ role, content, pending, labels }) {
   const reduce = useReducedMotion();
+  const locale = useLocale();
   const enter = {
     initial: reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.97 },
     animate: { opacity: 1, y: 0, scale: 1 },
@@ -726,7 +733,7 @@ function Bubble({ role, content, pending, labels }) {
                 : "rounded-bl-[6px] bg-[#F1F4F2] text-[#0D332B]"
           }`}
         >
-          <RichText text={content} light={mine} />
+          <RichText text={role === "system" ? toVisitorLanguage(content, locale) : content} light={mine} />
         </div>
       </div>
     </motion.div>

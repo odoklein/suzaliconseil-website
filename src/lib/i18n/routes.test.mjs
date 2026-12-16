@@ -70,3 +70,9 @@ test("/en is not treated as a spam URL", () => {
   assert.equal(isSpamPath("/en"), false);
   assert.equal(isSpamPath("/en/"), false);
 });
+
+test("switchPath on the build-time 404 path goes to the home pages", () => {
+  // global-not-found is prerendered at /_not-found: its switch must not link there.
+  assert.equal(switchPath("/_not-found", "fr"), "/");
+  assert.equal(switchPath("/_not-found", "en"), "/en");
+});

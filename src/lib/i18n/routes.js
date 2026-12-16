@@ -75,6 +75,8 @@ export function localizedPath(frPath, locale) {
 
 /** Page courante (dans n'importe quelle langue) → la même page dans `targetLocale`, sinon son accueil. */
 export function switchPath(pathname, targetLocale) {
+  // Next.js internal routes (e.g. /_not-found, the prerendered 404) are not pages of the site.
+  if (cleanPath(pathname).startsWith("/_")) return HOME[targetLocale];
   const pair = alternatesFor(pathname);
   if (pair) return pair[targetLocale];
   if (localeFromPath(pathname) === targetLocale) return cleanPath(pathname);
