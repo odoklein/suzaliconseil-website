@@ -3,146 +3,299 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal, SectionHead } from "../../kit";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { localizedPath } from "@/lib/i18n/routes";
+import { pick } from "@/lib/i18n/pick";
 
-const services = [
-  {
-    id: "externalized",
-    title: "Prospection commerciale externalisée",
-    subtitle: "Une équipe dédiée",
-    href: "/services/prospection-commerciale-externalisee",
-    description:
-      "Déléguez le ciblage, les prises de contact, la qualification et le reporting à une équipe intégrée à votre dispositif commercial.",
-    features: [
-      "Onboarding et ciblage ICP",
-      "Prospection multicanale",
-      "Qualification structurée",
-      "Passage de relais CRM",
+const en = (frPath) => localizedPath(frPath, "en");
+
+const COPY = {
+  fr: {
+    services: [
+      {
+        id: "externalized",
+        title: "Prospection commerciale externalisée",
+        subtitle: "Une équipe dédiée",
+        href: "/services/prospection-commerciale-externalisee",
+        description:
+          "Déléguez le ciblage, les prises de contact, la qualification et le reporting à une équipe intégrée à votre dispositif commercial.",
+        features: [
+          "Onboarding et ciblage ICP",
+          "Prospection multicanale",
+          "Qualification structurée",
+          "Passage de relais CRM",
+        ],
+      },
+      {
+        id: "lead-gen",
+        title: "Génération de Leads B2B",
+        subtitle: "Alimentez votre pipeline",
+        href: "/services/generation-leads-b2b",
+        description:
+          "Nous identifions et qualifions vos futurs clients idéaux grâce à des stratégies de sourcing B2B multi-canaux (LinkedIn, Bases de données, Scraping éthique). Recevez des leads chauds prêts à être convertis par votre équipe.",
+        features: [
+          "Sourcing B2B ciblé",
+          "Enrichissement de données",
+          "Qualification des prospects",
+          "Scoring prédictif",
+        ],
+      },
+      {
+        id: "telepro",
+        title: "Téléprospection B2B",
+        subtitle: "Des agendas remplis",
+        href: "/services/teleprospection-b2b",
+        description:
+          "Nos Business Developers expérimentés prennent contact avec vos cibles décisionnaires pour décrocher des rendez-vous qualifiés. Une prospection commerciale B2B transparente et performante.",
+        features: [
+          "Cold Calling expert",
+          "Qualification téléphonique",
+          "Gestion d'agenda CRM",
+          "Relance systématique",
+        ],
+      },
+      {
+        id: "rdv",
+        title: "Prise de Rendez-vous B2B",
+        subtitle: "Qualification & Closing",
+        href: "/services/prise-rendez-vous-b2b",
+        description:
+          "Nous qualifions vos opportunités selon la méthode BANT et fixons les rendez-vous directement dans votre agenda. Maximisez le temps de vos closers.",
+        features: [
+          "Qualification BANT",
+          "Sécurisation de créneaux",
+          "Rappels automatiques",
+          "Briefing avant-vente",
+        ],
+      },
+      {
+        id: "outbound",
+        title: "Outbound Marketing B2B",
+        subtitle: "Acquisition Proactive",
+        href: "/services/outbound-marketing-b2b",
+        description:
+          "Dominez votre marché avec des campagnes de Cold Email et LinkedIn Automation. Une approche data-driven pour générer un flux constant de leads.",
+        features: [
+          "Séquences multicanales",
+          "Copywriting A/B testé",
+          "Social Selling",
+          "Tracking de conversion",
+        ],
+      },
+      {
+        id: "closing",
+        title: "Vente Marque Blanche",
+        subtitle: "Closing & Négociation",
+        href: "/services/vente-marque-blanche",
+        description:
+          "Vous avez le produit, nous avons les vendeurs. Nos experts en closing prennent le relais pour transformer vos opportunités en contrats signés, en votre nom.",
+        features: [
+          "Force de vente supplétive",
+          "Cycle de vente complet",
+          "Négociation commerciale",
+          "Signature de contrats",
+        ],
+      },
+      {
+        id: "white-label",
+        title: "Vente en Marque Blanche",
+        subtitle: "Scalez votre closing",
+        href: "/services/vente-marque-blanche",
+        description:
+          "Déléguez votre closing et votre développement commercial à des experts. Nous agissons en votre nom, avec vos outils, pour transformer vos opportunités en contrats signés sans frais fixes.",
+        features: [
+          "Closing externalisé confidentiel",
+          "Suivi des comptes existants",
+          "Intégration CRM totale",
+          "Reporting de performance",
+        ],
+      },
+      {
+        id: "prospect-file",
+        title: "Fichier de prospection B2B",
+        subtitle: "Data ciblée",
+        href: "/services/fichier-prospection-b2b",
+        description:
+          "Alimentez vos campagnes avec une base de contacts ciblée, enrichie, vérifiée et préparée pour votre CRM.",
+        features: [
+          "Ciblage ICP",
+          "Données enrichies",
+          "Contrôle qualité",
+          "Livraison CSV ou Excel",
+        ],
+      },
+      {
+        id: "lead-qualification",
+        title: "Qualification de leads B2B",
+        subtitle: "Scoring commercial",
+        href: "/services/qualification-leads-b2b",
+        description:
+          "Faites contacter et scorer vos leads avant leur transmission afin que vos vendeurs priorisent les opportunités utiles.",
+        features: [
+          "Appels et relances",
+          "Grille de qualification",
+          "Notes détaillées",
+          "Handoff CRM",
+        ],
+      },
+      {
+        id: "email-sms",
+        title: "Campagnes email et SMS B2B",
+        subtitle: "Activation multicanale",
+        href: "/services/campagnes-email-sms-b2b",
+        description:
+          "Activez vos segments avec des séquences email et SMS adaptées, des relances ciblées et un suivi de campagne clair.",
+        features: ["Segmentation", "Copywriting", "Séquences de relance", "Reporting"],
+      },
     ],
+    title: "Nos solutions de prospection B2B",
+    intro: "Une gamme complète de solutions pour couvrir l'intégralité de votre cycle de vente.",
   },
-  {
-    id: "lead-gen",
-    title: "Génération de Leads B2B",
-    subtitle: "Alimentez votre pipeline",
-    href: "/services/generation-leads-b2b",
-    description:
-      "Nous identifions et qualifions vos futurs clients idéaux grâce à des stratégies de sourcing B2B multi-canaux (LinkedIn, Bases de données, Scraping éthique). Recevez des leads chauds prêts à être convertis par votre équipe.",
-    features: [
-      "Sourcing B2B ciblé",
-      "Enrichissement de données",
-      "Qualification des prospects",
-      "Scoring prédictif",
+  en: {
+    services: [
+      {
+        id: "externalized",
+        title: "Outsourced sales prospecting",
+        subtitle: "A dedicated team",
+        href: en("/services/prospection-commerciale-externalisee"),
+        description:
+          "Delegate targeting, outreach, qualification and reporting to a team integrated into your sales setup.",
+        features: [
+          "Onboarding and ICP targeting",
+          "Multichannel prospecting",
+          "Structured qualification",
+          "CRM handoff",
+        ],
+      },
+      {
+        id: "lead-gen",
+        title: "B2B Lead Generation",
+        subtitle: "Feed your pipeline",
+        href: en("/services/generation-leads-b2b"),
+        description:
+          "We identify and qualify your ideal future customers through multichannel B2B sourcing strategies (LinkedIn, databases, ethical scraping). Receive warm leads ready to be converted by your team.",
+        features: [
+          "Targeted B2B sourcing",
+          "Data enrichment",
+          "Prospect qualification",
+          "Predictive scoring",
+        ],
+      },
+      {
+        id: "telepro",
+        title: "B2B Telemarketing",
+        subtitle: "Full calendars",
+        href: en("/services/teleprospection-b2b"),
+        description:
+          "Our experienced Business Developers reach out to your decision-making targets to secure qualified meetings. Transparent, high-performing B2B sales prospecting.",
+        features: [
+          "Expert cold calling",
+          "Phone qualification",
+          "CRM calendar management",
+          "Systematic follow-up",
+        ],
+      },
+      {
+        id: "rdv",
+        title: "B2B Appointment Setting",
+        subtitle: "Qualification & Closing",
+        href: en("/services/prise-rendez-vous-b2b"),
+        description:
+          "We qualify your opportunities using the BANT method and book meetings directly in your calendar. Make the most of your closers' time.",
+        features: [
+          "BANT qualification",
+          "Securing time slots",
+          "Automatic reminders",
+          "Pre-sales briefing",
+        ],
+      },
+      {
+        id: "outbound",
+        title: "B2B Outbound Marketing",
+        subtitle: "Proactive Acquisition",
+        href: en("/services/outbound-marketing-b2b"),
+        description:
+          "Dominate your market with Cold Email and LinkedIn Automation campaigns. A data-driven approach to generate a steady flow of leads.",
+        features: [
+          "Multichannel sequences",
+          "A/B-tested copywriting",
+          "Social Selling",
+          "Conversion tracking",
+        ],
+      },
+      {
+        id: "closing",
+        title: "White-Label Sales",
+        subtitle: "Closing & Negotiation",
+        href: en("/services/vente-marque-blanche"),
+        description:
+          "You have the product, we have the salespeople. Our closing experts take over to turn your opportunities into signed contracts, on your behalf.",
+        features: [
+          "Supplementary sales force",
+          "Full sales cycle",
+          "Sales negotiation",
+          "Contract signing",
+        ],
+      },
+      {
+        id: "white-label",
+        title: "White-Label Selling",
+        subtitle: "Scale your closing",
+        href: en("/services/vente-marque-blanche"),
+        description:
+          "Delegate your closing and business development to experts. We act on your behalf, with your tools, to turn your opportunities into signed contracts with no fixed costs.",
+        features: [
+          "Confidential outsourced closing",
+          "Management of existing accounts",
+          "Full CRM integration",
+          "Performance reporting",
+        ],
+      },
+      {
+        id: "prospect-file",
+        title: "B2B prospect database",
+        subtitle: "Targeted data",
+        href: en("/services/fichier-prospection-b2b"),
+        description:
+          "Feed your campaigns with a targeted contact database, enriched, verified and prepared for your CRM.",
+        features: [
+          "ICP targeting",
+          "Enriched data",
+          "Quality control",
+          "CSV or Excel delivery",
+        ],
+      },
+      {
+        id: "lead-qualification",
+        title: "B2B lead qualification",
+        subtitle: "Sales scoring",
+        href: en("/services/qualification-leads-b2b"),
+        description:
+          "Have your leads contacted and scored before handoff so your salespeople can prioritize the opportunities that matter.",
+        features: [
+          "Calls and follow-ups",
+          "Qualification grid",
+          "Detailed notes",
+          "CRM handoff",
+        ],
+      },
+      {
+        id: "email-sms",
+        title: "B2B email and SMS campaigns",
+        subtitle: "Multichannel activation",
+        href: en("/services/campagnes-email-sms-b2b"),
+        description:
+          "Activate your segments with tailored email and SMS sequences, targeted follow-ups and clear campaign tracking.",
+        features: ["Segmentation", "Copywriting", "Follow-up sequences", "Reporting"],
+      },
     ],
+    title: "Our B2B prospecting solutions",
+    intro: "A complete range of solutions to cover your entire sales cycle.",
   },
-  {
-    id: "telepro",
-    title: "Téléprospection B2B",
-    subtitle: "Des agendas remplis",
-    href: "/services/teleprospection-b2b",
-    description:
-      "Nos Business Developers expérimentés prennent contact avec vos cibles décisionnaires pour décrocher des rendez-vous qualifiés. Une prospection commerciale B2B transparente et performante.",
-    features: [
-      "Cold Calling expert",
-      "Qualification téléphonique",
-      "Gestion d'agenda CRM",
-      "Relance systématique",
-    ],
-  },
-  {
-    id: "rdv",
-    title: "Prise de Rendez-vous B2B",
-    subtitle: "Qualification & Closing",
-    href: "/services/prise-rendez-vous-b2b",
-    description:
-      "Nous qualifions vos opportunités selon la méthode BANT et fixons les rendez-vous directement dans votre agenda. Maximisez le temps de vos closers.",
-    features: [
-      "Qualification BANT",
-      "Sécurisation de créneaux",
-      "Rappels automatiques",
-      "Briefing avant-vente",
-    ],
-  },
-  {
-    id: "outbound",
-    title: "Outbound Marketing B2B",
-    subtitle: "Acquisition Proactive",
-    href: "/services/outbound-marketing-b2b",
-    description:
-      "Dominez votre marché avec des campagnes de Cold Email et LinkedIn Automation. Une approche data-driven pour générer un flux constant de leads.",
-    features: [
-      "Séquences multicanales",
-      "Copywriting A/B testé",
-      "Social Selling",
-      "Tracking de conversion",
-    ],
-  },
-  {
-    id: "closing",
-    title: "Vente Marque Blanche",
-    subtitle: "Closing & Négociation",
-    href: "/services/vente-marque-blanche",
-    description:
-      "Vous avez le produit, nous avons les vendeurs. Nos experts en closing prennent le relais pour transformer vos opportunités en contrats signés, en votre nom.",
-    features: [
-      "Force de vente supplétive",
-      "Cycle de vente complet",
-      "Négociation commerciale",
-      "Signature de contrats",
-    ],
-  },
-  {
-    id: "white-label",
-    title: "Vente en Marque Blanche",
-    subtitle: "Scalez votre closing",
-    href: "/services/vente-marque-blanche",
-    description:
-      "Déléguez votre closing et votre développement commercial à des experts. Nous agissons en votre nom, avec vos outils, pour transformer vos opportunités en contrats signés sans frais fixes.",
-    features: [
-      "Closing externalisé confidentiel",
-      "Suivi des comptes existants",
-      "Intégration CRM totale",
-      "Reporting de performance",
-    ],
-  },
-  {
-    id: "prospect-file",
-    title: "Fichier de prospection B2B",
-    subtitle: "Data ciblée",
-    href: "/services/fichier-prospection-b2b",
-    description:
-      "Alimentez vos campagnes avec une base de contacts ciblée, enrichie, vérifiée et préparée pour votre CRM.",
-    features: [
-      "Ciblage ICP",
-      "Données enrichies",
-      "Contrôle qualité",
-      "Livraison CSV ou Excel",
-    ],
-  },
-  {
-    id: "lead-qualification",
-    title: "Qualification de leads B2B",
-    subtitle: "Scoring commercial",
-    href: "/services/qualification-leads-b2b",
-    description:
-      "Faites contacter et scorer vos leads avant leur transmission afin que vos vendeurs priorisent les opportunités utiles.",
-    features: [
-      "Appels et relances",
-      "Grille de qualification",
-      "Notes détaillées",
-      "Handoff CRM",
-    ],
-  },
-  {
-    id: "email-sms",
-    title: "Campagnes email et SMS B2B",
-    subtitle: "Activation multicanale",
-    href: "/services/campagnes-email-sms-b2b",
-    description:
-      "Activez vos segments avec des séquences email et SMS adaptées, des relances ciblées et un suivi de campagne clair.",
-    features: ["Segmentation", "Copywriting", "Séquences de relance", "Reporting"],
-  },
-];
+};
 
 export function CommercialServicesList() {
+  const t = pick(COPY, useLocale());
   return (
     <section
       id="services"
@@ -152,13 +305,13 @@ export function CommercialServicesList() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHead
           className="max-w-4xl"
-          title={<span id="commercial-services-heading">Nos solutions de prospection B2B</span>}
-          intro="Une gamme complète de solutions pour couvrir l'intégralité de votre cycle de vente."
+          title={<span id="commercial-services-heading">{t.title}</span>}
+          intro={t.intro}
         />
 
         {/* One hairline row per solution: the whole row links to its page. */}
         <ul className="mt-14 border-t border-[#0D332B]/14 md:mt-20">
-          {services.map((service, i) => (
+          {t.services.map((service, i) => (
             <Reveal as="li" key={service.id} delay={Math.min(i, 5) * 60}>
               <Link
                 href={service.href}
