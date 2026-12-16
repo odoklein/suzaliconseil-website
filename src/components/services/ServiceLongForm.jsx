@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { pick } from "@/lib/i18n/pick";
 import { FaqList, LedgerList, SectionHead } from "../kit";
 
 /*
@@ -38,8 +39,15 @@ export function Rich({ parts }) {
 
 const PROSE = "max-w-[64ch] text-[17px] leading-[1.75] text-[#4E605B] md:text-lg";
 
-export default function ServiceLongForm({ content }) {
+const COPY = {
+  fr: { related: "Services associés", further: "Pour aller plus loin" },
+  en: { related: "Related services", further: "Further reading" },
+};
+
+/** locale : "en" pour les pages /en (le contenu passé est alors le fichier .en.js, liens déjà en anglais). */
+export default function ServiceLongForm({ content, locale = "fr" }) {
   const { sections = [], faqs = [], faqTitle, related } = content;
+  const t = pick(COPY, locale);
 
   return (
     <>
@@ -89,6 +97,7 @@ export default function ServiceLongForm({ content }) {
       {faqs.length > 0 && (
         <FaqList
           title={faqTitle}
+          locale={locale}
           items={faqs.map(([question, answer]) => ({
             question,
             answer: <Rich parts={answer} />,
@@ -102,7 +111,7 @@ export default function ServiceLongForm({ content }) {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             {related.services?.length > 0 && (
               <>
-                <SectionHead size="md" title="Services associés" />
+                <SectionHead size="md" title={t.related} />
                 <LedgerList
                   className="mt-12 md:mt-16"
                   items={related.services.map(([href, title, description]) => ({ href, title, description }))}
@@ -111,7 +120,7 @@ export default function ServiceLongForm({ content }) {
             )}
             {related.articles?.length > 0 && (
               <div className={related.services?.length ? "mt-20 md:mt-28" : ""}>
-                <SectionHead size="md" title="Pour aller plus loin" />
+                <SectionHead size="md" title={t.further} />
                 <LedgerList
                   className="mt-12 md:mt-16"
                   items={related.articles.map(([href, title, description]) => ({ href, title, description }))}

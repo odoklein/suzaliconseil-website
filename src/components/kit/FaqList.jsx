@@ -4,6 +4,8 @@ import Reveal from "../home/kit/Reveal";
 import SectionHead from "../home/kit/SectionHead";
 import JsonLd from "../seo/JsonLd";
 import { faqSchema } from "../../lib/structured-data";
+import { localizedPath } from "@/lib/i18n/routes";
+import { pick } from "@/lib/i18n/pick";
 
 /*
  * FaqList - the homepage FAQ, reusable: a sticky heading on the left, native
@@ -14,14 +16,22 @@ import { faqSchema } from "../../lib/structured-data";
  * items: [{ question, answer }] - answer may be a string or a node; JSON-LD
  * needs strings, so pass answerText for node answers.
  */
+const COPY = {
+  fr: { title: "Questions fréquentes", contact: "Une autre question ? Écrivez-nous" },
+  en: { title: "Frequently asked questions", contact: "Another question? Write to us" },
+};
+
 export default function FaqList({
-  title = "Questions fréquentes",
+  title,
   intro,
   items,
   jsonLd = true,
   contactLink = true,
   className = "",
+  locale = "fr",
 }) {
+  const t = pick(COPY, locale);
+  title ??= t.title;
   const schema =
     jsonLd &&
     faqSchema(
@@ -41,10 +51,10 @@ export default function FaqList({
             {contactLink && (
               <Reveal delay={220} className="mt-8">
                 <Link
-                  href="/contact"
+                  href={localizedPath("/contact", locale)}
                   className="inline-flex items-center gap-2 text-sm font-semibold tracking-[-0.01em] text-[#0D332B] underline decoration-[#B0FF5B] decoration-[3px] underline-offset-[6px] transition-colors hover:decoration-[#0D332B]"
                 >
-                  Une autre question ? Écrivez-nous
+                  {t.contact}
                 </Link>
               </Reveal>
             )}
