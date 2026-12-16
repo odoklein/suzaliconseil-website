@@ -209,8 +209,14 @@ date, tâche, PR, fichiers, URL vérifiées en production, actions manuelles res
 
 ## 8. Conventions
 
-- Tout le contenu **visible sur le site est en français**, ton B2B professionnel. Code et commits en anglais.
-- Une recherche = une seule page Suzali (pas de cannibalisation).
+- Le contenu visible est **en français** sur les pages françaises et **en anglais** sur les pages `/en/…`,
+  ton B2B professionnel. Code et commits en anglais.
+- Site bilingue : les paires FR ↔ EN sont listées dans `src/lib/i18n/routes.js` (source unique du sélecteur
+  FR | EN, des hreflang et du sitemap). Une page française qui change de texte, de chiffre ou d'URL :
+  mettre à jour sa version anglaise dans le même travail (ou la noter en TODO). Les textes d'un composant
+  sont dans un objet `COPY = { fr, en }` ; les contenus longs ont un fichier `.en.js` à côté.
+  Articles, mentions légales, admin et espace client : français uniquement.
+- Une recherche = une seule page Suzali par langue (pas de cannibalisation).
 - Pas d'année dans un titre sauf engagement de mise à jour annuelle.
 - Titres, meta, canonical et JSON-LD doivent être dans le **HTML rendu par le serveur**, pas seulement injectés en JavaScript.
 - Ne jamais casser une URL indexée ou qui reçoit des clics : toujours une 301.
