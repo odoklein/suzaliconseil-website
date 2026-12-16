@@ -104,7 +104,7 @@ const CATEGORIES_EN = {
   digital: {
     label: "Digital Solutions",
     headline: "Websites, automations and identity to convert better.",
-    summary: "A short digital range, with subscription options for maintenance, upgrades and optimisation.",
+    summary: "A short digital range, with subscription options for maintenance, upgrades and optimization.",
   },
 };
 
