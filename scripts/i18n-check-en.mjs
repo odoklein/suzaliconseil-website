@@ -43,6 +43,7 @@ function frenchIn(text) {
 }
 
 const statusCache = new Map();
+const articleLinks = new Set();
 async function status(path) {
   if (!statusCache.has(path)) {
     const res = await fetch(`${BASE_URL}${path}`, { redirect: "manual" });
@@ -103,6 +104,11 @@ async function checkPage(enPath) {
     const englishOk = href === "/en" || href.startsWith("/en/") || FRENCH_OK.some((re) => re.test(href));
     const isSwitch = $(`[data-language-switch] a[href="${href}"]`).length > 0;
     if (!englishOk && !isSwitch) problems.push(`link to French page ${href}`);
+    // Articles need the database, absent locally: listed for a check against the live sitemap.
+    if (href.startsWith("/actualites/")) {
+      articleLinks.add(href);
+      continue;
+    }
     const code = await status(href);
     if (code !== 200) problems.push(`link ${href} → ${code}`);
   }
@@ -155,6 +161,19 @@ for (const path of missing) {
   const problems = await checkMissing(path);
   console.log(`${problems.length ? "FAIL" : "ok  "} ${path} (404)${problems.map((p) => `\n     - ${p}`).join("")}`);
   failures += problems.length ? 1 : 0;
+}
+if (articleLinks.size && process.env.ARTICLES_SITEMAP) {
+  // ARTICLES_SITEMAP=https://suzaliconseil.com/sitemap.xml : every article link must be a live article.
+  const xml = await (await fetch(process.env.ARTICLES_SITEMAP)).text();
+  for (const href of articleLinks) {
+    if (!xml.includes(`<loc>${SITE}${href}</loc>`)) {
+      console.log(`FAIL article link ${href} not in ${process.env.ARTICLES_SITEMAP}`);
+      failures += 1;
+    }
+  }
+  console.log(`${articleLinks.size} article links checked against the live sitemap`);
+} else if (articleLinks.size) {
+  console.log(`${articleLinks.size} article links not checked (set ARTICLES_SITEMAP to check them)`);
 }
 console.log(`${pages.length + missing.length} URLs checked, ${failures} failing`);
 process.exit(failures ? 1 : 0);

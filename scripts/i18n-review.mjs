@@ -58,7 +58,8 @@ writeFileSync(out, md.join("\n"));
 console.log(`${ROUTE_PAIRS.length} pages written to ${out}`);
 
 if (screens) {
-  const { chromium } = await import("playwright");
+  // Playwright is installed globally in this environment (require resolves it, ESM import does not).
+  const { chromium } = (await import("node:module")).createRequire(import.meta.url)("playwright");
   mkdirSync(screens, { recursive: true });
   const browser = await chromium.launch();
   for (const [label, viewport] of [["desktop", { width: 1280, height: 900 }], ["mobile", { width: 390, height: 844 }]]) {
