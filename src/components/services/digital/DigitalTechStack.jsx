@@ -1,4 +1,10 @@
 import Image from "next/image";
+import { pick } from "@/lib/i18n/pick";
+
+const COPY = {
+  fr: { label: "Les technologies qui servent vos objectifs" },
+  en: { label: "The technologies that serve your goals" },
+};
 
 const technologies = [
   { name: "Next.js", file: "nextjs.svg", width: 86 },
@@ -30,13 +36,14 @@ function Run({ hidden = false }) {
   );
 }
 
-/* The homepage logo band, carrying the stack instead of the clients. */
-export function DigitalTechStack() {
+/* The homepage logo band, carrying the stack instead of the clients. locale: from DigitalClientPage. */
+export function DigitalTechStack({ locale = "fr" }) {
+  const t = pick(COPY, locale);
   return (
     <section className="logo-band relative border-y border-[#0D332B]/10 bg-[#F6F7F4]">
       <div className="mx-auto flex max-w-[1600px] flex-col md:flex-row md:items-stretch">
         <p className="shrink-0 border-b border-[#0D332B]/10 px-6 py-5 text-sm font-semibold tracking-[-0.01em] text-[#0D332B] md:flex md:w-64 md:items-center md:border-b-0 md:border-r md:px-8 lg:w-72">
-          Les technologies qui servent vos objectifs
+          {t.label}
         </p>
 
         <div
