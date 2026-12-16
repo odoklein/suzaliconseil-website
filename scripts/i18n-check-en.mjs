@@ -114,7 +114,9 @@ async function checkPage(enPath) {
   }
 
   // French leftovers.
+  // Content marked lang="fr" (projects stored in French in the database) is French on purpose.
   const attrs = $("[alt], [aria-label], [placeholder], [title]")
+    .filter((_, el) => $(el).closest("[lang=fr]").length === 0)
     .map((_, el) => ["alt", "aria-label", "placeholder", "title"].map((a) => $(el).attr(a)).filter(Boolean).join(" | "))
     .get();
   for (const value of attrs) {

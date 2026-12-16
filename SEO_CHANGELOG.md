@@ -628,3 +628,16 @@ PRs #51 and #52, live at 23:10 UTC (about 16 minutes after merge).
 Production checked: `/`, `/equipe`, `/contact`, `/offres`, `/sitemap.xml` 200; no « 1998 » or rating on `/` and `/equipe`; new Digital line and review link present.
 
 **Waiting on material from Hichem:** 4 client logos (Spruce, Kavcom, Allo, Teane) with permission to show them, named testimonials, a SuzaLink screenshot for the hero, videos and team photos.
+
+## 2026-12-16 — FR/EN site: English pages under /en (owner approved)
+
+PR #54 (squash `a9a2d1e`), live about 7 minutes after merge. French pages moved into the `src/app/(fr)` route group with no URL change; English pages in `src/app/(en)/en` (two root layouts, so `lang` is right in static HTML). One route map, `src/lib/i18n/routes.js`, drives the FR | EN switch, the hreflang tags and the sitemap. Design and plan: `docs/superpowers/specs/2026-12-16-fr-en-i18n-design.md`, `docs/superpowers/plans/2026-12-16-fr-en-i18n.md`.
+
+- 26 English pages: `/en`, `/en/services`, `/en/services/sales`, the 12 prospecting service pages, `/en/services/digital` and its 5 sub-pages, `/en/pricing`, `/en/contact`, `/en/team`, `/en/case-studies`, `/en/careers`, `/en/suzalink-crm`. Articles, the legal notice, admin and client area stay French only ("Insights (in French)").
+- hreflang fr / en / x-default (= French) on every pair; sitemap 71 URLs (27 French pages, 26 English pages, 18 articles) with `xhtml:link` alternates.
+- Forms and chat in English on `/en`; team emails stay French with « … envoyé depuis la version anglaise du site ». The quote email sent to the visitor stays French.
+- Checks: `scripts/i18n-snapshot.mjs` (French output vs the pre-change snapshot, 0 differences locally), `scripts/i18n-check-en.mjs` (English pages), `scripts/i18n-review.mjs` (FR/EN text export, `seo-reports/i18n/en-copy.md`).
+
+Production checked (12:5x UTC): `/`, `/services/teleprospection-b2b`, `/offres`, `/contact`, `/actualites`, one article, `/mentions-legales`, `/carrieres`, `/sitemap.xml`, `/robots.txt` 200; French pages `lang="fr"`, same title and canonical, hreflang fr/en/x-default; `/carriers` still 308 → `/carrieres`; `/nope` and `/en/xyz` 404. `scripts/i18n-check-en.mjs` against production: 26 English pages and 4 unknown English URLs OK, 12 article links found in the live sitemap.
+
+**To do by hand:** resubmit `sitemap.xml` and request indexing of `/en` (then the main English service pages) in Search Console; a fluent reader reviews the English text (`seo-reports/i18n/en-copy.md`); owner decisions listed in the PR #54 report (translated Google reviews, translated offer names). **Open:** the careers team email does not escape form values (predates this work).
