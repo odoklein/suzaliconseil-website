@@ -8,6 +8,7 @@ import { BookingProvider } from "@/context/BookingContext";
 import { organizationSchema, websiteSchema } from "@/lib/structured-data";
 import JsonLd from "@/components/seo/JsonLd";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
+import GoogleTagManager from "@/components/analytics/GoogleTagManager";
 
 // Self-hosted at build time by next/font: no third-party request, and the
 // size-adjusted fallback keeps layout stable while the webfont swaps in.
@@ -61,6 +62,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         {/* Organisation et site, sur toutes les pages : les pages services
             et articles y renvoient par @id. */}
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        <GoogleTagManager />
         <LocaleProvider locale={locale}>
           <BookingProvider>
             <LayoutSwitcher services={services}>{children}</LayoutSwitcher>
