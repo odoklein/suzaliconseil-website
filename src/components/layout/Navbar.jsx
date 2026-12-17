@@ -7,6 +7,7 @@ import Image from "next/image";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import MegaMenu from "./MegaMenu";
 import LanguageSwitch from "./LanguageSwitch";
+import { XmasGarland, XmasHat } from "../seasonal/Christmas";
 import { useBooking } from "../../context/BookingContext";
 import { startSmoothScroll, stopSmoothScroll } from "../../lib/smooth-scroll";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
@@ -185,6 +186,7 @@ export default function Navbar({ services }) {
           isServicesOpen || isMobileMenuOpen ? "is-open" : ""
         }`}
       >
+        <XmasGarland />
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="flex h-[72px] items-center justify-between">
             {/* Logo */}
@@ -195,7 +197,7 @@ export default function Navbar({ services }) {
                 closeServices();
                 setIsMobileMenuOpen(false);
               }}
-              className="nav-focus flex items-center gap-2 group"
+              className="nav-focus relative flex items-center gap-2 group"
             >
               <Image
                 src="/assets/greenlogo.svg"
@@ -205,6 +207,7 @@ export default function Navbar({ services }) {
                 priority
                 className="h-10 w-auto transition-transform duration-300 ease-[var(--ease-premium)] group-hover:scale-[1.025]"
               />
+              <XmasHat />
             </Link>
 
             {/* Desktop navigation */}

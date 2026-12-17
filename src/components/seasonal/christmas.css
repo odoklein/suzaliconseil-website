@@ -1,0 +1,59 @@
+/* Christmas overlay — removable with the components in Christmas.jsx. */
+.xmas-garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 14px;
+  pointer-events: none;
+  color: rgba(13, 51, 43, 0.28);
+  z-index: 1;
+}
+.xmas-wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.xmas-bulb {
+  position: absolute;
+  top: 8px;
+  width: 4px;
+  height: 6px;
+  margin-left: -2px;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--c);
+  opacity: 0.85;
+  box-shadow: 0 0 5px 1px color-mix(in srgb, var(--c) 55%, transparent);
+  animation: xmas-twinkle 3.2s ease-in-out var(--d) infinite;
+}
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 0.35; box-shadow: none; }
+}
+
+.xmas-hat {
+  position: absolute;
+  top: -9px;
+  left: -10px;
+  width: 22px;
+  height: auto;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+.xmas-snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb { animation: none; }
+}
+@media (max-width: 640px) {
+  .xmas-bulb:nth-child(odd) { display: none; }
+}
