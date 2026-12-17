@@ -5,6 +5,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import useSafeReducedMotion from "../../lib/useSafeReducedMotion";
 import useHolidaySeason from "../../lib/useHolidaySeason";
 import { GREETINGS } from "./holiday-greeting";
+import Reindeer from "../seasonal/Reindeer";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { pick } from "@/lib/i18n/pick";
 
@@ -267,6 +268,8 @@ export default function AgendaField({ festive: festiveFromServer = false }) {
 
   return (
     <figure ref={ref} className={`relative w-full ${play ? "agenda-play" : ""}`} style={TIMELINE}>
+      {/* Christmas Easter egg: arrives as the pen starts signing. */}
+      {festive && play && <Reindeer cue={ink !== "idle"} />}
       {/* Holiday season: fairy lights strung over the five days. Rendered
           once the timeline runs, so the static HTML never flashes them lit. */}
       {festive && shown && (
