@@ -5,6 +5,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import useSafeReducedMotion from "../../lib/useSafeReducedMotion";
 import useHolidaySeason from "../../lib/useHolidaySeason";
 import { GREETINGS } from "./holiday-greeting";
+import Reindeer from "../seasonal/Reindeer";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { pick } from "@/lib/i18n/pick";
 
@@ -111,6 +112,8 @@ const TIMELINE = {
 const SIGNATURE =
   "M8 30 C6 18 12 8 18 10 C24 12 16 30 22 32 C26 33 28 20 32 14 C34 26 34 31 38 30 C42 29 44 20 46 18 C46 26 48 31 52 29 C56 27 56 20 60 20 C64 20 62 30 67 29 C72 28 74 16 78 8 C76 18 74 28 80 29 C86 30 88 20 92 21 C96 22 92 29 97 29 C103 29 108 18 114 17 C120 16 118 26 124 24 C128 23 131 19 134 16";
 const FLOURISH = "M12 38 C45 33 90 33 132 30";
+// Underline for the cursive greeting (greeting viewBox, 56 high).
+const FESTIVE_FLOURISH = "M6 52 C80 48 160 47 236 43";
 const SIGN_DELAY_MS = 350; // after the sweep, the check lands first
 const SIGN_MS = 1100;
 const FLOURISH_MS = 260;
@@ -213,7 +216,7 @@ export default function AgendaField({ festive: festiveFromServer = false }) {
       return;
     }
     const pen = penWrite(sign, nib, {
-      duration: SIGN_MS,
+      duration: festive ? GREET_MS : SIGN_MS,
       delay: SIGN_DELAY_MS,
       easing: "cubic-bezier(0.65, 0, 0.35, 1)",
     });
@@ -227,7 +230,7 @@ export default function AgendaField({ festive: festiveFromServer = false }) {
       ],
       {
         duration: FLOURISH_MS,
-        delay: SIGN_DELAY_MS + SIGN_MS - 60,
+        delay: SIGN_DELAY_MS + (festive ? GREET_MS : SIGN_MS) - 60,
         easing: "cubic-bezier(0.23, 1, 0.32, 1)",
         fill: "both",
       },
@@ -244,7 +247,7 @@ export default function AgendaField({ festive: festiveFromServer = false }) {
       stroke.cancel();
       underline.cancel();
     };
-  }, [ink]);
+  }, [ink, festive]);
 
   // Holiday season: once the contract is signed, the pen writes the greeting.
   const greetShown = festive && (reduceMotion || (play && ink === "signed"));
@@ -267,6 +270,8 @@ export default function AgendaField({ festive: festiveFromServer = false }) {
 
   return (
     <figure ref={ref} className={`relative w-full ${play ? "agenda-play" : ""}`} style={TIMELINE}>
+      {/* Christmas Easter egg: arrives as the pen starts signing. */}
+      {festive && play && <Reindeer cue={ink !== "idle"} />}
       {/* Holiday season: fairy lights strung over the five days. Rendered
           once the timeline runs, so the static HTML never flashes them lit. */}
       {festive && shown && (
@@ -431,32 +436,33 @@ export default function AgendaField({ festive: festiveFromServer = false }) {
             when the signature arrives. */}
         <div className="w-[8.5rem] shrink-0 sm:w-[10.5rem]" role="img" aria-label={t.contract}>
           <svg
-            viewBox="0 0 140 44"
+            viewBox={festive ? greeting.viewBox : "0 0 140 44"}
             className={`h-10 w-full overflow-visible text-[#B0FF5B] sm:h-11 ${reduceMotion || ink !== "idle" ? "" : "opacity-0"}`}
             aria-hidden="true"
           >
+            {/* Holiday season: the signature is the cursive greeting. */}
             <path
               ref={signRef}
-              d={SIGNATURE}
+              d={festive ? greeting.d : SIGNATURE}
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.8"
+              strokeWidth={festive ? 3.4 : 1.8}
               strokeLinecap="round"
               strokeLinejoin="round"
             />
             <path
               ref={flourishRef}
-              d={FLOURISH}
+              d={festive ? FESTIVE_FLOURISH : FLOURISH}
               fill="none"
               stroke="currentColor"
               strokeOpacity="0.55"
-              strokeWidth="1.3"
+              strokeWidth={festive ? 2.4 : 1.3}
               strokeLinecap="round"
             />
             {/* The pen: a bright tip with a soft halo, riding the stroke. */}
             <g ref={nibRef} style={{ opacity: 0 }}>
-              <circle r="5.5" fill="currentColor" opacity="0.2" />
-              <circle r="2.1" fill="#F7FAF8" />
+              <circle r={festive ? 9 : 5.5} fill="currentColor" opacity="0.2" />
+              <circle r={festive ? 3.6 : 2.1} fill="#F7FAF8" />
             </g>
           </svg>
           <div className="flex justify-between border-t border-[#F7FAF8]/15 pt-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#B9CBC4]">
@@ -468,7 +474,9 @@ export default function AgendaField({ festive: festiveFromServer = false }) {
       {/* Holiday season: the pen moves on and writes the greeting under the
           count. It hangs below the figure from a zero-height anchor, so
           switching the season never changes the layout. */}
-      {festive && (
+      {/* Since the signature itself writes the greeting, the second one under
+          the count is off (kept for reference until the season code goes). */}
+      {false && festive && (
         <div className="relative h-0">
           <svg
             viewBox={greeting.viewBox}

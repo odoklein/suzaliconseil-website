@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import MagneticButton from "../ui/MagneticButton";
 import AgendaField from "./AgendaField";
+import { XmasSnow } from "../seasonal/Christmas";
 import useSafeReducedMotion from "../../lib/useSafeReducedMotion";
 import { useBooking } from "../../context/BookingContext";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
@@ -84,6 +85,7 @@ export default function Hero({ festive = false }) {
         onPointerMove={handlePointerMove}
         className="hero-stage relative mx-auto max-w-[1600px] overflow-hidden rounded-[22px] bg-[#0D332B] lg:min-h-[calc(100dvh-96px)]"
       >
+        <XmasSnow />
         {/* Agenda hairlines: the page's ground is the week it fills. */}
         <div
           className="hero-grid pointer-events-none absolute inset-0 opacity-[0.07]"
