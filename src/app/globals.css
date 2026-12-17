@@ -1418,6 +1418,156 @@
   }
 }
 
+/* Holiday season (temporary, see lib/holiday-season.js): fairy lights strung
+   over the week. Warm white, never lime (lime only means "booked"). The wire
+   is unrolled by the "now" line and each bulb lights as the line reaches it,
+   then twinkles softly. Without .agenda-play the lights simply sit lit. */
+.garland-bulb {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: #f7faf8;
+}
+.garland-bulb::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 250, 248, 0.5), rgba(247, 250, 248, 0) 70%);
+}
+.agenda-play .garland-wire {
+  animation: garland-unroll var(--sweep) linear var(--start) both;
+}
+@keyframes garland-unroll {
+  from {
+    clip-path: inset(-4px 100% -4px 0);
+  }
+  to {
+    clip-path: inset(-4px 0 -4px 0);
+  }
+}
+.agenda-play .garland-bulb {
+  animation: garland-on 0.5s var(--ease-out-strong) var(--at) both;
+}
+@keyframes garland-on {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+  100% {
+    transform: none;
+  }
+}
+.agenda-play .garland-bulb::after {
+  animation: garland-twinkle 2.6s ease-in-out calc(var(--end) + var(--tw)) infinite;
+}
+@keyframes garland-twinkle {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* Holiday season: each booked meeting is tied with a red ribbon (a band near
+   the right edge and a bow on top), dropped once the slot is painted. The red
+   (#e5484d) is seasonal and lives only in this block and the garland. */
+.agenda-ribbon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 6px;
+  width: 2px;
+  pointer-events: none;
+}
+.agenda-ribbon-band {
+  position: absolute;
+  inset: 0;
+  /* A satin sheen down the middle of the band. */
+  background: linear-gradient(to right, #c9363c, #f06a6e 50%, #c9363c);
+  transform-origin: 50% 0;
+}
+.agenda-bow {
+  position: absolute;
+  top: 1px;
+  left: 50%;
+  width: 15px;
+  height: 9.5px;
+  margin-left: -7.5px;
+  fill: #e5484d;
+  color: #e5484d;
+  overflow: visible;
+  transform-origin: 50% 40%;
+}
+@media (min-width: 640px) {
+  .agenda-ribbon {
+    right: 11px;
+    width: 3px;
+  }
+  .agenda-bow {
+    width: 22px;
+    height: 14px;
+    margin-left: -11px;
+  }
+}
+.agenda-play .agenda-ribbon-band {
+  animation: ribbon-drop 0.32s var(--ease-out-strong) calc(var(--at) + 0.22s) both;
+}
+@keyframes ribbon-drop {
+  from {
+    transform: scaleY(0);
+  }
+}
+.agenda-play .agenda-bow {
+  animation: bow-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--at) + 0.44s) both;
+}
+@keyframes bow-pop {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-25deg);
+  }
+}
+.garland-bulb.is-red {
+  background: #e5484d;
+}
+.garland-bulb.is-red::after {
+  background: radial-gradient(circle, rgba(229, 72, 77, 0.55), rgba(229, 72, 77, 0) 70%);
+}
+
+/* Prospect names on the booked cards: there, but private. The (placeholder)
+   name comes from a data attribute, blurred, under a fine grain. */
+.agenda-name {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  width: fit-content;
+  overflow: hidden;
+  border-radius: 3px;
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 500;
+  color: rgba(13, 51, 43, 0.75);
+}
+.agenda-name::before {
+  content: attr(data-name);
+  display: block;
+  white-space: nowrap;
+  filter: blur(2.2px);
+}
+.agenda-name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.2 0 0 0 0 0.17 0 0 0 1.1 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 48px 48px;
+  opacity: 0.6;
+}
+
 .count-roll {
   animation: count-roll 0.45s var(--ease-premium) both;
 }

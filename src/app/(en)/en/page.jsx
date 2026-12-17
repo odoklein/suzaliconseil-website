@@ -1,5 +1,6 @@
 import { db } from "@/lib/db";
 import Hero from "@/components/home/Hero";
+import { isHolidaySeason } from "@/lib/holiday-season";
 import ClientLogos from "@/components/home/ClientLogos";
 import ServicesPoles from "@/components/home/ServicesPoles";
 import ProblemSolution from "@/components/home/ProblemSolution";
@@ -41,7 +42,7 @@ export default async function EnglishHome() {
   return (
     <>
       <JsonLd data={professionalServiceSchema({ description: DESCRIPTION })} />
-      <Hero />
+      <Hero festive={isHolidaySeason()} />
       <ClientLogos locale="en" />
       <ServicesPoles locale="en" />
       <ProblemSolution />
