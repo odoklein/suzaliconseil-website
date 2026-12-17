@@ -56,7 +56,7 @@ Chapter rhythm: Hero (ink) → Logos (paper) → Services (light, with one ink p
 - **ParallaxImage**: an image drifting ±7% inside its frame.
 - **Ledger rows** (`.ledger-row`, `.on-ink`): hairline-separated link rows whose background rises on hover or focus. They replace pill clouds and same-size card grids.
 - **Status chips** (`.chip-status[data-step=0|1|2]`): Contacté (grey) → Qualifié (green) → RDV planifié (lime).
-- **AgendaField** (hero): the week drawn straight onto the ink in hairline cells, with no window or white panel, and edges that dissolve into the ground. A white "now" line sweeps the five days and books each meeting (a lime block) as it passes. A rolling count of booked meetings sits underneath. Data is illustrative (roles only), and the caption must say so.
+- **AgendaField** (hero): the week drawn straight onto the ink in hairline cells, with no window or white panel, and edges that dissolve into the ground. A white "now" line sweeps the five days and books each meeting (a lime block) as it passes. A rolling count of booked meetings sits underneath. Data is illustrative: roles, plus a placeholder prospect name per card kept private under blur and grain (never a real person, never page text). No caption since 2026-12-17 (owner's decision).
 
 ## Shape and depth
 - Radius is 22px on chapter cards and panels, 18px on project images, 8–12px inside the board, and pill-shaped only on buttons and status chips.

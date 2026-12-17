@@ -1474,6 +1474,100 @@
   }
 }
 
+/* Holiday season: each booked meeting is tied with a red ribbon (a band near
+   the right edge and a bow on top), dropped once the slot is painted. The red
+   (#e5484d) is seasonal and lives only in this block and the garland. */
+.agenda-ribbon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 6px;
+  width: 2px;
+  pointer-events: none;
+}
+.agenda-ribbon-band {
+  position: absolute;
+  inset: 0;
+  /* A satin sheen down the middle of the band. */
+  background: linear-gradient(to right, #c9363c, #f06a6e 50%, #c9363c);
+  transform-origin: 50% 0;
+}
+.agenda-bow {
+  position: absolute;
+  top: 1px;
+  left: 50%;
+  width: 15px;
+  height: 9.5px;
+  margin-left: -7.5px;
+  fill: #e5484d;
+  color: #e5484d;
+  overflow: visible;
+  transform-origin: 50% 40%;
+}
+@media (min-width: 640px) {
+  .agenda-ribbon {
+    right: 11px;
+    width: 3px;
+  }
+  .agenda-bow {
+    width: 22px;
+    height: 14px;
+    margin-left: -11px;
+  }
+}
+.agenda-play .agenda-ribbon-band {
+  animation: ribbon-drop 0.32s var(--ease-out-strong) calc(var(--at) + 0.22s) both;
+}
+@keyframes ribbon-drop {
+  from {
+    transform: scaleY(0);
+  }
+}
+.agenda-play .agenda-bow {
+  animation: bow-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--at) + 0.44s) both;
+}
+@keyframes bow-pop {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-25deg);
+  }
+}
+.garland-bulb.is-red {
+  background: #e5484d;
+}
+.garland-bulb.is-red::after {
+  background: radial-gradient(circle, rgba(229, 72, 77, 0.55), rgba(229, 72, 77, 0) 70%);
+}
+
+/* Prospect names on the booked cards: there, but private. The (placeholder)
+   name comes from a data attribute, blurred, under a fine grain. */
+.agenda-name {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  width: fit-content;
+  overflow: hidden;
+  border-radius: 3px;
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 500;
+  color: rgba(13, 51, 43, 0.75);
+}
+.agenda-name::before {
+  content: attr(data-name);
+  display: block;
+  white-space: nowrap;
+  filter: blur(2.2px);
+}
+.agenda-name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.2 0 0 0 0 0.17 0 0 0 1.1 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 48px 48px;
+  opacity: 0.6;
+}
+
 .count-roll {
   animation: count-roll 0.45s var(--ease-premium) both;
 }

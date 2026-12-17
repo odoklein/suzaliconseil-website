@@ -14,13 +14,16 @@ import { pick } from "@/lib/i18n/pick";
  * each meeting as it passes; once the week is full, the DG meeting is ticked
  * and its contract signed. The whole timeline is CSS (see "Hero agenda" in
  * globals.css): React only starts it and counts the bookings as they land.
- * Roles only, never company names: the data is illustrative and the caption
- * says so.
+ * Roles only, never company names. Each card also carries a prospect name
+ * kept private under blur and grain: it is a placeholder (not a real person),
+ * held in a data attribute so it is never page text. No caption since
+ * 2026-12-17 (owner's decision).
  *
  * Holiday season (see lib/holiday-season.js): the board shows the first week
- * of January, fairy lights are strung over the week as the line passes, and
- * once the contract is signed the pen writes "Bonnes fêtes". Same layout, so
- * switching the season on or off never moves anything.
+ * of January, fairy lights are strung over the week as the line passes, each
+ * booked meeting is tied with a red ribbon, and once the contract is signed
+ * the pen writes "Bonnes fêtes". Same layout, so switching the season on or
+ * off never moves anything.
  */
 // Where each meeting sits in the week; its labels come from COPY (same order).
 const MEETING_SLOTS = [
@@ -32,6 +35,18 @@ const MEETING_SLOTS = [
   { day: 3, slot: 2 },
   { day: 3, slot: 5 },
   { day: 4, slot: 3 },
+];
+// Placeholder "names": letters shaped like names, unreadable once blurred,
+// and deliberately not real people (same order as MEETING_SLOTS).
+const PRIVATE_NAMES = [
+  "Ahlèbe Kordtak",
+  "Kmilde Hovart",
+  "Lhéa Tobrikal",
+  "Fadel Kohltbe",
+  "Bertlie Ahmdo",
+  "Thibk Lodafie",
+  "Hkla Bertodh",
+  "Dofil Takbhe",
 ];
 const DAY_COUNT = 5;
 const SLOT_COUNT = 6;
@@ -54,7 +69,6 @@ const COPY = {
     contract: "Contrat signé avec le DG",
     signed: "Signé · ",
     friday: "Ven.",
-    caption: "Données d'illustration",
     holidayDays: ["Lun 4", "Mar 5", "Mer 6", "Jeu 7", "Ven 8"],
     holidayBooked: "rendez-vous qualifiés planifiés pour la rentrée",
   },
@@ -75,7 +89,6 @@ const COPY = {
     contract: "Contract signed with the CEO",
     signed: "Signed · ",
     friday: "Fri.",
-    caption: "Illustrative data",
     holidayDays: ["Mon 4", "Tue 5", "Wed 6", "Thu 7", "Fri 8"],
     holidayBooked: "qualified meetings set for January",
   },
@@ -158,7 +171,7 @@ export default function AgendaField({ festive: festiveFromServer = false }) {
   const greeting = pick(GREETINGS, locale);
   const DAYS = festive ? t.holidayDays : t.days;
   const SLOTS = t.slots;
-  const MEETINGS = MEETING_SLOTS.map((m, i) => ({ ...t.roles[i], ...m }));
+  const MEETINGS = MEETING_SLOTS.map((m, i) => ({ ...t.roles[i], ...m, name: PRIVATE_NAMES[i] }));
   // The meeting that ends in a signed contract.
   const DEAL = MEETINGS[0];
   const ref = useRef(null);
@@ -279,7 +292,7 @@ export default function AgendaField({ festive: festiveFromServer = false }) {
           {GARLAND_BULBS.map((b, i) => (
             <span
               key={i}
-              className="garland-bulb"
+              className={i % 2 ? "garland-bulb is-red" : "garland-bulb"}
               style={{
                 left: `${b.x * 100}%`,
                 top: `${b.y}px`,
@@ -335,7 +348,7 @@ export default function AgendaField({ festive: festiveFromServer = false }) {
               <div
                 key={m.role}
                 onAnimationStart={onBook}
-                className="agenda-booked relative z-10 flex min-w-0 flex-col justify-between overflow-hidden rounded-[10px] bg-[#B0FF5B] px-2 py-1.5 text-[#0D332B]"
+                className={`agenda-booked relative z-10 flex min-w-0 flex-col justify-between overflow-hidden rounded-[10px] bg-[#B0FF5B] px-2 py-1.5 text-[#0D332B] ${festive ? "sm:pr-4" : ""}`}
                 style={{
                   gridColumn: m.day + 2,
                   gridRow: m.slot + 2,
@@ -346,11 +359,29 @@ export default function AgendaField({ festive: festiveFromServer = false }) {
                   <span className="sm:hidden">{m.short}</span>
                   <span className="hidden sm:inline">{m.role}</span>
                 </span>
+                {/* The prospect's name, kept private. */}
+                <span className="agenda-label agenda-name" data-name={m.name} aria-hidden="true" />
                 <span className="agenda-label hidden font-mono text-[10px] leading-none text-[#1A4D43] sm:block">
                   {SLOTS[m.slot]}
                 </span>
+                {/* Holiday season: the meeting is tied with a ribbon. */}
+                {festive && (
+                  <span className="agenda-ribbon" aria-hidden="true">
+                    <span className="agenda-ribbon-band" />
+                    <svg viewBox="0 0 16 10" className="agenda-bow">
+                      <path d="M8 4C5.2 0.4 1.2 0.2 1.4 3c0.2 2.9 4.2 2.6 6.6 1Z" />
+                      <path d="M8 4c2.8-3.6 6.8-3.8 6.6-1-0.2 2.9-4.2 2.6-6.6 1Z" />
+                      <path d="M7.3 4.6 5.6 9.4M8.7 4.6l1.7 4.8" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                      <circle cx="8" cy="4.1" r="1.7" />
+                    </svg>
+                  </span>
+                )}
                 {m === DEAL && (
-                  <svg viewBox="0 0 12 12" className="absolute right-1.5 top-1.5 h-3 w-3" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 12 12"
+                    className={`absolute h-3 w-3 ${festive ? "bottom-1.5 right-2.5 sm:right-[18px]" : "right-1.5 top-1.5"}`}
+                    aria-hidden="true"
+                  >
                     <path
                       className="agenda-check"
                       d="M2 6.4 4.8 9 10 3"
@@ -434,14 +465,14 @@ export default function AgendaField({ festive: festiveFromServer = false }) {
           </div>
         </div>
       </div>
-      <figcaption className="relative mt-3 text-right text-xs text-[#B9CBC4]">
-        {/* Holiday season: the pen moves on and writes the greeting under the
-            count. Absolute (it hangs below the figure), so switching the season
-            never changes the layout. */}
-        {festive && (
+      {/* Holiday season: the pen moves on and writes the greeting under the
+          count. It hangs below the figure from a zero-height anchor, so
+          switching the season never changes the layout. */}
+      {festive && (
+        <div className="relative h-0">
           <svg
             viewBox={greeting.viewBox}
-            className={`absolute left-0 top-1.5 h-7 w-auto overflow-visible text-[#F7FAF8] sm:h-8 ${greetShown ? "" : "opacity-0"}`}
+            className={`absolute left-0 top-3 h-6 w-auto overflow-visible text-[#F7FAF8] lg:top-[18px] lg:h-8 ${greetShown ? "" : "opacity-0"}`}
             role="img"
             aria-label={greeting.text}
           >
@@ -459,9 +490,8 @@ export default function AgendaField({ festive: festiveFromServer = false }) {
               <circle r="4.2" fill="currentColor" />
             </g>
           </svg>
-        )}
-        {t.caption}
-      </figcaption>
+        </div>
+      )}
     </figure>
   );
 }
