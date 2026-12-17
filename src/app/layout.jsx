@@ -8,6 +8,7 @@ import { BookingProvider } from "../context/BookingContext";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "../lib/seo";
 import { organizationSchema, websiteSchema } from "../lib/structured-data";
 import JsonLd from "../components/seo/JsonLd";
+import GoogleTagManager from "../components/analytics/GoogleTagManager";
 
 const baseUrl = SITE_URL;
 
@@ -115,6 +116,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         {/* Organisation et site, sur toutes les pages : les pages services
             et articles y renvoient par @id. */}
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        <GoogleTagManager />
         <BookingProvider>
           <LayoutSwitcher services={services}>{children}</LayoutSwitcher>
         </BookingProvider>
