@@ -653,3 +653,11 @@ Production checked (12:5x UTC): `/`, `/services/teleprospection-b2b`, `/offres`,
 - Configure GA4 inside the GTM container and publish it.
 - Cookie consent: no banner exists. Decide before enabling GA4 or ad pixels (RGPD).
 - Optional: add the `<noscript>` GTM iframe.
+
+## NAP: one phone number everywhere (2026-12-17), PR #58, branch `seo/phone-nap`
+
+- Phone in JSON-LD (Organization / ProfessionalService) and in the legal notice set to +33 4 51 42 22 03, the number on the Google Business Profile (owner's choice). WhatsApp 06 43 63 81 10 unchanged (messages only).
+- `areaServed`: France, Suisse, Belgique, Madagascar.
+- Files: `src/lib/structured-data.js`, `src/app/(fr)/mentions-legales/page.jsx`.
+- Verified in production: `/` 200, JSON-LD `"telephone":"+33451422203"`, `/mentions-legales` `tel:+33451422203`.
+- Manual, team: PagesJaunes still shows 07 57 90 24 79, change it to 04 51 42 22 03; Google Business Profile: name "Suzali Conseil", category, description (see `seo-reports/fiche-entreprise-standard.md`).
