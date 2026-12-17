@@ -3,6 +3,8 @@
 import { useInView } from "framer-motion";
 import { useLayoutEffect, useRef, useState } from "react";
 import useSafeReducedMotion from "../../lib/useSafeReducedMotion";
+import useHolidaySeason from "../../lib/useHolidaySeason";
+import { GREETINGS } from "./holiday-greeting";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { pick } from "@/lib/i18n/pick";
 
@@ -14,6 +16,11 @@ import { pick } from "@/lib/i18n/pick";
  * globals.css): React only starts it and counts the bookings as they land.
  * Roles only, never company names: the data is illustrative and the caption
  * says so.
+ *
+ * Holiday season (see lib/holiday-season.js): the board shows the first week
+ * of January, fairy lights are strung over the week as the line passes, and
+ * once the contract is signed the pen writes "Bonnes fêtes". Same layout, so
+ * switching the season on or off never moves anything.
  */
 // Where each meeting sits in the week; its labels come from COPY (same order).
 const MEETING_SLOTS = [
@@ -48,6 +55,8 @@ const COPY = {
     signed: "Signé · ",
     friday: "Ven.",
     caption: "Données d'illustration",
+    holidayDays: ["Lun 4", "Mar 5", "Mer 6", "Jeu 7", "Ven 8"],
+    holidayBooked: "rendez-vous qualifiés planifiés pour la rentrée",
   },
   en: {
     days: ["Mon", "Tue", "Wed", "Thu", "Fri"],
@@ -67,6 +76,8 @@ const COPY = {
     signed: "Signed · ",
     friday: "Fri.",
     caption: "Illustrative data",
+    holidayDays: ["Mon 4", "Tue 5", "Wed 6", "Thu 7", "Fri 8"],
+    holidayBooked: "qualified meetings set for January",
   },
 };
 
@@ -90,10 +101,62 @@ const FLOURISH = "M12 38 C45 33 90 33 132 30";
 const SIGN_DELAY_MS = 350; // after the sweep, the check lands first
 const SIGN_MS = 1100;
 const FLOURISH_MS = 260;
+const GREET_DELAY_MS = 250; // after the underline, the pen lifts and moves on
+const GREET_MS = 1800;
 
-export default function AgendaField() {
-  const t = pick(COPY, useLocale());
-  const DAYS = t.days;
+// Fairy lights: the wire sags once per day (viewBox 0 0 100 16, y in px) and
+// each bulb hangs where the curve passes, lit when the "now" line reaches it.
+const GARLAND_SAG = 7;
+const GARLAND_WIRE =
+  "M0 0 " +
+  Array.from({ length: DAY_COUNT }, (_, i) => {
+    const w = 100 / DAY_COUNT;
+    return `Q${(i + 0.5) * w} ${2 * GARLAND_SAG} ${(i + 1) * w} 0`;
+  }).join(" ");
+const GARLAND_BULBS = Array.from({ length: DAY_COUNT }, (_, day) =>
+  [0.22, 0.5, 0.78].map((t) => ({
+    x: (day + t) / DAY_COUNT,
+    y: 4 * GARLAND_SAG * t * (1 - t),
+  })),
+).flat();
+
+// Reveals a path along its real length while the nib rides its tip.
+function penWrite(path, nib, { duration, delay, easing }) {
+  const len = path.getTotalLength();
+  const stroke = path.animate(
+    [
+      { strokeDasharray: `${len} ${len}`, strokeDashoffset: len },
+      { strokeDasharray: `${len} ${len}`, strokeDashoffset: 0 },
+    ],
+    { duration, delay, easing, fill: "both" },
+  );
+  let frame;
+  const follow = () => {
+    const p = stroke.effect.getComputedTiming().progress;
+    const writing = p !== null && p > 0 && p < 1;
+    if (writing) {
+      const pt = path.getPointAtLength(p * len);
+      nib.setAttribute("transform", `translate(${pt.x} ${pt.y})`);
+    }
+    nib.style.opacity = writing ? "1" : "0";
+    frame = requestAnimationFrame(follow);
+  };
+  frame = requestAnimationFrame(follow);
+  return {
+    stroke,
+    stop() {
+      cancelAnimationFrame(frame);
+      nib.style.opacity = "0";
+    },
+  };
+}
+
+export default function AgendaField({ festive: festiveFromServer = false }) {
+  const locale = useLocale();
+  const t = pick(COPY, locale);
+  const festive = useHolidaySeason(festiveFromServer);
+  const greeting = pick(GREETINGS, locale);
+  const DAYS = festive ? t.holidayDays : t.days;
   const SLOTS = t.slots;
   const MEETINGS = MEETING_SLOTS.map((m, i) => ({ ...t.roles[i], ...m }));
   // The meeting that ends in a signed contract.
@@ -102,6 +165,8 @@ export default function AgendaField() {
   const signRef = useRef(null);
   const flourishRef = useRef(null);
   const nibRef = useRef(null);
+  const greetRef = useRef(null);
+  const greetNibRef = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.3 });
   const reduceMotion = useSafeReducedMotion();
   const [count, setCount] = useState(0);
@@ -134,32 +199,26 @@ export default function AgendaField() {
       setInk("signed");
       return;
     }
-    const reveal = (path, duration, delay, easing) => {
-      const len = path.getTotalLength();
-      return path.animate(
-        [
-          { strokeDasharray: `${len} ${len}`, strokeDashoffset: len },
-          { strokeDasharray: `${len} ${len}`, strokeDashoffset: 0 },
-        ],
-        { duration, delay, easing, fill: "both" },
-      );
-    };
-    const len = sign.getTotalLength();
-    const stroke = reveal(sign, SIGN_MS, SIGN_DELAY_MS, "cubic-bezier(0.65, 0, 0.35, 1)");
-    const underline = reveal(flourish, FLOURISH_MS, SIGN_DELAY_MS + SIGN_MS - 60, "cubic-bezier(0.23, 1, 0.32, 1)");
-
-    let frame;
-    const follow = () => {
-      const p = stroke.effect.getComputedTiming().progress;
-      const writing = p !== null && p > 0 && p < 1;
-      if (writing) {
-        const pt = sign.getPointAtLength(p * len);
-        nib.setAttribute("transform", `translate(${pt.x} ${pt.y})`);
-      }
-      nib.style.opacity = writing ? "1" : "0";
-      frame = requestAnimationFrame(follow);
-    };
-    frame = requestAnimationFrame(follow);
+    const pen = penWrite(sign, nib, {
+      duration: SIGN_MS,
+      delay: SIGN_DELAY_MS,
+      easing: "cubic-bezier(0.65, 0, 0.35, 1)",
+    });
+    const stroke = pen.stroke;
+    // The underline is struck without the pen.
+    const flen = flourish.getTotalLength();
+    const underline = flourish.animate(
+      [
+        { strokeDasharray: `${flen} ${flen}`, strokeDashoffset: flen },
+        { strokeDasharray: `${flen} ${flen}`, strokeDashoffset: 0 },
+      ],
+      {
+        duration: FLOURISH_MS,
+        delay: SIGN_DELAY_MS + SIGN_MS - 60,
+        easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+        fill: "both",
+      },
+    );
 
     let cancelled = false;
     Promise.all([stroke.finished, underline.finished])
@@ -167,16 +226,70 @@ export default function AgendaField() {
       .catch(() => {});
     return () => {
       cancelled = true;
-      cancelAnimationFrame(frame);
-      nib.style.opacity = "0";
+      pen.stop();
       // Once signed, dropping the animations leaves the full stroke in place.
       stroke.cancel();
       underline.cancel();
     };
   }, [ink]);
 
+  // Holiday season: once the contract is signed, the pen writes the greeting.
+  const greetShown = festive && (reduceMotion || (play && ink === "signed"));
+  useLayoutEffect(() => {
+    if (!festive || !play || ink !== "signed") return;
+    const path = greetRef.current;
+    const nib = greetNibRef.current;
+    if (!path || !nib || !path.animate) return;
+    const pen = penWrite(path, nib, {
+      duration: GREET_MS,
+      delay: GREET_DELAY_MS,
+      easing: "cubic-bezier(0.45, 0, 0.55, 1)",
+    });
+    pen.stroke.finished.then(pen.stop).catch(() => {});
+    return () => {
+      pen.stop();
+      pen.stroke.cancel();
+    };
+  }, [festive, play, ink]);
+
   return (
-    <figure ref={ref} className={`w-full ${play ? "agenda-play" : ""}`} style={TIMELINE}>
+    <figure ref={ref} className={`relative w-full ${play ? "agenda-play" : ""}`} style={TIMELINE}>
+      {/* Holiday season: fairy lights strung over the five days. Rendered
+          once the timeline runs, so the static HTML never flashes them lit. */}
+      {festive && shown && (
+        <div
+          className="garland pointer-events-none absolute right-0 top-[-1.15rem] h-4"
+          style={{ left: "calc(2.6rem + 0.5rem)" }}
+          aria-hidden="true"
+        >
+          <svg
+            viewBox="0 0 100 16"
+            preserveAspectRatio="none"
+            className="garland-wire absolute inset-0 h-full w-full overflow-visible"
+          >
+            <path
+              d={GARLAND_WIRE}
+              fill="none"
+              stroke="#F7FAF8"
+              strokeOpacity="0.28"
+              strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+          {GARLAND_BULBS.map((b, i) => (
+            <span
+              key={i}
+              className="garland-bulb"
+              style={{
+                left: `${b.x * 100}%`,
+                top: `${b.y}px`,
+                "--at": `${Math.round(START_MS + b.x * SWEEP_MS)}ms`,
+                "--tw": `${((i * 7) % 11) * 230}ms`,
+              }}
+            />
+          ))}
+        </div>
+      )}
       <div className="agenda-field relative">
         <div
           className="grid gap-1.5 sm:gap-2"
@@ -277,7 +390,7 @@ export default function AgendaField() {
             </span>
           </span>
           <span className="max-w-[12rem] text-sm leading-snug text-[#CFDDD7]">
-            {t.booked}
+            {festive ? t.holidayBooked : t.booked}
           </span>
         </div>
 
@@ -319,7 +432,32 @@ export default function AgendaField() {
           </div>
         </div>
       </div>
-      <figcaption className="mt-3 text-right text-xs text-[#B9CBC4]">
+      <figcaption className="relative mt-3 text-right text-xs text-[#B9CBC4]">
+        {/* Holiday season: the pen moves on and writes the greeting under the
+            count. Absolute (it hangs below the figure), so switching the season
+            never changes the layout. */}
+        {festive && (
+          <svg
+            viewBox={greeting.viewBox}
+            className={`absolute left-0 top-1.5 h-7 w-auto overflow-visible text-[#F7FAF8] sm:h-8 ${greetShown ? "" : "opacity-0"}`}
+            role="img"
+            aria-label={greeting.text}
+          >
+            <path
+              ref={greetRef}
+              d={greeting.d}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <g ref={greetNibRef} style={{ opacity: 0 }}>
+              <circle r="11" fill="currentColor" opacity="0.18" />
+              <circle r="4.2" fill="currentColor" />
+            </g>
+          </svg>
+        )}
         {t.caption}
       </figcaption>
     </figure>

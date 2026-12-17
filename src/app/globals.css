@@ -1418,6 +1418,62 @@
   }
 }
 
+/* Holiday season (temporary, see lib/holiday-season.js): fairy lights strung
+   over the week. Warm white, never lime (lime only means "booked"). The wire
+   is unrolled by the "now" line and each bulb lights as the line reaches it,
+   then twinkles softly. Without .agenda-play the lights simply sit lit. */
+.garland-bulb {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: #f7faf8;
+}
+.garland-bulb::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 250, 248, 0.5), rgba(247, 250, 248, 0) 70%);
+}
+.agenda-play .garland-wire {
+  animation: garland-unroll var(--sweep) linear var(--start) both;
+}
+@keyframes garland-unroll {
+  from {
+    clip-path: inset(-4px 100% -4px 0);
+  }
+  to {
+    clip-path: inset(-4px 0 -4px 0);
+  }
+}
+.agenda-play .garland-bulb {
+  animation: garland-on 0.5s var(--ease-out-strong) var(--at) both;
+}
+@keyframes garland-on {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+  100% {
+    transform: none;
+  }
+}
+.agenda-play .garland-bulb::after {
+  animation: garland-twinkle 2.6s ease-in-out calc(var(--end) + var(--tw)) infinite;
+}
+@keyframes garland-twinkle {
+  50% {
+    opacity: 0.2;
+  }
+}
+
 .count-roll {
   animation: count-roll 0.45s var(--ease-premium) both;
 }

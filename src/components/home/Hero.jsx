@@ -45,7 +45,9 @@ const GRID_STYLE = {
   backgroundSize: "calc(100% / 12) 88px",
 };
 
-export default function Hero() {
+// `festive`: holiday season, decided by the page on the server (see
+// lib/holiday-season.js). Only the agenda changes; the copy and h1 do not.
+export default function Hero({ festive = false }) {
   const { openBooking } = useBooking();
   const locale = useLocale();
   const t = pick(COPY, locale);
@@ -146,7 +148,7 @@ export default function Hero() {
           </motion.div>
 
           <div className="hero-focus min-w-0" style={{ "--rise-delay": "200ms" }}>
-            <AgendaField />
+            <AgendaField festive={festive} />
           </div>
         </div>
       </div>
