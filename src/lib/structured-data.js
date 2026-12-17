@@ -22,7 +22,7 @@ const LOGO = {
 };
 
 const LINKEDIN_URL = "https://www.linkedin.com/company/suzali-conseil";
-const TELEPHONE = "+33643638110";
+const TELEPHONE = "+33451422203";
 const EMAIL = "contact@suzaliconseil.com";
 
 // Siège social (mentions légales). Aucune agence locale n'est revendiquée.
@@ -35,7 +35,7 @@ const ADDRESS = {
   addressCountry: "FR",
 };
 
-const AREA_SERVED = { "@type": "Country", name: "France" };
+const AREA_SERVED = ["France", "Suisse", "Belgique", "Madagascar"].map((name) => ({ "@type": "Country", name }));
 
 export function organizationSchema() {
   return {

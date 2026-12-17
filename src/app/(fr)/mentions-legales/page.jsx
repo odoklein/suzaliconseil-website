@@ -69,10 +69,10 @@ const sections = [
           <li>
             <strong>Téléphone :</strong>{" "}
             <a
-              href="tel:+33643638110"
+              href="tel:+33451422203"
               className="font-medium text-[#0D332B] underline decoration-[#B0FF5B] decoration-2 underline-offset-4 transition-colors duration-300 hover:decoration-[#0D332B]"
             >
-              +33 6 43 63 81 10
+              +33 4 51 42 22 03
             </a>
           </li>
         </ul>
