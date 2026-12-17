@@ -641,3 +641,15 @@ PR #54 (squash `a9a2d1e`), live about 7 minutes after merge. French pages moved 
 Production checked (12:5x UTC): `/`, `/services/teleprospection-b2b`, `/offres`, `/contact`, `/actualites`, one article, `/mentions-legales`, `/carrieres`, `/sitemap.xml`, `/robots.txt` 200; French pages `lang="fr"`, same title and canonical, hreflang fr/en/x-default; `/carriers` still 308 → `/carrieres`; `/nope` and `/en/xyz` 404. `scripts/i18n-check-en.mjs` against production: 26 English pages and 4 unknown English URLs OK, 12 article links found in the live sitemap.
 
 **To do by hand:** resubmit `sitemap.xml` and request indexing of `/en` (then the main English service pages) in Search Console; a fluent reader reviews the English text (`seo-reports/i18n/en-copy.md`); owner decisions listed in the PR #54 report (translated Google reviews, translated offer names). **Open:** the careers team email does not escape form values (predates this work).
+
+## GTM: Google Tag Manager on public pages (2026-12-17), branch `seo/gtm-tag`
+
+- Added container `GTM-5VMHTCD7` through `src/components/analytics/GoogleTagManager.jsx`, rendered in `RootDocument.jsx` (FR and EN). Skipped on `/admin` and `/portal`.
+- Added a `gtm.start` push to the pasted snippet so Page View triggers fire.
+
+**Merged:** 2026-12-17, PR #56. Production checked: `gtm.js?id=GTM-5VMHTCD7` present in the HTML of `/`.
+
+**Left for the team to do by hand**
+- Configure GA4 inside the GTM container and publish it.
+- Cookie consent: no banner exists. Decide before enabling GA4 or ad pixels (RGPD).
+- Optional: add the `<noscript>` GTM iframe.
