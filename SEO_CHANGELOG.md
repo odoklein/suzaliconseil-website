@@ -676,3 +676,11 @@ Merged 15:42 UTC, live on production at 16:03 UTC (Dokploy, about 21 minutes).
 - After 4 January: remove the holiday code (inert by then) in a small cleanup PR.
 - Before 1 January: fix the footer year (`Footer.jsx`, `new Date().getFullYear()` in a client component), which will cause a React hydration error on every page from 1 January until the next deploy. Also pre-existing: hydration error with reduced motion in `ProblemSolution.jsx` (framer `useReducedMotion`).
 - Live site: the chat bubble opens over the signature corner of the hero.
+
+## Christmas overlay + reindeer + cursive greeting (2026-12-17), PR #62
+
+- What: navbar garland, snow on the home hero, small hat on the logo (all switch off on 2 Jan 2027); animated reindeer on the hero calendar (once per session); the green signature writes "Bonnes fêtes" / "Happy holidays" in cursive during the holiday season (until 4 Jan).
+- Files: `src/components/seasonal/Christmas.jsx`, `christmas.css`, `Reindeer.jsx`, `src/components/layout/Navbar.jsx`, `src/components/home/Hero.jsx`, `src/components/home/AgendaField.jsx`.
+- Production check: `https://suzaliconseil.com/` → 200, garland, hat and snow visible; reindeer code shipped in the bundle.
+- No SEO impact: client-only decoration, aria-hidden, reduced motion respected.
+- Manual action: none. Optional cleanup in January (remove `src/components/seasonal/`).
