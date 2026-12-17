@@ -661,3 +661,18 @@ Production checked (12:5x UTC): `/`, `/services/teleprospection-b2b`, `/offres`,
 - Files: `src/lib/structured-data.js`, `src/app/(fr)/mentions-legales/page.jsx`.
 - Verified in production: `/` 200, JSON-LD `"telephone":"+33451422203"`, `/mentions-legales` `tel:+33451422203`.
 - Manual, team: PagesJaunes still shows 07 57 90 24 79, change it to 04 51 42 22 03; Google Business Profile: name "Suzali Conseil", category, description (see `seo-reports/fiche-entreprise-standard.md`).
+
+## Holiday hero, private names, no caption (2026-12-17), PR #60, branch `seo/hero-noel`
+
+Merged 15:42 UTC, live on production at 16:03 UTC (Dokploy, about 21 minutes).
+
+- **Holiday season, 17 Dec 2026 → 4 Jan 2027 included (Paris time), homepage hero only, FR and EN:** agenda showing the first week of January (Lun 4 → Ven 8), counter « rendez-vous qualifiés planifiés pour la rentrée » / "qualified meetings set for January", white and red fairy lights over the week, a red ribbon and bow on each booked meeting, and « Bonnes fêtes » / "Happy holidays" written by the pen after the signature. The browser re-checks the date, so it switches off by itself on 5 January (the page is prerendered at build time). H1, title, description, canonical and JSON-LD unchanged.
+- **All year:** a prospect name on each booked card, blurred under grain (placeholder letters, not real people, not page text); caption « Données d'illustration » / "Illustrative data" removed (owner's decision, DESIGN.md updated); booking count no longer squeezed on phones.
+- Files: `src/components/home/AgendaField.jsx`, `Hero.jsx`, `holiday-greeting.js`, `src/lib/holiday-season.js` (+ test), `src/lib/useHolidaySeason.js`, `src/app/globals.css`, both homepage `page.jsx`, `DESIGN.md`.
+- Verified in production: `/`, `/en`, `/mentions-legales`, `/sitemap.xml`, `/robots.txt` 200; `/` and `/en` same title, canonical and single H1; holiday copy present on both; caption gone; Playwright on `/`: 15 lights, 8 ribbons, 8 blurred names, greeting written, no JS error.
+- `SEO_AUDIT.md` corrected: production is deployed by Dokploy from `main`, Cloudflare is only the DNS/proxy in front.
+
+**To do**
+- After 4 January: remove the holiday code (inert by then) in a small cleanup PR.
+- Before 1 January: fix the footer year (`Footer.jsx`, `new Date().getFullYear()` in a client component), which will cause a React hydration error on every page from 1 January until the next deploy. Also pre-existing: hydration error with reduced motion in `ProblemSolution.jsx` (framer `useReducedMotion`).
+- Live site: the chat bubble opens over the signature corner of the hero.

@@ -11,9 +11,9 @@ Audited on 2026-10-16 against `origin/main` @ `ebe7bfe`, plus a read-only crawl 
 | Framework | Next.js **16.2.12**, App Router, React 19, JS/JSX (not TS) in `src/` |
 | Rendering | Server components. Service pages are static/ISR (fast TTFB). `/actualites/[slug]` uses `generateStaticParams` (prerendered at build) plus on-demand for new posts. Titles, meta, canonical and the page-level JSON-LD are in the server HTML. |
 | Data | Neon Postgres via Drizzle (`src/db/schema.js`, table `posts`). Service pages are code, not DB. |
-| Hosting | **Cloudflare Workers** via OpenNext (`wrangler.jsonc`, `worker.ts`). `nixpacks.toml` is a leftover from another host. Cron `0 8 * * 1,3,5` triggers `/api/cron/generate-article`. |
+| Hosting | **Corrected 2026-12-17 (owner):** deployed by **Dokploy** from `main` (a merge on `main` triggers the build, about 7 to 21 minutes to go live). Cloudflare only sits in front as DNS/proxy (`server: cloudflare`, `cf-cache-status: DYNAMIC`, it does not cache the HTML). The OpenNext/Wrangler files (`wrangler.jsonc`, `worker.ts`, `cf:*` scripts) are not the production path. Cron `0 8 * * 1,3,5` triggers `/api/cron/generate-article`. |
 | Content | Articles are **AI-generated** (Mistral, `src/lib/ai-writer.js`) and published by cron, 3 per week, or created in `/admin`. |
-| CI | None (no GitHub Actions). Deploys are not driven by this repo's pushes as far as I can see. |
+| CI | None (no GitHub Actions). Deploys: Dokploy, on every merge to `main` (see Hosting). |
 
 ## 2. Where the `-mug26uk3` slug suffix comes from
 
