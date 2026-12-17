@@ -3,40 +3,73 @@
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "../../../kit";
 import MagneticButton from "../../../ui/MagneticButton";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { pick } from "@/lib/i18n/pick";
+import { localizedPath } from "@/lib/i18n/routes";
 
-const proofs = [
-  { title: "Core Web Vitals", desc: "Travaillés dès la maquette" },
-  { title: "SEO Natif", desc: "Structure Opti." },
-  { title: "Mobile First", desc: "UX Responsive" },
-];
+const COPY = {
+  fr: {
+    proofs: [
+      { title: "Core Web Vitals", desc: "Travaillés dès la maquette" },
+      { title: "SEO Natif", desc: "Structure Opti." },
+      { title: "Mobile First", desc: "UX Responsive" },
+    ],
+    title: "Création de sites web et e-commerce B2B",
+    crumbs: ["Services", "Digital", "Sites web et e-commerce"],
+    intro: (
+      <p>
+        Des expériences digitales d&apos;exception, conçues pour dominer
+        Google et convertir vos visiteurs.
+        <strong> Next.js, Shopify, React.</strong> Sans compromis sur le
+        design ni la vitesse.
+      </p>
+    ),
+    price: "Calculer le prix de mon site",
+    work: "Voir nos réalisations",
+  },
+  en: {
+    proofs: [
+      { title: "Core Web Vitals", desc: "Worked on from the mockup" },
+      { title: "Native SEO", desc: "Optimized structure" },
+      { title: "Mobile First", desc: "Responsive UX" },
+    ],
+    title: "B2B website and e-commerce development",
+    crumbs: ["Services", "Digital", "Websites and e-commerce"],
+    intro: (
+      <p>
+        Exceptional digital experiences, designed to dominate
+        Google and convert your visitors.
+        <strong> Next.js, Shopify, React.</strong> No compromise on
+        design or speed.
+      </p>
+    ),
+    price: "Estimate the cost of my website",
+    work: "See our work",
+  },
+};
 
 export default function SitesWebHero() {
+  const locale = useLocale();
+  const t = pick(COPY, locale);
   return (
     <PageHero
-      title="Création de sites web et e-commerce B2B"
+      title={t.title}
       breadcrumbs={[
-        { label: "Services", href: "/services" },
-        { label: "Digital", href: "/services/digital" },
-        { label: "Sites web et e-commerce", href: "/services/digital/sites-web-ecommerce" },
+        { label: t.crumbs[0], href: localizedPath("/services", locale) },
+        { label: t.crumbs[1], href: localizedPath("/services/digital", locale) },
+        { label: t.crumbs[2], href: localizedPath("/services/digital/sites-web-ecommerce", locale) },
       ]}
-      intro={
-        <p>
-          Des expériences digitales d&apos;exception, conçues pour dominer
-          Google et convertir vos visiteurs.
-          <strong> Next.js, Shopify, React.</strong> Sans compromis sur le
-          design ni la vitesse.
-        </p>
-      }
+      intro={t.intro}
       actions={
         <>
-          <MagneticButton href="/contact" variant="primary" className="w-full sm:w-auto">
+          <MagneticButton href={localizedPath("/contact", locale)} variant="primary" className="w-full sm:w-auto">
             <span className="inline-flex items-center gap-2 whitespace-nowrap">
-              Calculer le prix de mon site
+              {t.price}
               <ArrowRight size={18} aria-hidden="true" />
             </span>
           </MagneticButton>
           <MagneticButton href="#portfolio" variant="outline-light" className="w-full sm:w-auto">
-            Voir nos réalisations
+            {t.work}
           </MagneticButton>
         </>
       }
@@ -45,7 +78,7 @@ export default function SitesWebHero() {
         className="hero-focus mt-12 grid max-w-[40rem] border-t border-white/12 sm:grid-cols-3"
         style={{ "--rise-delay": "620ms" }}
       >
-        {proofs.map((item) => (
+        {t.proofs.map((item) => (
           <li key={item.title} className="border-b border-white/12 py-4 pr-4 sm:border-b-0 sm:py-5">
             <span className="block text-base font-semibold tracking-[-0.02em] text-[#F7FAF8]">
               {item.title}

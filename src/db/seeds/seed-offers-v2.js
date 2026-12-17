@@ -3,7 +3,7 @@ dotenv.config({ path: ".env.local" });
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { pgTable, uuid, text, timestamp } from "drizzle-orm/pg-core";
-import { OFFER_CATEGORIES } from "../../lib/offers-catalog.js";
+import { OFFER_CATEGORIES, STARTER_OFFER } from "../../lib/offers-catalog.js";
 
 const offers = pgTable("offers", {
   id: uuid("id").defaultRandom().primaryKey(),
@@ -20,7 +20,10 @@ const leads = pgTable("leads", {
   offerId: uuid("offer_id"),
 });
 
-const allOffers = OFFER_CATEGORIES.flatMap((category) =>
+const allOffers = [
+  { id: "contact", sections: [{ offers: [STARTER_OFFER] }] },
+  ...OFFER_CATEGORIES,
+].flatMap((category) =>
   category.sections.flatMap((section) =>
     section.offers.map((offer) => ({
       category: category.id,

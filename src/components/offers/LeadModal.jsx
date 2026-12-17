@@ -7,18 +7,111 @@ import { motion, AnimatePresence } from "framer-motion";
 import { submitLead } from "../../actions/submitLead";
 import { startSmoothScroll, stopSmoothScroll } from "../../lib/smooth-scroll";
 import useSafeReducedMotion from "../../lib/useSafeReducedMotion";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { pick } from "@/lib/i18n/pick";
 
 const FIELD =
   "w-full rounded-[12px] border border-[#0D332B]/16 bg-[#F6F7F4] px-4 py-3 text-[15px] text-[#0D332B] outline-none transition-[border-color,background-color,box-shadow] duration-300 placeholder:text-[#4E605B]/80 hover:border-[#0D332B]/30 focus:border-[#0D332B] focus:bg-white focus:ring-4 focus:ring-[#B0FF5B]/40";
 const LABEL = "mb-2 block text-sm font-semibold text-[#0D332B]";
 const EASE = [0.16, 1, 0.3, 1];
 
+// The email to the team and the summary sent to the visitor stay in French.
+const COPY = {
+  fr: {
+    unknownError: "Une erreur inconnue est survenue.",
+    sentTitle: "Demande envoyée !",
+    title: "Intéressé ?",
+    chosen: (name) => (
+      <>
+        Vous avez choisi l&apos;offre{" "}
+        <span className="font-semibold text-[#0D332B]">{name}</span>
+      </>
+    ),
+    close: "Fermer",
+    thanks: "Merci de votre intérêt !",
+    received: (name, confirmationSent) => (
+      <>
+        Nous avons bien reçu votre demande pour l&apos;offre{" "}
+        <strong className="font-semibold text-[#0D332B]">{name}</strong>.{" "}
+        {confirmationSent
+          ? "Un récapitulatif de votre demande vient de vous être envoyé par email. "
+          : ""}
+        Notre équipe vous recontactera très rapidement.
+      </>
+    ),
+    honeypot: "Ne pas remplir",
+    fullName: "Nom complet *",
+    fullNamePlaceholder: "Jean Dupont",
+    phone: "Téléphone",
+    phonePlaceholder: "06 12 34 56 78",
+    email: "Email professionnel *",
+    emailPlaceholder: "jean@entreprise.com",
+    company: "Société",
+    companyPlaceholder: "Votre société",
+    message: "Message (optionnel)",
+    messagePlaceholder: "Précisez votre besoin...",
+    sending: "Envoi...",
+    submit: "Envoyer la demande",
+    consent: (
+      <>
+        En cliquant sur envoyer, vous acceptez d&apos;être
+        recontacté par nos équipes. Vous recevrez un récapitulatif par email.
+      </>
+    ),
+  },
+  en: {
+    unknownError: "An unknown error occurred.",
+    sentTitle: "Request sent!",
+    title: "Interested?",
+    chosen: (name) => (
+      <>
+        You have chosen the{" "}
+        <span className="font-semibold text-[#0D332B]">{name}</span> offer
+      </>
+    ),
+    close: "Close",
+    thanks: "Thank you for your interest!",
+    received: (name, confirmationSent) => (
+      <>
+        We have received your request for the{" "}
+        <strong className="font-semibold text-[#0D332B]">{name}</strong> offer.{" "}
+        {confirmationSent
+          ? "A summary of your request has just been sent to you by email (in French). "
+          : ""}
+        Our team will get back to you very shortly.
+      </>
+    ),
+    honeypot: "Leave empty",
+    fullName: "Full name *",
+    fullNamePlaceholder: "John Smith",
+    phone: "Phone",
+    phonePlaceholder: "+33 6 12 34 56 78",
+    email: "Business email *",
+    emailPlaceholder: "john@company.com",
+    company: "Company",
+    companyPlaceholder: "Your company",
+    message: "Message (optional)",
+    messagePlaceholder: "Tell us about your needs...",
+    sending: "Sending...",
+    submit: "Send request",
+    consent: (
+      <>
+        By clicking send, you agree to be contacted by our team. You will
+        receive a summary by email (in French).
+      </>
+    ),
+  },
+};
+
 export default function LeadModal({ offer, isOpen, onClose }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [confirmationSent, setConfirmationSent] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [mounted, setMounted] = useState(false);
   const reduceMotion = useSafeReducedMotion();
+  const locale = useLocale();
+  const t = pick(COPY, locale);
 
   useEffect(() => {
     setTimeout(() => {
@@ -50,17 +143,21 @@ export default function LeadModal({ offer, isOpen, onClose }) {
     const formData = new FormData(e.target);
     formData.append("offerId", offer.id || "");
     formData.append("offerName", offer.name || "");
+    formData.append("locale", locale);
+    // Estimation : plusieurs offres, relues côté serveur pour l'email récapitulatif.
+    if (offer.offerIds?.length) formData.append("offerIds", offer.offerIds.join(","));
 
     const result = await submitLead(formData);
 
     if (result.success) {
       setIsSuccess(true);
+      setConfirmationSent(Boolean(result.confirmationSent));
       setTimeout(() => {
         onClose();
         setIsSuccess(false); // Reset for next time
-      }, 3000);
+      }, 6000);
     } else {
-      setErrorMessage(result.error || "Une erreur inconnue est survenue.");
+      setErrorMessage(result.error || t.unknownError);
     }
     setIsSubmitting(false);
   };
@@ -100,19 +197,18 @@ export default function LeadModal({ offer, isOpen, onClose }) {
                     id="lead-modal-title"
                     className="font-heading text-[1.6rem] font-semibold leading-tight tracking-[-0.035em] md:text-[1.8rem]"
                   >
-                    {isSuccess ? "Demande envoyée !" : "Intéressé ?"}
+                    {isSuccess ? t.sentTitle : t.title}
                   </h3>
                   {!isSuccess && (
                     <p className="mt-1.5 text-[15px] leading-relaxed text-[#4E605B]">
-                      Vous avez choisi l&apos;offre{" "}
-                      <span className="font-semibold text-[#0D332B]">{offer.name}</span>
+                      {t.chosen(offer.name)}
                     </p>
                   )}
                 </div>
                 <button
                   type="button"
                   onClick={onClose}
-                  aria-label="Fermer"
+                  aria-label={t.close}
                   className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0D332B]/16 text-[#0D332B] transition-colors hover:border-[#0D332B]/40 hover:bg-[#F6F7F4]"
                 >
                   <X size={18} />
@@ -127,12 +223,10 @@ export default function LeadModal({ offer, isOpen, onClose }) {
                       <CheckCircle size={30} className="text-[#0D332B]" />
                     </div>
                     <p className="mb-2 font-heading text-xl font-semibold tracking-[-0.03em] md:text-2xl">
-                      Merci de votre intérêt !
+                      {t.thanks}
                     </p>
                     <p className="mx-auto max-w-xs text-[15px] leading-relaxed text-[#4E605B]">
-                      Nous avons bien reçu votre demande pour l&apos;offre{" "}
-                      <strong className="font-semibold text-[#0D332B]">{offer.name}</strong>. Notre équipe vous
-                      recontactera très rapidement.
+                      {t.received(offer.name, confirmationSent)}
                     </p>
                   </div>
                 ) : (
@@ -147,10 +241,16 @@ export default function LeadModal({ offer, isOpen, onClose }) {
                       </div>
                     )}
 
+                    {/* Champ piège pour les robots, invisible pour les visiteurs. */}
+                    <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                      <label htmlFor="lead-website">{t.honeypot}</label>
+                      <input id="lead-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                    </div>
+
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                       <div>
                         <label htmlFor="lead-fullName" className={LABEL}>
-                          Nom complet *
+                          {t.fullName}
                         </label>
                         <input
                           id="lead-fullName"
@@ -158,20 +258,20 @@ export default function LeadModal({ offer, isOpen, onClose }) {
                           type="text"
                           required
                           autoComplete="name"
-                          placeholder="Jean Dupont"
+                          placeholder={t.fullNamePlaceholder}
                           className={FIELD}
                         />
                       </div>
                       <div>
                         <label htmlFor="lead-phone" className={LABEL}>
-                          Téléphone
+                          {t.phone}
                         </label>
                         <input
                           id="lead-phone"
                           name="phone"
                           type="tel"
                           autoComplete="tel"
-                          placeholder="06 12 34 56 78"
+                          placeholder={t.phonePlaceholder}
                           className={FIELD}
                         />
                       </div>
@@ -179,7 +279,7 @@ export default function LeadModal({ offer, isOpen, onClose }) {
 
                     <div>
                       <label htmlFor="lead-email" className={LABEL}>
-                        Email professionnel *
+                        {t.email}
                       </label>
                       <input
                         id="lead-email"
@@ -187,34 +287,34 @@ export default function LeadModal({ offer, isOpen, onClose }) {
                         type="email"
                         required
                         autoComplete="email"
-                        placeholder="jean@entreprise.com"
+                        placeholder={t.emailPlaceholder}
                         className={FIELD}
                       />
                     </div>
 
                     <div>
                       <label htmlFor="lead-companyName" className={LABEL}>
-                        Société
+                        {t.company}
                       </label>
                       <input
                         id="lead-companyName"
                         name="companyName"
                         type="text"
                         autoComplete="organization"
-                        placeholder="Votre société"
+                        placeholder={t.companyPlaceholder}
                         className={FIELD}
                       />
                     </div>
 
                     <div>
                       <label htmlFor="lead-message" className={LABEL}>
-                        Message (optionnel)
+                        {t.message}
                       </label>
                       <textarea
                         id="lead-message"
                         name="message"
                         rows={2}
-                        placeholder="Précisez votre besoin..."
+                        placeholder={t.messagePlaceholder}
                         className={`${FIELD} resize-none`}
                       />
                     </div>
@@ -227,16 +327,15 @@ export default function LeadModal({ offer, isOpen, onClose }) {
                       {isSubmitting ? (
                         <>
                           <Loader2 size={18} className="animate-spin" aria-hidden="true" />
-                          Envoi...
+                          {t.sending}
                         </>
                       ) : (
-                        "Envoyer la demande"
+                        t.submit
                       )}
                     </button>
 
                     <p className="text-center text-xs leading-relaxed text-[#4E605B]">
-                      En cliquant sur envoyer, vous acceptez d&apos;être
-                      recontacté par nos équipes.
+                      {t.consent}
                     </p>
                   </form>
                 )}

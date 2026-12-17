@@ -9,7 +9,7 @@ import { db } from "./db.js";
  * docs/article-attempts-table.sql (ou scripts/migrate-attempts-table.mjs).
  *
  * Si la table n'existe pas encore, le store LÈVE AttemptsTableMissingError : la route
- * répond 503 et n'appelle JAMAIS Mistral. Pas de repli en mémoire : un plafond qui se
+ * répond 503 et n'appelle JAMAIS OpenAI. Pas de repli en mémoire : un plafond qui se
  * remet à zéro à chaque redémarrage n'en est pas un, et « échouer proprement » est
  * plus sûr que « continuer sans garde-fou ». Toute autre erreur de base remonte telle
  * quelle (même effet : pas d'appel au modèle).

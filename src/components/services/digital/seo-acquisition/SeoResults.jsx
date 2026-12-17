@@ -1,25 +1,40 @@
 import { Reveal, SectionHead } from "../../../kit";
+import { pick } from "@/lib/i18n/pick";
 
 // What we report on with the client, not outcomes we promise.
-const RESULTS = [
-  { value: "Positions", label: "Vos mots-clés stratégiques", sub: "(Suivi de positionnement)" },
-  { value: "CPL", label: "Coût par lead", sub: "(Campagnes Ads)" },
-  { value: "Leads", label: "Demandes entrantes", sub: "(Formulaires et appels)" },
-];
+const COPY = {
+  fr: {
+    results: [
+      { value: "Positions", label: "Vos mots-clés stratégiques", sub: "(Suivi de positionnement)" },
+      { value: "CPL", label: "Coût par lead", sub: "(Campagnes Ads)" },
+      { value: "Leads", label: "Demandes entrantes", sub: "(Formulaires et appels)" },
+    ],
+    title: "Nous ne vendons pas des clics, nous vendons du Chiffre d'Affaires",
+  },
+  en: {
+    results: [
+      { value: "Rankings", label: "Your strategic keywords", sub: "(Rank tracking)" },
+      { value: "CPL", label: "Cost per lead", sub: "(Ads campaigns)" },
+      { value: "Leads", label: "Inbound requests", sub: "(Forms and calls)" },
+    ],
+    title: "We don't sell clicks, we sell Revenue",
+  },
+};
 
 /* What we measure, as a hairline ledger of figures, ink on the light ground. */
-export default function SeoResults() {
+export default function SeoResults({ locale = "fr" }) {
+  const t = pick(COPY, locale);
   return (
     <section className="border-t border-[#0D332B]/10 bg-[#FCFDFC] py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHead
           size="md"
           className="max-w-4xl"
-          title="Nous ne vendons pas des clics, nous vendons du Chiffre d'Affaires"
+          title={t.title}
         />
 
         <ul className="mt-16 grid border-t border-[#0D332B]/14 md:mt-20 md:grid-cols-3">
-          {RESULTS.map((item, i) => (
+          {t.results.map((item, i) => (
             <Reveal
               as="li"
               key={item.label}

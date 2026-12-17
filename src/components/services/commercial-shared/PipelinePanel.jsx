@@ -3,15 +3,31 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 import useSafeReducedMotion from "../../../lib/useSafeReducedMotion";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { pick } from "@/lib/i18n/pick";
 
-const STATUS = ["Contacté", "Qualifié", "RDV planifié"];
-
-/* Roles only, no client data: this panel illustrates the mechanism. */
-const DEFAULT_ROWS = [
-  { role: "Directrice financière", org: "ETI industrielle", target: 2, slot: "jeu. 10:30" },
-  { role: "Directeur commercial", org: "Éditeur SaaS", target: 1 },
-  { role: "Responsable achats", org: "Groupe de services", target: 0 },
-];
+/* Roles only, no client data: this panel illustrates the mechanism.
+   Rows live at module level so their reference stays stable (effect dependency). */
+const COPY = {
+  fr: {
+    status: ["Contacté", "Qualifié", "RDV planifié"],
+    rows: [
+      { role: "Directrice financière", org: "ETI industrielle", target: 2, slot: "jeu. 10:30" },
+      { role: "Directeur commercial", org: "Éditeur SaaS", target: 1 },
+      { role: "Responsable achats", org: "Groupe de services", target: 0 },
+    ],
+    caption: "Illustration : rôles fictifs, aucune donnée client.",
+  },
+  en: {
+    status: ["Contacted", "Qualified", "Meeting booked"],
+    rows: [
+      { role: "Chief Financial Officer", org: "Mid-sized industrial company", target: 2, slot: "Thu 10:30" },
+      { role: "Sales Director", org: "SaaS vendor", target: 1 },
+      { role: "Purchasing Manager", org: "Services group", target: 0 },
+    ],
+    caption: "Illustration: fictional roles, no client data.",
+  },
+};
 
 /*
  * PipelinePanel - an inked panel where three illustrative prospects move
@@ -21,11 +37,14 @@ const DEFAULT_ROWS = [
  * a hairline.
  */
 export default function PipelinePanel({
-  rows = DEFAULT_ROWS,
-  caption = "Illustration : rôles fictifs, aucune donnée client.",
+  rows: rowsProp,
+  caption: captionProp,
   children,
   className = "",
 }) {
+  const t = pick(COPY, useLocale());
+  const rows = rowsProp ?? t.rows;
+  const caption = captionProp ?? t.caption;
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
   const reduceMotion = useSafeReducedMotion();
@@ -70,7 +89,7 @@ export default function PipelinePanel({
                   </span>
                 )}
                 <span className="chip-status" data-step={step}>
-                  {STATUS[step]}
+                  {t.status[step]}
                 </span>
               </span>
             </li>

@@ -4,14 +4,14 @@ import { pickNextTarget } from "./ai-writer.js";
 
 /**
  * Décisions de la route /api/cron/generate-article, sans dépendance directe à la base
- * ni à Mistral : tout passe par `deps`, ce qui permet de tester chaque cas (et de
+ * ni à OpenAI : tout passe par `deps`, ce qui permet de tester chaque cas (et de
  * PROUVER que le mode dryRun n'écrit rien et n'appelle pas le modèle).
  *
  * Ordre des contrôles (les 3 premiers ne coûtent rien) :
  *   1. cadence hebdomadaire (1 article automatique par semaine)
  *   2. il reste une cible de mot-clé inédite
  *   3. plafond d'essais : 3 par 24 h, rejets compris (table article_generation_attempts)
- *   4. seulement alors : l'essai est enregistré, puis Mistral est appelé
+ *   4. seulement alors : l'essai est enregistré, puis OpenAI est appelé
  *
  * dryRun : exécute les contrôles 1 à 3 en LECTURE SEULE et renvoie ce que ferait un vrai
  * appel. N'appelle pas deps.generate / deps.publish / store.add, et ne crée aucune ligne
@@ -21,7 +21,7 @@ import { pickNextTarget } from "./ai-writer.js";
  *   loadSettings({ createIfMissing }) -> { id, lastRunAt, tone, autoPublish }
  *   loadTargeting() -> { recentTitles: string, usedKeywords: Set<string> }
  *   attemptStore -> { list(since), add(at) }
- *   generate({ tone, recentTitles, target }) -> article        (Mistral)
+ *   generate({ tone, recentTitles, target }) -> article        (OpenAI)
  *   publish({ article, settings, now }) -> post                 (écrit)
  * }
  *
@@ -70,7 +70,7 @@ export async function runArticleCron({ dryRun = false, now = new Date(), deps })
   } catch (error) {
     if (error?.name === "AttemptsTableMissingError") {
       // Échec propre : la table des essais n'existe pas, donc on ne peut pas garantir le
-      // plafond. On n'appelle PAS Mistral (aucune boucle d'appels possible).
+      // plafond. On n'appelle PAS OpenAI (aucune boucle d'appels possible).
       return {
         status: 503,
         body: {
@@ -117,7 +117,7 @@ export async function runArticleCron({ dryRun = false, now = new Date(), deps })
     };
   }
 
-  // 4. Vrai appel : l'essai est déjà enregistré (beginAttempt), puis Mistral.
+  // 4. Vrai appel : l'essai est déjà enregistré (beginAttempt), puis OpenAI.
   const article = await deps.generate({ tone: settings.tone || "expert", recentTitles, target });
   const post = await deps.publish({ article, settings, now: new Date() });
 

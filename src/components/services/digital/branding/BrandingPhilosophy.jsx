@@ -1,12 +1,37 @@
 import { Check } from "lucide-react";
 import { Marker, Reveal, SectionHead } from "../../../kit";
+import { pick } from "@/lib/i18n/pick";
 
-const GOALS = [
-  "Augmenter la valeur perçue de votre offre",
-  "Créer une préférence de marque instantanée",
-  "Justifier un pricing premium",
-  "Fédérer vos équipes autour d'une culture forte",
-];
+const COPY = {
+  fr: {
+    goals: [
+      "Augmenter la valeur perçue de votre offre",
+      "Créer une préférence de marque instantanée",
+      "Justifier un pricing premium",
+      "Fédérer vos équipes autour d'une culture forte",
+    ],
+    title: (
+      <>
+        Le Design au service du <Marker>Business</Marker>
+      </>
+    ),
+    intro: "Nous ne faisons pas du « joli ». Nous créons des outils visuels performants conçus pour :",
+  },
+  en: {
+    goals: [
+      "Increase the perceived value of your offer",
+      "Create instant brand preference",
+      "Justify premium pricing",
+      "Unite your teams around a strong culture",
+    ],
+    title: (
+      <>
+        Design in the service of <Marker>Business</Marker>
+      </>
+    ),
+    intro: "We don't do “pretty”. We create high-performing visual tools designed to:",
+  },
+};
 
 /* A charte page in miniature, drawn in the house palette: type, swatches, proportions. */
 const SWATCHES = [
@@ -59,23 +84,21 @@ function CharteSpecimen() {
   );
 }
 
-export default function BrandingPhilosophy() {
+/* locale: passed by BrandingClient ("en" on /en pages). */
+export default function BrandingPhilosophy({ locale = "fr" }) {
+  const t = pick(COPY, locale);
   return (
     <section className="border-t border-[#0D332B]/10 bg-[#FCFDFC] py-24 md:py-32">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-20 lg:px-8">
         <div className="lg:col-span-6">
           <SectionHead
             size="md"
-            title={
-              <>
-                Le Design au service du <Marker>Business</Marker>
-              </>
-            }
-            intro="Nous ne faisons pas du « joli ». Nous créons des outils visuels performants conçus pour :"
+            title={t.title}
+            intro={t.intro}
           />
 
           <ul className="mt-10 border-t border-[#0D332B]/14">
-            {GOALS.map((goal, i) => (
+            {t.goals.map((goal, i) => (
               <Reveal
                 as="li"
                 key={goal}

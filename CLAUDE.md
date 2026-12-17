@@ -102,7 +102,7 @@ de l'équipe marketing : **dès qu'une est débloquée, elle passe avant la pist
     qui ne concurrencent aucune page service.
   - Cadence : 1 article par semaine maximum.
   - Vérifier aussi que les articles générés n'ont plus de suffixe aléatoire dans le slug (voir B2).
-  - *(En ligne le 22/10/2026. La génération automatique reste en pause tant que le propriétaire n'a pas créé la table `article_generation_attempts` avec `docs/article-attempts-table.sql` : la route répond 503 sans appeler Mistral. Avant tout vrai appel : `?dryRun=1`.)*
+  - *(En ligne le 22/10/2026. La génération automatique reste en pause tant que le propriétaire n'a pas créé la table `article_generation_attempts` avec `docs/article-attempts-table.sql` : la route répond 503 sans appeler le modèle d’IA. Avant tout vrai appel : `?dryRun=1`.)*
 
 - [x] **T3 — Publier les 4 articles du plan contenu avec leur FAQ** · id plan : `t-publier`
   - *(En ligne le 05/11/2026 depuis l'admin, FAQ comprise ; dans le sitemap depuis B4b, PR #22. Reste : demander l'indexation des 4 URL dans la Search Console.)*
@@ -209,8 +209,14 @@ date, tâche, PR, fichiers, URL vérifiées en production, actions manuelles res
 
 ## 8. Conventions
 
-- Tout le contenu **visible sur le site est en français**, ton B2B professionnel. Code et commits en anglais.
-- Une recherche = une seule page Suzali (pas de cannibalisation).
+- Le contenu visible est **en français** sur les pages françaises et **en anglais** sur les pages `/en/…`,
+  ton B2B professionnel. Code et commits en anglais.
+- Site bilingue : les paires FR ↔ EN sont listées dans `src/lib/i18n/routes.js` (source unique du sélecteur
+  FR | EN, des hreflang et du sitemap). Une page française qui change de texte, de chiffre ou d'URL :
+  mettre à jour sa version anglaise dans le même travail (ou la noter en TODO). Les textes d'un composant
+  sont dans un objet `COPY = { fr, en }` ; les contenus longs ont un fichier `.en.js` à côté.
+  Articles, mentions légales, admin et espace client : français uniquement.
+- Une recherche = une seule page Suzali par langue (pas de cannibalisation).
 - Pas d'année dans un titre sauf engagement de mise à jour annuelle.
 - Titres, meta, canonical et JSON-LD doivent être dans le **HTML rendu par le serveur**, pas seulement injectés en JavaScript.
 - Ne jamais casser une URL indexée ou qui reçoit des clics : toujours une 301.

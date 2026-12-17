@@ -1,6 +1,7 @@
 import { SITE_URL } from "./seo";
 import articleMerges from "../data/article-merges.json";
 import { STATIC_LASTMOD, latestDate } from "./static-lastmod";
+import { alternatesFor, localizedPath } from "./i18n/routes";
 
 export const STATIC_ROUTES = [
   ["/", "weekly", 1],
@@ -25,10 +26,11 @@ export const STATIC_ROUTES = [
   ["/services/digital/developpement-automatisation", "monthly", 0.8],
   ["/offres", "weekly", 0.8],
   ["/etudes-de-cas", "monthly", 0.8],
+  ["/suzalink-crm", "monthly", 0.8],
   ["/equipe", "monthly", 0.7],
   ["/actualites", "weekly", 0.8],
   ["/contact", "monthly", 0.7],
-  ["/carriers", "monthly", 0.6],
+  ["/carrieres", "monthly", 0.6],
 ];
 
 /**
@@ -37,14 +39,38 @@ export const STATIC_ROUTES = [
  * @param {Array<{slug: string, publishedAt?: Date|string|null, updatedAt?: Date|string|null, coverImageUrl?: string|null}> | null} allPosts
  *   articles publiés ; null si la base est inaccessible (le sitemap garde alors les pages statiques).
  */
-export function buildSitemapEntries(allPosts) {
-  const staticRoutes = STATIC_ROUTES.map(([path, changeFrequency, priority]) => ({
-    url: path === "/" ? SITE_URL : `${SITE_URL}${path}`,
+const absolute = (path) => (path === "/" ? SITE_URL : `${SITE_URL}${path}`);
+
+/** hreflang du sitemap pour une page qui existe en français et en anglais. */
+function languageAlternates(path) {
+  const pair = alternatesFor(path);
+  if (!pair) return {};
+  return {
+    alternates: {
+      languages: { fr: absolute(pair.fr), en: absolute(pair.en), "x-default": absolute(pair.fr) },
+    },
+  };
+}
+
+function staticEntry(path, changeFrequency, priority) {
+  return {
+    url: absolute(path),
     // Date réelle de dernière modification du contenu (voir static-lastmod.js) ; absente = pas de lastmod.
     ...(STATIC_LASTMOD[path] ? { lastModified: STATIC_LASTMOD[path] } : {}),
     changeFrequency,
     priority,
-  }));
+    ...languageAlternates(path),
+  };
+}
+
+export function buildSitemapEntries(allPosts) {
+  const staticRoutes = STATIC_ROUTES.flatMap(([path, changeFrequency, priority]) => {
+    const french = staticEntry(path, changeFrequency, priority);
+    // Version anglaise juste après la française, même fréquence et priorité.
+    return alternatesFor(path)
+      ? [french, staticEntry(localizedPath(path, "en"), changeFrequency, priority)]
+      : [french];
+  });
 
   if (!allPosts) return staticRoutes;
 

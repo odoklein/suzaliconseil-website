@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { login } from "../../app/portal/login/actions";
+import { login } from "@/app/(fr)/portal/login/actions";
 
 export default function PortalLoginForm() {
   const [error, setError] = useState(null);

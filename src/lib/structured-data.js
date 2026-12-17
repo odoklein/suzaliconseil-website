@@ -22,7 +22,7 @@ const LOGO = {
 };
 
 const LINKEDIN_URL = "https://www.linkedin.com/company/suzali-conseil";
-const TELEPHONE = "+33757902479";
+const TELEPHONE = "+33643638110";
 const EMAIL = "contact@suzaliconseil.com";
 
 // Siège social (mentions légales). Aucune agence locale n'est revendiquée.
@@ -49,7 +49,8 @@ export function organizationSchema() {
     email: EMAIL,
     telephone: TELEPHONE,
     address: ADDRESS,
-    foundingDate: "2025",
+    // Registration date of the current legal structure (SIRET 992 281 097).
+    foundingDate: "2025-10-08",
     founder: {
       "@type": "Person",
       name: "Hichem Hammouche",
@@ -133,12 +134,16 @@ export function faqSchema(items, path) {
   };
 }
 
-/** Fil d'Ariane : `items` sans l'accueil, qui est ajouté en tête. */
-export function breadcrumbSchema(items) {
+/** Fil d'Ariane : `items` sans l'accueil, qui est ajouté en tête (accueil anglais pour locale "en"). */
+export function breadcrumbSchema(items, locale = "fr") {
+  const home =
+    locale === "en"
+      ? { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/en` }
+      : { "@type": "ListItem", position: 1, name: "Accueil", item: SITE_URL };
   return {
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Accueil", item: SITE_URL },
+      home,
       ...items.map((item, i) => ({
         "@type": "ListItem",
         position: i + 2,

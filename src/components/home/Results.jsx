@@ -2,10 +2,14 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Reveal from "./kit/Reveal";
 import SectionHead from "./kit/SectionHead";
+import { GROWTH_STANDARD } from "../../lib/offer-terms";
+import { getOfferTermsEn } from "@/lib/i18n/offers-en";
+import { localizedPath } from "@/lib/i18n/routes";
+import { pick } from "@/lib/i18n/pick";
 
 // Commitments a client can check in the first month, taken from the offers
 // themselves (delays, pricing, reporting) rather than unmeasured percentages.
-const stats = [
+const STATS_FR = [
   {
     figure: "7 jours",
     title: "Du ciblage validé aux premiers appels",
@@ -14,10 +18,9 @@ const stats = [
     href: "/services/prospection-commerciale-externalisee",
   },
   {
-    figure: "150 €",
-    title: "Par rendez-vous validé et honoré",
-    description:
-      "Une part variable par rendez-vous validé selon vos critères, en plus du forfait.",
+    figure: GROWTH_STANDARD.perRdv,
+    title: `HT ${GROWTH_STANDARD.perRdvLabel}, en plus du forfait`,
+    description: `Offre ${GROWTH_STANDARD.name} : ${GROWTH_STANDARD.line}. La part variable ne s'applique qu'aux rendez-vous validés selon vos critères.`,
     href: "/services/prise-rendez-vous-b2b",
   },
   {
@@ -36,24 +39,67 @@ const stats = [
   },
 ];
 
+const GROWTH_EN = getOfferTermsEn().GROWTH_STANDARD;
+const STATS_EN = [
+  {
+    figure: "7 days",
+    title: "From validated targeting to the first calls",
+    description:
+      "The database, the scripts and the sequences are validated with you, then the campaign starts within the week.",
+    href: localizedPath("/services/prospection-commerciale-externalisee", "en"),
+  },
+  {
+    figure: GROWTH_EN.perRdv,
+    title: `excl. VAT ${GROWTH_EN.perRdvLabel}, on top of the flat fee`,
+    description: `${GROWTH_EN.name} offer: ${GROWTH_EN.line}. The variable part only applies to meetings validated against your criteria.`,
+    href: localizedPath("/services/prise-rendez-vous-b2b", "en"),
+  },
+  {
+    figure: "4 channels",
+    title: "In a single sequence",
+    description:
+      "Phone, email, SMS and LinkedIn run together, and tracked contact by contact in SuzaLink CRM.",
+    href: localizedPath("/services/outbound-marketing-b2b", "en"),
+  },
+  {
+    figure: "Weekly",
+    title: "A review meeting and a report every week",
+    description:
+      "Calls made, contacts reached, meetings booked, objections heard: the weekly review meeting presents them to you.",
+    href: localizedPath("/services/generation-leads-b2b", "en"),
+  },
+];
+
+const COPY = {
+  fr: {
+    stats: STATS_FR,
+    title: "Ce que vous pouvez vérifier dès le premier mois.",
+    intro:
+      "Pas de pourcentage impossible à contrôler : un délai, un prix et un suivi écrits dans chaque mission.",
+  },
+  en: {
+    stats: STATS_EN,
+    title: "What you can check from the very first month.",
+    intro:
+      "No percentage you cannot verify: a lead time, a price and a follow-up written into every engagement.",
+  },
+};
+
 /* Results read as a ledger, one line per gain, instead of a bento of tiles. */
-const Results = () => {
+const Results = ({ locale = "fr" }) => {
+  const t = pick(COPY, locale);
   return (
     <section className="bg-[#07221D] py-24 text-[#F7FAF8] md:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHead
           tone="ink"
           className="max-w-4xl"
-          title={
-            <>
-              Ce que vous pouvez vérifier dès le premier mois.
-            </>
-          }
-          intro="Pas de pourcentage impossible à contrôler : un délai, un prix et un suivi écrits dans chaque mission."
+          title={<>{t.title}</>}
+          intro={t.intro}
         />
 
         <ul className="mt-16 border-b border-white/12 md:mt-20">
-          {stats.map((stat, idx) => (
+          {t.stats.map((stat, idx) => (
             <Reveal as="li" key={stat.href} delay={idx * 70}>
               <Link
                 href={stat.href}

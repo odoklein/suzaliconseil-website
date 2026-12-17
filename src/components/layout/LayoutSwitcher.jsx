@@ -4,12 +4,18 @@ import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import SmoothScroll from "./SmoothScroll";
+import dynamic from "next/dynamic";
+
+// Bulle de chat chargée après la page : aucun impact sur le premier affichage.
+const ChatWidget = dynamic(() => import("../chat/ChatWidget"), { ssr: false });
 
 export default function LayoutSwitcher({ children, services }) {
   const pathname = usePathname();
   const isPortal = pathname?.startsWith("/portal");
+  // L'admin a son propre cadre (menu latéral) : ni menu du site, ni pied de page, ni bulle de chat.
+  const isAdmin = pathname?.startsWith("/admin");
 
-  if (isPortal) {
+  if (isPortal || isAdmin) {
     return <>{children}</>;
   }
 
@@ -21,6 +27,7 @@ export default function LayoutSwitcher({ children, services }) {
         {children}
       </main>
       <Footer />
+      <ChatWidget />
     </>
   );
 }

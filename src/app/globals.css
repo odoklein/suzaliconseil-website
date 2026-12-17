@@ -1808,3 +1808,36 @@
     animation: none;
   }
 }
+
+/* Chat du site : halo lime qui respire autour du bouton. */
+@keyframes chat-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(176, 255, 91, 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 14px rgba(176, 255, 91, 0);
+  }
+}
+.chat-pulse {
+  animation: chat-pulse 2.6s cubic-bezier(0.16, 1, 0.3, 1) 1.2s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-pulse {
+    animation: none;
+  }
+}
+
+/* Accueil : le cadre lime derrière la photo d'équipe s'écarte au survol. */
+div:has(> .group\/team:hover) > .team-frame {
+  transform: translate(1.25rem, 1.25rem);
+}
+
+/* Admin : un contour de focus visible sur tout élément interactif (clavier). */
+.admin-ui :where(a, button, select, summary, input[type="checkbox"], input[type="radio"], [tabindex]):focus-visible {
+  outline: 2px solid #0d332b;
+  outline-offset: 2px;
+}
+.admin-ui nav[aria-label="Menu de l'admin"] :where(a, button):focus-visible {
+  outline-color: #b0ff5b;
+}

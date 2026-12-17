@@ -11,8 +11,9 @@ export const [GROWTH_STANDARD_OFFER, VENTE_RDV_OFFER, FILE_STARTER_OFFER] = getO
   "file-starter-500",
 ]);
 
-/** « /mois + 150 € … » → « par mois + 150 € … », pour une lecture en phrase. */
-export const billingInSentence = (offer) => offer.billing.replace(/^\//, "par ");
+/** « HT/mois + 150 € … » → « HT par mois + 150 € … », pour une lecture en phrase. */
+export const billingInSentence = (offer) =>
+  offer.billing.replace(/^(HT)?\//, (_, ht) => (ht ? "HT par " : "par "));
 
 export const TRANSACTIONAL_SERVICES = {
   externalisee: {

@@ -1,8 +1,37 @@
+/*
+ * L'offre de démarrage, mise en avant seule en tête de /offres et en colonne
+ * principale sur l'accueil. Elle n'est pas répétée dans la grille du catalogue.
+ */
+export const STARTER_OFFER = {
+  id: "contact-pack-lancement",
+  serviceHref: "/services/marketing-b2b-externalise",
+  name: "Pack Lancement",
+  price: "899 €",
+  billing: "HT/mois · 3 mois maximum",
+  description:
+    "L'offre test tout inclus pour les startups et petites PME : fichier, emailing, appels et suivi, sur 3 mois maximum.",
+  features: [
+    "Fichier de contacts ciblés",
+    "Campagne emailing",
+    "Appels et prise de rendez-vous",
+    "Suivi et reporting",
+  ],
+  highlight: true,
+  tag: "Startups & PME",
+};
+
+/*
+ * Catalogue resserré (décembre 2026) : 9 offres au lieu de 19, pour que le
+ * visiteur compare peu d'options et voie d'abord le Pack Lancement.
+ * Retirées de la grille : Fichier Pro, Fichier sur mesure, les 3 packs SMS,
+ * Stratégie Email, Landing Page ; E-commerce, Chatbot IA, Migration CRM et
+ * Identité Visuelle sont regroupés dans « Projet digital sur mesure ».
+ */
 export const OFFER_CATEGORIES = [
   {
     id: "contact",
-    label: "Centre de Contact",
-    headline: "Prospection, fichiers, SMS et RDV dans un seul cockpit.",
+    label: "Prospection & RDV",
+    headline: "Prospection, fichiers et RDV dans un seul cockpit.",
     summary:
       "Des offres commerciales modulaires pour lancer, nourrir et transformer vos campagnes B2B.",
     sections: [
@@ -11,49 +40,31 @@ export const OFFER_CATEGORIES = [
         title: "Acquisition & RDV",
         eyebrow: "Pipeline commercial",
         description:
-          "Pour combiner ciblage, approche multicanale, qualification et passage de relais propre aux commerciaux.",
+          "Quand la prospection a fait ses preuves : une équipe dédiée, des rendez-vous qualifiés ou une cellule de qualification.",
         offers: [
           {
             id: "contact-growth-standard",
             serviceHref: "/services/prospection-commerciale-externalisee",
             name: "Growth Standard",
             price: "1 590 €",
-            billing: "/mois + 150 € par RDV validé et honoré",
+            billing: "HT/mois + 150 € HT par RDV validé et honoré",
             description:
-              "Le plan growth est intégré au Centre de Contact pour piloter l'acquisition et les rendez-vous.",
+              "Pour nous confier toute votre prospection : une équipe dédiée sur quatre canaux. Les 150 € HT ne sont dus que pour un rendez-vous qui a eu lieu.",
             features: [
               "Prospection multicanale",
               "Reporting hebdomadaire",
               "Intégration CRM",
               "Briefing avant-vente",
             ],
-            highlight: true,
-            tag: "Recommandé",
-          },
-          {
-            id: "contact-pack-lancement",
-            serviceHref: "/services/marketing-b2b-externalise",
-            name: "Pack Lancement",
-            price: "899 €",
-            billing: "/mois · 3 mois maximum",
-            description:
-              "L'offre test tout inclus pour les startups et petites PME : fichier, emailing, appels et suivi, sur 3 mois maximum.",
-            features: [
-              "Fichier de contacts ciblés",
-              "Campagne emailing",
-              "Appels et prise de rendez-vous",
-              "Suivi et reporting",
-            ],
-            tag: "Startups & PME",
           },
           {
             id: "contact-vente-rdv",
             serviceHref: "/services/prise-rendez-vous-b2b",
             name: "Vente au Rendez-Vous",
             price: "599 €",
-            billing: "setup + 55 € par RDV",
+            billing: "HT de mise en place + 55 € HT par RDV",
             description:
-              "Audit, script, téléconseillers et suivi en temps réel pour remplir votre agenda.",
+              "Pour un besoin centré sur le téléphone, sans abonnement mensuel : une mise en place, puis un prix par rendez-vous. 10 RDV minimum.",
             features: [
               "10 RDV minimum",
               "Formation des téléconseillers",
@@ -66,9 +77,9 @@ export const OFFER_CATEGORIES = [
             serviceHref: "/services/qualification-leads-b2b",
             name: "Qualification de Leads",
             price: "7 €",
-            billing: "/lead qualifié",
+            billing: "HT/lead qualifié",
             description:
-              "Une cellule d'appel pour transformer vos leads existants en opportunités exploitables.",
+              "Pour les leads que vous avez déjà (formulaires, salons, inbound) : une cellule d'appel les rappelle et les qualifie.",
             features: [
               "Minimum 100 leads",
               "Jusqu'à 5 appels par lead sur 10 jours",
@@ -79,33 +90,18 @@ export const OFFER_CATEGORIES = [
         ],
       },
       {
-        id: "files",
-        title: "Vente de fichiers qualifiés",
-        eyebrow: "Data B2B",
+        id: "data",
+        title: "Fichiers & campagnes",
+        eyebrow: "Data et activation",
         description:
-          "Des bases propres, ciblées et activables pour alimenter vos équipes commerciales.",
+          "Un fichier prêt à prospecter, ou une campagne email et SMS complète pour l'activer.",
         offers: [
-          {
-            id: "file-custom",
-            serviceHref: "/services/fichier-prospection-b2b",
-            name: "Fichier sur mesure",
-            price: "Sur devis",
-            billing: "selon ciblage",
-            description:
-              "Ciblage ICP, segmentation et enrichissement adaptés à votre marché.",
-            features: [
-              "Critères secteur, taille, zone et fonction",
-              "Emails vérifiés",
-              "Téléphones directs selon disponibilité",
-              "Livraison Excel ou CSV",
-            ],
-          },
           {
             id: "file-starter-500",
             serviceHref: "/services/fichier-prospection-b2b",
             name: "Fichier Starter",
             price: "290 €",
-            billing: "500 contacts",
+            billing: "HT · 500 contacts",
             description:
               "Un fichier prêt à prospecter pour tester une cible rapidement.",
             features: [
@@ -116,95 +112,11 @@ export const OFFER_CATEGORIES = [
             ],
           },
           {
-            id: "file-pro-2000",
-            serviceHref: "/services/fichier-prospection-b2b",
-            name: "Fichier Pro",
-            price: "890 €",
-            billing: "2 000 contacts",
-            description:
-              "Un volume solide pour soutenir une campagne multicanale complète.",
-            features: [
-              "2 000 contacts ciblés",
-              "Segmentation par priorité",
-              "Données enrichies",
-              "Format CRM-ready",
-            ],
-          },
-        ],
-      },
-      {
-        id: "sms-email",
-        title: "SMS & Email",
-        eyebrow: "Activation",
-        description:
-          "Des offres courtes pour activer vos fichiers et relancer les signaux chauds.",
-        offers: [
-          {
-            id: "sms-starter-1000",
-            serviceHref: "/services/campagnes-email-sms-b2b",
-            name: "Starter SMS",
-            price: "90 €",
-            billing: "1 000 SMS",
-            description:
-              "Un premier volume de relance SMS pour tester un segment ciblé.",
-            features: [
-              "1 000 SMS inclus",
-              "Message optimisé",
-              "Ciblage par segment",
-              "Suivi des envois",
-            ],
-          },
-          {
-            id: "sms-standard-2000",
-            serviceHref: "/services/campagnes-email-sms-b2b",
-            name: "Standard SMS",
-            price: "180 €",
-            billing: "2 000 SMS",
-            description:
-              "Une campagne SMS plus large pour soutenir une séquence commerciale.",
-            features: [
-              "2 000 SMS inclus",
-              "Import de fichier",
-              "Relance segmentée",
-              "Reporting de campagne",
-            ],
-          },
-          {
-            id: "sms-pro-5000",
-            serviceHref: "/services/campagnes-email-sms-b2b",
-            name: "Pro SMS",
-            price: "450 €",
-            billing: "5 000 SMS",
-            description:
-              "Un pack SMS complet pour relancer un fichier qualifié à grande échelle.",
-            features: [
-              "5 000 SMS inclus",
-              "Segmentation avancée",
-              "Plan de relance",
-              "Suivi post-campagne",
-            ],
-          },
-          {
-            id: "email-strategy",
-            serviceHref: "/services/campagnes-email-sms-b2b",
-            name: "Stratégie Email",
-            price: "500 €",
-            billing: "one-shot",
-            description:
-              "Architecture de campagne email pour une séquence claire, mesurable et actionnable.",
-            features: [
-              "6 séquences email",
-              "Jusqu'à 5 000 emails",
-              "Copywriting des messages",
-              "Plan de lancement",
-            ],
-          },
-          {
             id: "full-campaign-pack",
             serviceHref: "/services/campagnes-email-sms-b2b",
             name: "Pack Full Campagne",
             price: "890 €",
-            billing: "/mois",
+            billing: "HT/mois",
             description:
               "Emailing massif et relance SMS ciblée sur les contacts ayant ouvert ou cliqué.",
             features: [
@@ -213,7 +125,6 @@ export const OFFER_CATEGORIES = [
               "Ciblage des ouvreurs et cliqueurs",
               "Reporting de performance",
             ],
-            highlight: true,
             tag: "Full funnel",
           },
         ],
@@ -225,11 +136,11 @@ export const OFFER_CATEGORIES = [
     label: "Solutions Digitales",
     headline: "Sites, automatisations et identité pour convertir mieux.",
     summary:
-      "Une grille digitale complète avec options d'abonnement pour maintenance, évolution et optimisation.",
+      "Une grille digitale courte, avec options d'abonnement pour maintenance, évolution et optimisation.",
     sections: [
       {
         id: "digital-grid",
-        title: "Grille validée",
+        title: "Sites et projets digitaux",
         eyebrow: "Production digitale",
         description:
           "Chaque offre peut être livrée en projet ponctuel, avec un abonnement optionnel pour maintenir et améliorer.",
@@ -238,7 +149,7 @@ export const OFFER_CATEGORIES = [
             id: "digital-site-vitrine",
             name: "Site Vitrine",
             price: "1 200 €",
-            billing: "projet",
+            billing: "HT · projet",
             subscription: "Abonnement optionnel dès 89 €/mois",
             description:
               "Site 5 pages, responsive, rapide et prêt pour la conversion locale ou B2B.",
@@ -253,7 +164,7 @@ export const OFFER_CATEGORIES = [
             id: "digital-site-avance",
             name: "Site Avancé",
             price: "3 500 €",
-            billing: "projet",
+            billing: "HT · projet",
             subscription: "Abonnement optionnel dès 190 €/mois",
             description:
               "Site complet pour contenus, formulaires avancés, tracking et parcours de conversion.",
@@ -267,78 +178,17 @@ export const OFFER_CATEGORIES = [
             tag: "Conversion",
           },
           {
-            id: "digital-ecommerce",
-            name: "E-commerce",
+            id: "digital-sur-mesure",
+            name: "Projet digital sur mesure",
             price: "Sur devis",
             billing: "projet",
-            subscription: "Abonnement optionnel dès 290 €/mois",
             description:
-              "Boutique Shopify ou parcours de vente sur mesure pour produits, catalogues ou B2B.",
+              "E-commerce, chatbot IA, migration CRM ou identité visuelle : un devis selon votre besoin.",
             features: [
-              "Catalogue et paiement",
-              "Tunnel d'achat optimisé",
-              "Emails transactionnels",
-              "Connexion outils métier",
-            ],
-          },
-          {
-            id: "digital-chatbot-ia",
-            name: "Chatbot IA",
-            price: "Sur devis",
-            billing: "projet",
-            subscription: "Abonnement optionnel dès 149 €/mois",
-            description:
-              "Assistant IA entraîné sur vos contenus pour qualifier, orienter ou assister vos visiteurs.",
-            features: [
-              "Base de connaissance",
-              "Scénarios de qualification",
-              "Intégration site",
-              "Suivi des conversations",
-            ],
-          },
-          {
-            id: "digital-migration-crm",
-            name: "Migration CRM",
-            price: "Sur devis",
-            billing: "projet",
-            subscription: "Abonnement optionnel dès 190 €/mois",
-            description:
-              "Migration, nettoyage et automatisation CRM pour repartir sur des données exploitables.",
-            features: [
-              "Audit de structure",
-              "Mapping des données",
-              "Automatisations clés",
-              "Recette et accompagnement",
-            ],
-          },
-          {
-            id: "digital-landing-page",
-            name: "Landing Page",
-            price: "850 €",
-            billing: "projet",
-            subscription: "Abonnement optionnel dès 79 €/mois",
-            description:
-              "Page dédiée à une campagne, pensée pour capter les leads avec un message direct.",
-            features: [
-              "Copywriting de conversion",
-              "Formulaire connecté",
-              "Tracking de campagne",
-              "Version mobile optimisée",
-            ],
-          },
-          {
-            id: "digital-identite-visuelle",
-            name: "Identité Visuelle",
-            price: "Sur devis",
-            billing: "projet",
-            subscription: "Abonnement optionnel dès 120 €/mois",
-            description:
-              "Logo, direction visuelle et supports pour clarifier votre marque sur tous les points de contact.",
-            features: [
-              "Logo et déclinaisons",
-              "Palette et typographies",
-              "Charte d'usage",
-              "Templates commerciaux",
+              "Boutique e-commerce",
+              "Chatbot IA entraîné sur vos contenus",
+              "Migration et automatisation CRM",
+              "Logo et identité visuelle",
             ],
           },
         ],
@@ -355,9 +205,15 @@ export const getOfferCount = (categoryId) => {
 };
 
 /** Flat view of every offer, used to look one up by id. */
-export const ALL_OFFERS = OFFER_CATEGORIES.flatMap((category) =>
-  category.sections.flatMap((section) => section.offers),
-);
+export const ALL_OFFERS = [
+  STARTER_OFFER,
+  ...OFFER_CATEGORIES.flatMap((category) =>
+    category.sections.flatMap((section) => section.offers),
+  ),
+];
+
+/** Offre lue par son id, ou null (les ids envoyés par un formulaire ne sont pas fiables). */
+export const getOfferById = (id) => ALL_OFFERS.find((offer) => offer.id === id) || null;
 
 /**
  * Returns the offers matching the given ids, in the order requested.

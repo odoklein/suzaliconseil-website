@@ -1,4 +1,4 @@
-import { pgTable, uuid, text, timestamp, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, uuid, text, timestamp, jsonb, bigserial, index } from "drizzle-orm/pg-core";
 
 // 0. Clients (for portal – companies we do SDR/meetings for)
 export const clients = pgTable("clients", {
@@ -132,4 +132,45 @@ export const contentGeneratorSettings = pgTable("content_generator_settings", {
 export const articleGenerationAttempts = pgTable("article_generation_attempts", {
   id: uuid("id").defaultRandom().primaryKey(),
   attemptedAt: timestamp("attempted_at").notNull().defaultNow(),
+});
+
+// 11. Chat du site (assistant IA + messagerie de l'équipe). Tables créées par docs/chat-tables.sql.
+export const chatConversations = pgTable("chat_conversations", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  tokenHash: text("token_hash").notNull(),
+  mode: text("mode").notNull().default("ai"), // "ai" | "human"
+  status: text("status").notNull().default("open"), // "open" | "closed"
+  visitorName: text("visitor_name"),
+  visitorEmail: text("visitor_email"),
+  pageUrl: text("page_url"),
+  ipHash: text("ip_hash"),
+  humanRequestedAt: timestamp("human_requested_at", { withTimezone: true }),
+  lastVisitorMessageAt: timestamp("last_visitor_message_at", { withTimezone: true }),
+  visitorLastSeenAt: timestamp("visitor_last_seen_at", { withTimezone: true }),
+  adminLastReadAt: timestamp("admin_last_read_at", { withTimezone: true }),
+  lastNotifiedAt: timestamp("last_notified_at", { withTimezone: true }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [index("chat_conversations_updated_at_idx").on(table.updatedAt.desc())]);
+
+export const chatMessages = pgTable("chat_messages", {
+  id: bigserial("id", { mode: "number" }).primaryKey(),
+  conversationId: uuid("conversation_id")
+    .notNull()
+    .references(() => chatConversations.id, { onDelete: "cascade" }),
+  role: text("role").notNull(), // "visitor" | "assistant" | "admin" | "system"
+  content: text("content").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [
+  index("chat_messages_conversation_idx").on(table.conversationId, table.id),
+  index("chat_messages_created_at_idx").on(table.createdAt),
+]);
+
+// 12. Navigateurs de l'équipe abonnés aux notifications bureau (Web Push).
+export const adminPushSubscriptions = pgTable("admin_push_subscriptions", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  endpoint: text("endpoint").notNull().unique(),
+  p256dh: text("p256dh").notNull(),
+  auth: text("auth").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });

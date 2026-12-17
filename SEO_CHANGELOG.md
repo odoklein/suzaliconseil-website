@@ -562,3 +562,82 @@ Also made (outside git): post-visio sales PDF `commercial/Suzali-Conseil-Offres.
 **To do by hand**
 - Say whether prices are HT; neither the site nor the PDF says so.
 - Optional: mention the Pack Lancement on `/services/marketing-b2b-externalise`, where its card's button leads.
+
+## 2026-12-10 — Offer email turned into a quote (owner approved)
+
+Files: `src/lib/quote-email.js` (new), `src/lib/email-templates.js`, `src/actions/submitLead.js`. « Commander » opens https://cal.eu/suzali-conseil. Checked locally: build, eslint, rendered preview; no real send tested.
+
+**To check by hand:** send one test request from the offers page and read the email in Gmail or Outlook; the offers page still shows the old Pack Lancement description.
+
+## 2026-12-10 — Quote email: order video call on cal.com (owner approved)
+
+`src/lib/quote-email.js`: « Commander » now opens https://cal.com/suzali-conseil/visio-de-commande (20 min, Google Meet). The site booking window still uses cal.eu/suzali-conseil.
+
+**To check by hand:** one test booking; availability hours on cal.com.
+
+## 2026-12-11 — Admin redesign (`2173ea3`, owner approved)
+
+Pushed straight to `main` on the owner's instruction (fast-forward, no force); live about 6 minutes later. Files: `src/app/admin/**`, `src/lib/admin/*` (new), `src/lib/article-cron-deps.js` (new, cron dependencies moved out of the route), `src/app/api/cron/generate-article/route.js`, `src/components/layout/LayoutSwitcher.jsx` (admin without the site menu, footer and chat bubble), `src/app/globals.css` (admin focus outline).
+
+- Side menu with badges (requests to handle, chats waiting), mobile drawer, skip link; one URL per section: home to-do, articles, new article, requests, chat, AI generator, resources.
+- One editor per article: text with preview, formatting toolbar and Google Docs paste cleaning; SEO title and description with Google preview; FAQ; theme; publishing; sticky save bar, Ctrl+S, unsaved-changes warning.
+- Fixes: counts cover all articles; SEO save errors are shown; "Générer maintenant" follows the 1-per-week limit and the attempt cap; saving a live article keeps its publication date; taking an article offline asks for confirmation; only drafts can be deleted.
+- Checks and AI help: duplicate-topic warning, internal link suggestions, AI suggestions for SEO fields, FAQ and request replies (proposals only; any invented figure is rejected).
+- Checked locally on test data: build and lint OK, axe 0 issues on every admin page, browser test of 23 actions. Production (06:40 UTC): `/admin/*` → 307 to login without a session, login page shows the new title, `/`, `/actualites`, `/offres`, `/sitemap.xml`, `/robots.txt` 200, cron route 401 with `x-cron-features`.
+
+**To check by hand:** log in once and open each section; the AI buttons need the AI key on the server.
+
+## 2026-12-11 — P1: /carriers renamed to /carrieres (owner approved)
+
+Permanent redirect (308) from /carriers; footer, team page and sitemap updated. Checked in production after deploy.
+
+**To do by hand:** request indexing of /carrieres in Search Console.
+
+## 2026-12-11 — Team page: one member added to the technology pole (owner approved)
+
+`/equipe`: Biba Laurent, SEO & Contenu.
+
+## 2026-12-14 — Team page: member removed from the technology pole (owner approved)
+
+`/equipe`: Biba Laurent removed; the technology pole is back to 3 entries.
+
+## 2026-12-15 — Stock images replaced by team photos (owner approved)
+
+Offres, Téléprospection, Prise de rendez-vous, the other prospection service pages and the Actualités fallback image now use the existing team and office photos; alt texts updated. The owner chose team photos over the green illustrations of `263f2c3` on the pages both touched.
+
+## 2026-12-15 — Hichem's site requests, first batch (owner approved)
+
+PRs #47, #48, #49, #50. Deploys queued one after another; all four live about 15 minutes after merge.
+
+- #47 WhatsApp only: footer, contact page and Stratégie digitale CTA link to WhatsApp, no call link; form emails and the chat assistant say WhatsApp. The legal notice page and the JSON-LD `telephone` keep the number.
+- #48 Contact form: required phone field. No database change: the number is saved as the first line of the message and shown in the notification email (now HTML-escaped).
+- #49 Home « premier mois » block: 150 € per meeting now shown with the Growth Standard monthly fee, read from `offer-terms`.
+- #50 Home: « Toutes nos expertises en détail » removed; its 3 extra services moved into the Commercial pole.
+
+Production checked (22:5x UTC): `/`, `/contact`, `/services/digital/strategie-digitale`, `/offres`, `/sitemap.xml`, `/robots.txt` 200; no `tel:` link on home, contact and Stratégie; phone field present; new Growth Standard line present; old expertise list gone.
+
+**To check by hand:** send one test message from /contact and check the phone number in the email and in the admin.
+
+## 2026-12-15 — Trust wording and digital pole (owner approved)
+
+PRs #51 and #52, live at 23:10 UTC (about 16 minutes after merge).
+
+- #51 « 1998 » replaced by « plus de 25 ans d'expérience cumulée » (home method intro) and « 25+ ans · D'expérience cumulée » (team page); JSON-LD `foundingDate` now `2025-10-08`, the registration date of the current legal structure; the « 4,2/5 sur Google · 5 avis » badge replaced by « Voir tous nos avis sur Google », the two verbatim reviews kept.
+- #52 Home Digital pole presented as support for prospecting: new line, reworded link labels (same target pages), button « Le digital au service de vos ventes ».
+
+Production checked: `/`, `/equipe`, `/contact`, `/offres`, `/sitemap.xml` 200; no « 1998 » or rating on `/` and `/equipe`; new Digital line and review link present.
+
+**Waiting on material from Hichem:** 4 client logos (Spruce, Kavcom, Allo, Teane) with permission to show them, named testimonials, a SuzaLink screenshot for the hero, videos and team photos.
+
+## 2026-12-16 — FR/EN site: English pages under /en (owner approved)
+
+PR #54 (squash `a9a2d1e`), live about 7 minutes after merge. French pages moved into the `src/app/(fr)` route group with no URL change; English pages in `src/app/(en)/en` (two root layouts, so `lang` is right in static HTML). One route map, `src/lib/i18n/routes.js`, drives the FR | EN switch, the hreflang tags and the sitemap. Design and plan: `docs/superpowers/specs/2026-12-16-fr-en-i18n-design.md`, `docs/superpowers/plans/2026-12-16-fr-en-i18n.md`.
+
+- 26 English pages: `/en`, `/en/services`, `/en/services/sales`, the 12 prospecting service pages, `/en/services/digital` and its 5 sub-pages, `/en/pricing`, `/en/contact`, `/en/team`, `/en/case-studies`, `/en/careers`, `/en/suzalink-crm`. Articles, the legal notice, admin and client area stay French only ("Insights (in French)").
+- hreflang fr / en / x-default (= French) on every pair; sitemap 71 URLs (27 French pages, 26 English pages, 18 articles) with `xhtml:link` alternates.
+- Forms and chat in English on `/en`; team emails stay French with « … envoyé depuis la version anglaise du site ». The quote email sent to the visitor stays French.
+- Checks: `scripts/i18n-snapshot.mjs` (French output vs the pre-change snapshot, 0 differences locally), `scripts/i18n-check-en.mjs` (English pages), `scripts/i18n-review.mjs` (FR/EN text export, `seo-reports/i18n/en-copy.md`).
+
+Production checked (12:5x UTC): `/`, `/services/teleprospection-b2b`, `/offres`, `/contact`, `/actualites`, one article, `/mentions-legales`, `/carrieres`, `/sitemap.xml`, `/robots.txt` 200; French pages `lang="fr"`, same title and canonical, hreflang fr/en/x-default; `/carriers` still 308 → `/carrieres`; `/nope` and `/en/xyz` 404. `scripts/i18n-check-en.mjs` against production: 26 English pages and 4 unknown English URLs OK, 12 article links found in the live sitemap.
+
+**To do by hand:** resubmit `sitemap.xml` and request indexing of `/en` (then the main English service pages) in Search Console; a fluent reader reviews the English text (`seo-reports/i18n/en-copy.md`); owner decisions listed in the PR #54 report (translated Google reviews, translated offer names). **Open:** the careers team email does not escape form values (predates this work).

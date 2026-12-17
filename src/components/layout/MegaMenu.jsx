@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { localizedPath } from "@/lib/i18n/routes";
+import { pick } from "@/lib/i18n/pick";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -8,23 +11,51 @@ import {
   Monitor,
 } from "lucide-react";
 
-const POLES = [
-  {
-    slug: "commercial",
-    icon: Handshake,
-    label: "Performance commerciale",
-    description: "Créer des opportunités et les convertir en rendez-vous.",
+const COPY = {
+  fr: {
+    poles: [
+      {
+        slug: "commercial",
+        icon: Handshake,
+        label: "Performance commerciale",
+        description: "Créer des opportunités et les convertir en rendez-vous.",
+      },
+      {
+        slug: "digital",
+        icon: Monitor,
+        label: "Stratégie digitale",
+        description: "Construire la visibilité, les parcours et les outils.",
+      },
+    ],
+    combine: "Besoin de relier plusieurs expertises dans une même mission ?",
+    allServices: "Tous les services",
+    caseStudies: "Voir les études de cas",
   },
-  {
-    slug: "digital",
-    icon: Monitor,
-    label: "Stratégie digitale",
-    description: "Construire la visibilité, les parcours et les outils.",
+  en: {
+    poles: [
+      {
+        slug: "commercial",
+        icon: Handshake,
+        label: "Sales performance",
+        description: "Create opportunities and turn them into meetings.",
+      },
+      {
+        slug: "digital",
+        icon: Monitor,
+        label: "Digital strategy",
+        description: "Build visibility, customer journeys and tools.",
+      },
+    ],
+    combine: "Need several areas of expertise in a single engagement?",
+    allServices: "All services",
+    caseStudies: "See the case studies",
   },
-];
+};
 
 export default function MegaMenu({ id, services, isOpen, onClose }) {
-  const poles = POLES.map((pole) => ({
+  const locale = useLocale();
+  const t = pick(COPY, locale);
+  const poles = t.poles.map((pole) => ({
     ...pole,
     service: services.find((service) => service.slug === pole.slug),
   })).filter((pole) => pole.service);
@@ -45,7 +76,7 @@ export default function MegaMenu({ id, services, isOpen, onClose }) {
         <div className="grid md:grid-cols-2">
           {poles.map((pole, poleIndex) => {
             const Icon = pole.icon;
-            const href = `/services/${pole.slug}`;
+            const href = pole.service.href;
 
             return (
               <section
@@ -109,22 +140,22 @@ export default function MegaMenu({ id, services, isOpen, onClose }) {
           style={{ "--i": poles.length }}
         >
           <p className="text-sm text-[#65746F]">
-            Besoin de relier plusieurs expertises dans une même mission ?
+            {t.combine}
           </p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             <Link
-              href="/services"
+              href={localizedPath("/services", locale)}
               onClick={onClose}
               className="nav-focus text-sm font-bold text-[#0D332B] underline decoration-[#85C947] decoration-2 underline-offset-4"
             >
-              Tous les services
+              {t.allServices}
             </Link>
             <Link
-              href="/etudes-de-cas"
+              href={localizedPath("/etudes-de-cas", locale)}
               onClick={onClose}
               className="nav-focus text-sm font-bold text-[#0D332B] underline decoration-[#85C947] decoration-2 underline-offset-4"
             >
-              Voir les études de cas
+              {t.caseStudies}
             </Link>
           </div>
         </div>

@@ -7,23 +7,101 @@ import {
   Linkedin,
   MapPin,
   Mail,
-  Phone,
+  MessageCircle,
 } from "lucide-react";
 
 import { usePathname } from "next/navigation";
 import ClosingCta from "../kit/ClosingCta";
+import LanguageSwitch from "./LanguageSwitch";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { alternatesFor, localizedPath } from "@/lib/i18n/routes";
+import { pick } from "@/lib/i18n/pick";
+
+const LINK_CLASS =
+  "hover:text-white hover:translate-x-1 transform inline-block transition-all duration-200";
+
+/* Hrefs are French paths; localizedPath() gives the English ones.
+   keepFrench: the page exists in French only and the label says so. */
+const COPY = {
+  fr: {
+    tagline: (
+      <>
+        Votre partenaire de croissance, alliant expertise commerciale et
+        stratégie digitale pour des résultats concrets.
+      </>
+    ),
+    expertiseTitle: "Expertises",
+    expertise: [
+      { href: "/services/commercial", label: "Pôle Performance Commerciale" },
+      { href: "/services/digital", label: "Pôle Stratégie Digitale" },
+      { href: "/services/generation-leads-b2b", label: "Génération de leads" },
+      { href: "/services/digital/seo-acquisition", label: "Référencement SEO" },
+      { href: "/services/digital/seo-acquisition", label: "Publicité en ligne (Ads)" },
+    ],
+    agencyTitle: "Agence",
+    agency: [
+      { href: "/etudes-de-cas", label: "Études de cas" },
+      { href: "/suzalink-crm", label: "SuzaLink CRM" },
+      { href: "/equipe", label: "Notre Équipe" },
+      { href: "/carrieres", label: "Carrières" },
+      { href: "/actualites", label: "Actualités" },
+      { href: "/contact", label: "Contact" },
+      { href: "/services", label: "Services" },
+      { href: "/portal/login", label: "Espace client", rel: "nofollow", keepFrench: true },
+    ],
+    contactTitle: "Nous contacter",
+    rights: "Tous droits réservés.",
+    legal: "Mentions légales",
+  },
+  en: {
+    tagline: (
+      <>
+        Your growth partner, combining sales expertise and digital strategy
+        for concrete results.
+      </>
+    ),
+    expertiseTitle: "Expertise",
+    expertise: [
+      { href: "/services/commercial", label: "Sales Performance" },
+      { href: "/services/digital", label: "Digital Strategy" },
+      { href: "/services/generation-leads-b2b", label: "Lead generation" },
+      { href: "/services/digital/seo-acquisition", label: "SEO" },
+      { href: "/services/digital/seo-acquisition", label: "Online advertising (Ads)" },
+    ],
+    agencyTitle: "Agency",
+    agency: [
+      { href: "/etudes-de-cas", label: "Case studies" },
+      { href: "/suzalink-crm", label: "SuzaLink CRM" },
+      { href: "/equipe", label: "Our Team" },
+      { href: "/carrieres", label: "Careers" },
+      { href: "/actualites", label: "Insights (in French)", keepFrench: true },
+      { href: "/contact", label: "Contact" },
+      { href: "/services", label: "Services" },
+      { href: "/portal/login", label: "Client area", rel: "nofollow", keepFrench: true },
+    ],
+    contactTitle: "Contact us",
+    rights: "All rights reserved.",
+    legal: "Legal notice (in French)",
+  },
+};
 
 const Footer = () => {
   const pathname = usePathname();
+  const locale = useLocale();
+  const t = pick(COPY, locale);
+  const href = (link) => (link.keepFrench ? link.href : localizedPath(link.href, locale));
+  // English pages are matched through their French pair.
+  const frPath = alternatesFor(pathname)?.fr ?? pathname;
 
   /* Pages that end on their own ClosingCta (tailored copy) skip the default one. */
   const hideGlobalCTA =
-    pathname?.startsWith("/services") ||
-    pathname === "/contact" ||
-    pathname === "/equipe" ||
-    pathname === "/offres" ||
-    pathname === "/etudes-de-cas" ||
-    pathname === "/carriers" ||
+    frPath?.startsWith("/services") ||
+    frPath === "/contact" ||
+    frPath === "/equipe" ||
+    frPath === "/offres" ||
+    frPath === "/etudes-de-cas" ||
+    frPath === "/suzalink-crm" ||
+    frPath === "/carrieres" ||
     pathname?.startsWith("/portal");
 
   return (
@@ -34,7 +112,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Column 1: Brand */}
           <div className="space-y-6">
-            <Link href="/" className="inline-block relative h-10 w-40 group">
+            <Link href={localizedPath("/", locale)} className="inline-block relative h-10 w-40 group">
               <Image
                 src="/assets/whitelogo.svg"
                 alt="Suzali Conseil"
@@ -44,8 +122,7 @@ const Footer = () => {
               />
             </Link>
             <p className="text-[#B9CBC4] text-sm leading-relaxed max-w-xs">
-              Votre partenaire de croissance, alliant expertise commerciale et
-              stratégie digitale pour des résultats concrets.
+              {t.tagline}
             </p>
             <div className="flex gap-3">
               <a
@@ -62,113 +139,39 @@ const Footer = () => {
           {/* Column 2: Services */}
           <div>
             <p className="mb-6 font-heading text-base font-semibold tracking-[-0.02em] text-[#F7FAF8]">
-              Expertises
+              {t.expertiseTitle}
             </p>
             <ul className="space-y-4 text-[#B9CBC4] text-sm">
-              <li>
-                <Link
-                  href="/services/commercial"
-                  className="hover:text-white hover:translate-x-1 transform inline-block transition-all duration-200"
-                >
-                  Pôle Performance Commerciale
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/digital"
-                  className="hover:text-white hover:translate-x-1 transform inline-block transition-all duration-200"
-                >
-                  Pôle Stratégie Digitale
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/generation-leads-b2b"
-                  className="hover:text-white hover:translate-x-1 transform inline-block transition-all duration-200"
-                >
-                  Génération de leads
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/digital/seo-acquisition"
-                  className="hover:text-white hover:translate-x-1 transform inline-block transition-all duration-200"
-                >
-                  Référencement SEO
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/digital/seo-acquisition"
-                  className="hover:text-white hover:translate-x-1 transform inline-block transition-all duration-200"
-                >
-                  Publicité en ligne (Ads)
-                </Link>
-              </li>
+              {t.expertise.map((link) => (
+                <li key={link.label}>
+                  <Link href={href(link)} className={LINK_CLASS}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Column 3: Entreprise */}
           <div>
             <p className="mb-6 font-heading text-base font-semibold tracking-[-0.02em] text-[#F7FAF8]">
-              Agence
+              {t.agencyTitle}
             </p>
             <ul className="space-y-4 text-[#B9CBC4] text-sm">
-              <li>
-                <Link
-                  href="/etudes-de-cas"
-                  className="hover:text-white hover:translate-x-1 transform inline-block transition-all duration-200"
-                >
-                  Études de cas
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/equipe"
-                  className="hover:text-white hover:translate-x-1 transform inline-block transition-all duration-200"
-                >
-                  Notre Équipe
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/carriers"
-                  className="hover:text-white hover:translate-x-1 transform inline-block transition-all duration-200"
-                >
-                  Carrières
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/actualites"
-                  className="hover:text-white hover:translate-x-1 transform inline-block transition-all duration-200"
-                >
-                  Actualités
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="hover:text-white hover:translate-x-1 transform inline-block transition-all duration-200"
-                >
-                  Contact
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services"
-                  className="hover:text-white hover:translate-x-1 transform inline-block transition-all duration-200"
-                >
-                  Services
-                </Link>
-              </li>
+              {t.agency.map((link) => (
+                <li key={link.label}>
+                  <Link href={href(link)} rel={link.rel} className={LINK_CLASS}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Column 4: Contact Info */}
           <div>
             <p className="mb-6 font-heading text-base font-semibold tracking-[-0.02em] text-[#F7FAF8]">
-              Nous contacter
+              {t.contactTitle}
             </p>
             <ul className="space-y-4 text-[#B9CBC4] text-sm">
               <li className="flex items-start gap-3 group">
@@ -195,15 +198,17 @@ const Footer = () => {
                 </a>
               </li>
               <li className="flex items-center gap-3 group">
-                <Phone
+                <MessageCircle
                   size={18}
                   className="text-[#B0FF5B]/50 group-hover:text-[#B0FF5B] transition-colors"
                 />
                 <a
-                  href="tel:+33757902479"
+                  href="https://wa.me/33643638110"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-white transition-colors"
                 >
-                  +33 7 57 90 24 79
+                  WhatsApp : +33 6 43 63 81 10
                 </a>
               </li>
             </ul>
@@ -213,14 +218,15 @@ const Footer = () => {
         {/* Separator */}
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-[#B9CBC4]/80">
           <p>
-            © {new Date().getFullYear()} Suzali Conseil. Tous droits réservés.
+            © {new Date().getFullYear()} Suzali Conseil. {t.rights}
           </p>
-          <div className="flex gap-6">
+          <div className="flex items-center gap-6">
+            <LanguageSwitch className="text-xs" />
             <Link
               href="/mentions-legales"
               className="hover:text-white transition-colors"
             >
-              Mentions légales
+              {t.legal}
             </Link>
           </div>
         </div>

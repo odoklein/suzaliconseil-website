@@ -4,6 +4,19 @@ import React, { createContext, useContext, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { startSmoothScroll, stopSmoothScroll } from "../lib/smooth-scroll";
+import { useLocale } from "../lib/i18n/LocaleProvider";
+
+// Le calendrier cal.eu suit la langue du navigateur du visiteur : aucun paramètre d'URL documenté pour la forcer.
+const COPY = {
+  fr: {
+    dialog: "Prendre rendez-vous avec Suzali Conseil",
+    close: "Fermer la fenêtre de réservation",
+  },
+  en: {
+    dialog: "Book a meeting with Suzali Conseil",
+    close: "Close the booking window",
+  },
+};
 
 const BookingContext = createContext({
   openBooking: () => {},
@@ -13,6 +26,7 @@ export const useBooking = () => useContext(BookingContext);
 
 export function BookingProvider({ children }) {
   const [isOpen, setIsOpen] = useState(false);
+  const t = COPY[useLocale()] ?? COPY.fr;
 
   // Lock body scroll when modal is open
   useEffect(() => {
@@ -42,7 +56,7 @@ export function BookingProvider({ children }) {
             className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 perspective-1000"
             role="dialog"
             aria-modal="true"
-            aria-label="Prendre rendez-vous avec Suzali Conseil"
+            aria-label={t.dialog}
           >
             {/* Backdrop with heavy blur */}
             <motion.div
@@ -88,7 +102,7 @@ export function BookingProvider({ children }) {
                   <button
                     onClick={closeBooking}
                     type="button"
-                    aria-label="Fermer la fenêtre de réservation"
+                    aria-label={t.close}
                     className="p-2 hover:bg-gray-100 rounded-full text-gray-400 hover:text-red-500 transition-colors"
                   >
                     <X size={18} />
@@ -102,7 +116,7 @@ export function BookingProvider({ children }) {
                 <div className="flex-1 bg-white relative overflow-hidden">
                   <iframe
                     src="https://cal.eu/suzali-conseil"
-                    title="Prendre rendez-vous avec Suzali Conseil"
+                    title={t.dialog}
                     className="h-full w-full border-0"
                     allow="clipboard-write"
                     loading="lazy"
