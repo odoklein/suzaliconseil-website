@@ -383,8 +383,10 @@ export default function AgendaField({ festive: festiveFromServer = false }) {
 
       <div className="mt-7 flex items-end justify-between gap-4 border-t border-[#F7FAF8]/10 pt-5 sm:gap-6">
         <div className="flex items-end gap-3 text-[#F7FAF8]">
-          {/* Each new figure rolls up into a fixed window, so nothing shifts. */}
-          <span className="inline-block h-[1em] overflow-hidden font-heading text-[clamp(2.6rem,4vw,3.6rem)] font-semibold leading-none tracking-[-0.05em] tabular-nums">
+          {/* Each new figure rolls up into a fixed window, so nothing shifts.
+              shrink-0: as a clipped flex item it could otherwise be squeezed
+              under the label on phones (the "8" was cut to 12px at 390px). */}
+          <span className="inline-block h-[1em] shrink-0 overflow-hidden font-heading text-[clamp(2.6rem,4vw,3.6rem)] font-semibold leading-none tracking-[-0.05em] tabular-nums">
             <span key={booked} className="count-roll block">
               {booked}
             </span>
