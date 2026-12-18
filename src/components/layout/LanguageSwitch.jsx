@@ -39,9 +39,9 @@ export default function LanguageSwitch({ className = "", onNavigate }) {
               hrefLang={option.locale}
               lang={option.locale}
               aria-current={isCurrent ? "true" : undefined}
-              aria-label={option.name}
+              aria-label={`${option.label} – ${option.name}`}
               onClick={onNavigate}
-              className="nav-focus inline-flex min-h-11 min-w-8 items-center justify-center rounded px-1 opacity-70 transition-opacity hover:opacity-100 aria-[current=true]:opacity-100 aria-[current=true]:underline aria-[current=true]:decoration-[#85C947] aria-[current=true]:decoration-2 aria-[current=true]:underline-offset-4"
+              className="nav-focus inline-flex min-h-11 min-w-8 items-center justify-center rounded px-1 opacity-85transition-opacity hover:opacity-100 aria-[current=true]:opacity-100 aria-[current=true]:underline aria-[current=true]:decoration-[#85C947] aria-[current=true]:decoration-2 aria-[current=true]:underline-offset-4"
             >
               {option.label}
             </a>
