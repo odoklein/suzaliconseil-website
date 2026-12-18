@@ -129,6 +129,7 @@ const Footer = () => {
                 href="https://www.linkedin.com/company/suzali-conseil"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="LinkedIn – Suzali Conseil"
                 className="p-2.5 bg-white/5 rounded-xl border border-white/10 hover:bg-[#B0FF5B] hover:text-[#0D332B] hover:border-[#B0FF5B] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
               >
                 <Linkedin size={18} />

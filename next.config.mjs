@@ -61,7 +61,17 @@ const nextConfig = {
     },
   },
   async headers() {
+    // Static images in /public (logos, icons, photos): a 7-day browser cache
+    // instead of 4 hours. Not "immutable": these files keep their name when
+    // replaced, so a week is the safe ceiling.
+    const staticAssetCache = ["/logos/:path*", "/assets/:path*", "/images/:path*", "/projects/:path*"].map(
+      (source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+      }),
+    );
     return [
+      ...staticAssetCache,
       {
         source: '/:path*',
         headers: [
