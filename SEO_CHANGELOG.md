@@ -684,3 +684,12 @@ Merged 15:42 UTC, live on production at 16:03 UTC (Dokploy, about 21 minutes).
 - Production check: `https://suzaliconseil.com/` → 200, garland, hat and snow visible; reindeer code shipped in the bundle.
 - No SEO impact: client-only decoration, aria-hidden, reduced motion respected.
 - Manual action: none. Optional cleanup in January (remove `src/components/seasonal/`).
+
+## B11: Images and performance (2026-12-18), PR #64
+
+- What: hero snow starts after page load + idle, ~30 fps, fewer flakes, 1x canvas; 7-day browser cache on /logos, /assets, /images, /projects; footer LinkedIn link named; FR | EN switch label includes visible text, inactive language contrast raised.
+- Already in place before: next/image AVIF/WebP, font-display swap, priority on hero/LCP images.
+- Lighthouse mobile, local build: perf 63 -> 73, a11y 93 -> 100.
+- Lighthouse mobile, production (2 runs, noisy): a11y 100; FCP 12.9 s -> 2.9-4.5 s, LCP 13.3 s -> 5.0 s; perf score still ~0.45-0.50 (TBT and server response ~1.8 s).
+- Production check: `curl -I https://suzaliconseil.com/logos/Group-6896.svg` -> Cache-Control max-age=604800.
+- Remaining (not done): server response time (home is dynamic), hero calendar animations cost; Cloudflare-managed robots.txt block prepended to ours (hosting setting, owner decision).

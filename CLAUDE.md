@@ -157,9 +157,10 @@ dans `SEO_PLAN_CLAUDE_CODE.md`. Cocher la case ici quand la tâche est **en lign
   *(En ligne le 05/11/2026, PR #15. Les 4 articles T3 sont prêts à coller dans `seo-reports/articles/admin/`.)*
 - [x] **B10 — Limite du titre SEO dans l'admin** : passer de 42 à 60 caractères, avec compteur. (OK requis)
   *(En ligne le 05/11/2026, PR #17 : limite gardée à 42 sur décision du propriétaire, car 42 + « | Suzali Conseil » = 59 ; compteur ajouté.)*
-- [ ] **B11 — Images et performance** : `alt` en français, WebP/AVIF, `width`/`height`, lazy-load sauf hero,
+- [x] **B11 — Images et performance** : `alt` en français, WebP/AVIF, `width`/`height`, lazy-load sauf hero,
   `fetchpriority="high"` sur l'image LCP, `font-display: swap`, JS non critique différé.
   Mesurer Lighthouse mobile avant / après.
+  *(En ligne le 18/12/2026, PR #64. Reste : temps de réponse serveur et animations du calendrier de l'accueil.)*
 - [x] **B12 — Maillage interne et navigation** : menu « Services », footer, aucune page orpheline,
   tout à 3 clics max de l'accueil, ancres descriptives (pas de « cliquez ici »).
 - [x] **B13 — Quick wins** (phase 5 du plan) : `marketing b2b externalisé` (pos. 10,7),
