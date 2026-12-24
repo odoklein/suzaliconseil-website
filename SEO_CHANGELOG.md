@@ -693,3 +693,17 @@ Merged 15:42 UTC, live on production at 16:03 UTC (Dokploy, about 21 minutes).
 - Lighthouse mobile, production (2 runs, noisy): a11y 100; FCP 12.9 s -> 2.9-4.5 s, LCP 13.3 s -> 5.0 s; perf score still ~0.45-0.50 (TBT and server response ~1.8 s).
 - Production check: `curl -I https://suzaliconseil.com/logos/Group-6896.svg` -> Cache-Control max-age=604800.
 - Remaining (not done): server response time (home is dynamic), hero calendar animations cost; Cloudflare-managed robots.txt block prepended to ours (hosting setting, owner decision).
+
+## Footer year + related articles (2026-12-24), PR #66 and PR #67
+
+Merged 16:30 UTC, seen live on production at 18:01 UTC (exact deployment time not measured: the automatic watcher stopped without reporting).
+
+- PR #66, branch `seo/footer-year`: the footer year now hydrates with the server's value, then updates in the browser. Before, any page built in 2026 raised React error #418 when opened in January 2027.
+  Files: `src/lib/useCurrentYear.js` (+ test), `src/components/layout/RootDocument.jsx`, `LayoutSwitcher.jsx`, `Footer.jsx`.
+- PR #67, branch `seo/related-articles`: « Articles similaires » is chosen by subject first, then by the latest articles of the same topic.
+  Files: `src/lib/related-posts.js` (+ test), `src/app/(fr)/actualites/[slug]/page.jsx`.
+- Links received from the article blocks, before -> after: forfait 0 -> 5, comparatif 0 -> 4, vrai coût 0 -> 4, prix 0 -> 3, stratégie outbound 0 -> 1.
+- Production check, browser clock set to 2 January 2027: no error and © 2027 on `/`, `/offres`, `/services/teleprospection-b2b`; © 2026 on `/offres` with today's date.
+- Production check: the 18 articles return 200, with a self-referencing canonical and one H1 each; `/`, `/offres`, `/en`, `/actualites`, `/sitemap.xml`, `/robots.txt` return 200.
+- No redirect, URL, title or article text changed.
+- Manual action: none for these two. Still open for the team: the T1 merge decision and the T4 list of in-text links.
