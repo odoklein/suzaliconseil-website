@@ -1,12 +1,13 @@
 import { db } from "@/lib/db";
 import { posts } from "@/db/schema";
-import { and, desc, eq, isNotNull } from "drizzle-orm";
+import { desc, isNotNull } from "drizzle-orm";
 import { notFound, permanentRedirect } from "next/navigation";
 import { findPostBySlug } from "@/lib/post-lookup";
 import articleMerges from "@/data/article-merges.json";
 import { ArrowRight } from "lucide-react";
 import { getPostTheme } from "@/lib/actualites-theme";
 import { getRelatedServices } from "@/lib/article-services";
+import { pickRelatedPosts } from "@/lib/related-posts";
 import { TRANSACTIONAL_SERVICES } from "@/lib/transactional-services";
 import ReadingProgress from "./ReadingProgress";
 import { ShareButton, CopyLinkButton } from "./ShareButtons";
@@ -144,7 +145,7 @@ export default async function ActualiteDetailPage({ params }) {
       ? "digital"
       : "commercial";
 
-  const relatedPosts = await db
+  const publishedPosts = await db
     .select({
       id: posts.id,
       title: posts.title,
@@ -156,17 +157,10 @@ export default async function ActualiteDetailPage({ params }) {
       topic: posts.topic,
     })
     .from(posts)
-    .where(
-      and(
-        eq(posts.topic, post.topic || "commercial"),
-        isNotNull(posts.publishedAt),
-      ),
-    )
-    .orderBy(desc(posts.createdAt))
-    .limit(5);
+    .where(isNotNull(posts.publishedAt))
+    .orderBy(desc(posts.createdAt));
 
-  // Un article fusionné redirige vers une autre page : on ne le propose plus en lecture associée.
-  const related = relatedPosts.filter((r) => r.slug !== slug && !(r.slug in articleMerges)).slice(0, 3);
+  const related = pickRelatedPosts(post, publishedPosts, articleMerges);
   const relatedServices = getRelatedServices(slug, theme, post.targetKeyword);
   const faq = Array.isArray(post.faq) ? post.faq.filter((f) => f?.question && f?.answer) : [];
 
