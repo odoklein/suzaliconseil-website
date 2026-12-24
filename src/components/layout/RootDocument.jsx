@@ -65,7 +65,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         <GoogleTagManager />
         <LocaleProvider locale={locale}>
           <BookingProvider>
-            <LayoutSwitcher services={services}>{children}</LayoutSwitcher>
+            {/* Year of the server HTML: the footer must hydrate with the same one. */}
+            <LayoutSwitcher services={services} year={new Date().getFullYear()}>
+              {children}
+            </LayoutSwitcher>
           </BookingProvider>
         </LocaleProvider>
       </body>

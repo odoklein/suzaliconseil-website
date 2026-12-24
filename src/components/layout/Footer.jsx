@@ -16,6 +16,7 @@ import LanguageSwitch from "./LanguageSwitch";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { alternatesFor, localizedPath } from "@/lib/i18n/routes";
 import { pick } from "@/lib/i18n/pick";
+import useCurrentYear from "@/lib/useCurrentYear";
 
 const LINK_CLASS =
   "hover:text-white hover:translate-x-1 transform inline-block transition-all duration-200";
@@ -85,7 +86,8 @@ const COPY = {
   },
 };
 
-const Footer = () => {
+const Footer = ({ year: serverYear }) => {
+  const year = useCurrentYear(serverYear);
   const pathname = usePathname();
   const locale = useLocale();
   const t = pick(COPY, locale);
@@ -219,7 +221,7 @@ const Footer = () => {
         {/* Separator */}
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-[#B9CBC4]/80">
           <p>
-            © {new Date().getFullYear()} Suzali Conseil. {t.rights}
+            © {year} Suzali Conseil. {t.rights}
           </p>
           <div className="flex items-center gap-6">
             <LanguageSwitch className="text-xs" />
