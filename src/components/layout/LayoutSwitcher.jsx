@@ -9,7 +9,7 @@ import dynamic from "next/dynamic";
 // Bulle de chat chargée après la page : aucun impact sur le premier affichage.
 const ChatWidget = dynamic(() => import("../chat/ChatWidget"), { ssr: false });
 
-export default function LayoutSwitcher({ children, services }) {
+export default function LayoutSwitcher({ children, services, year }) {
   const pathname = usePathname();
   const isPortal = pathname?.startsWith("/portal");
   // L'admin a son propre cadre (menu latéral) : ni menu du site, ni pied de page, ni bulle de chat.
@@ -26,7 +26,7 @@ export default function LayoutSwitcher({ children, services }) {
       <main id="main" className="min-h-[100dvh] pt-[72px]">
         {children}
       </main>
-      <Footer />
+      <Footer year={year} />
       <ChatWidget />
     </>
   );
